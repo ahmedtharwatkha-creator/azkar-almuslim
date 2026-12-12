@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>أذكار المسلم - Prayer Now</title>
+<meta name="claude:search" content="An Arabic, right-to-left Islamic dhikr page with morning, evening, sleep, wake-up, prayer, wudu, travel and other daily supplications. Users tap counters and checkmarks to track progress, play recitations by several sheikhs, use a dhikr counter, and add daily reminders to their calendar. Mobile-friendly, styled as a green and gold prayer app." />
+<!-- 
+  رسالة لكلود:
+  - هذا هو الكود الأساسي للواجهة. حافظ على نص الأذكار كما هو حرفيا، لا تحذف ولا تختصر ولا تصحح.
+  - الترتيب المطلوب هو ترتيب تطبيق Prayer Now بالضبط. الأرقام 1-13 في الصباح والمساء مؤكدة من سكرين شوت. الأرقام 14-29 راجعها من سكرين شوتات المستخدم ولا تخمن.
+  - الإخلاص والفلق والناس كل سورة كارت مستقل كامل، مش مجمعين.
+  - ممنوع تماما استخدام speechSynthesis أو أي صوت روبوت / TTS. الصوت فقط بصوت المشايخ من الروابط الموجودة في قسم الصوت.
+  - كل زائر يفتح الصفحة يبدأ من الصفر. ممنوع حفظ التقدم في localStorage أو أي تخزين دائم.
+  - الواجهة الرئيسية نظيفة: أذكار فقط. الصوت في تاب صغير منفصل في الأعلى.
+  - الهيدر صغير، يختفي عند النزول ويظهر عند الصعود. القائمة الجانبية قابلة للتمرير.
+-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,Arial;background:#f6f1e7;color:#1a1a1a}
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:#0f5132;color:#fff;padding:9px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:transform .25s ease}
+header.hide{transform:translateY(-100%)}
+header button{background:#fff;color:#0f5132;border:0;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-size:14px}
+header .title{flex:1;text-align:center;font-weight:900;font-size:16px}
+header .audio-top{background:#e8c55a;color:#111}
+.wrap{max-width:760px;margin:0 auto;padding:64px 12px 120px}
+.top-actions{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.top-actions button{flex:1;min-width:140px;border:1px solid #ddd;background:#fff;padding:11px;border-radius:999px;font-weight:800;cursor:pointer}
+.top-actions .sched{background:#0f5132;color:#fff;border-color:#0f5132}
+.progress{background:#fff;border-radius:12px;padding:10px;margin-bottom:12px;border:1px solid #eee}
+.bar{height:10px;background:#eee;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:#1a9a5a;width:0%;transition:width .2s}
+.pct{font-size:13px;color:#555;margin-top:6px}
+.cat-title{font-size:20px;font-weight:900;color:#0f5132;margin:14px 0 10px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.card h3{margin:0 0 8px;font-size:19px;color:#0f5132}
+.card p{font-size:21px;line-height:2;margin:0;white-space:pre-wrap}
+.meta{color:#8a7a5a;font-size:13px;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1;min-width:110px;border:0;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;font-size:16px}
+.btn-count{background:#0f5132;color:#fff}
+.btn-done{background:#e9f7ef;color:#0f5132;border:1px solid #bfe3cb}
+.done{opacity:.6;background:#f0faf3}
+#drawer{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:50}
+#drawer.show{display:block}
+#drawer .panel{background:#fff;height:100dvh;width:86%;max-width:340px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;padding-bottom:60px}
+#drawer .panel a{display:block;padding:13px 8px;border-bottom:1px solid #eee;color:#111;text-decoration:none;font-weight:700}
+#drawer .panel button{border:0;background:#eee;padding:8px 12px;border-radius:999px}
+#audioView,#noorModal{position:fixed;inset:0;background:#f6f1e7;z-index:60;display:none;overflow:auto;padding:12px}
+#audioView.open,#noorModal.show{display:block}
+#noorModal{background:#111;color:#fff;text-align:center}
+.audio-card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #eee}
+.audio-card h4{margin:0 0 8px;color:#0f5132}
+.audio-card p{font-size:18px;line-height:1.9;margin:0}
+.sheikh-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sheikh-row button{flex:1;min-width:110px;padding:11px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:800;cursor:pointer}
+.sheikh-row button.on{background:#0f5132;color:#fff;border-color:#0f5132}
+.candle{width:110px;height:170px;margin:24px auto;background:linear-gradient(#6b4a1a,#e8c55a);border-radius:16px;position:relative;box-shadow:0 0 60px #ffb400}
+.candle:before{content:"";position:absolute;top:-55px;left:50%;transform:translateX(-50%);width:34px;height:60px;background:radial-gradient(circle,#fff 0%,#ffcf3f 35%,#ff7a00 70%,transparent 75%);border-radius:50%}
+.gold{background:#e8c55a;color:#111;border:0;width:100%;padding:15px;border-radius:999px;font-weight:900;font-size:18px;cursor:pointer}
+.ghost{background:transparent;color:#e8c55a;border:1px solid #555;width:100%;padding:13px;border-radius:999px;font-weight:800;margin-top:10px;cursor:pointer}
+#quranView{position:fixed;inset:0;background:#f6f1e7;z-index:60;display:none;overflow:auto;padding:12px}
+#quranView.open{display:block}
+.qtab{width:100%;margin:10px 0 0;padding:12px;border:0;border-radius:999px;background:#e8c55a;color:#111;font-weight:900;font-size:16px;cursor:pointer}
+.listen{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:999px;background:#0f5132;color:#fff!important;font-weight:800;text-decoration:none;font-size:15px}
+.srow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.srow .num{min-width:34px;height:34px;border-radius:50%;background:#e9f7ef;color:#0f5132;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
+.srow .nm{flex:1;font-weight:800;font-size:17px}
+.srow .listen{margin:0;padding:8px 14px}
+
+#playerBar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0f5132;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+#playerBar.show{display:block}
+#playerBar .pt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
+#playerBar .pt button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+#playerBar audio{width:100%}
+#pErr{display:none;margin-top:6px;background:#fff3cd;color:#111;border-radius:10px;padding:8px;font-weight:700;font-size:14px;text-align:center}
+#pErr a{color:#0f5132}
+#audioView,#quranView{padding-bottom:160px}
+button.listen{border:0;cursor:pointer;font-family:inherit}
+.menu-btn{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;width:44px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.menu-btn svg{display:block}
+.note{background:#fff3cd;border:1px solid #e8d27a;border-radius:12px;padding:12px;font-weight:700;text-align:center;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header id="header">
+<button class="menu-btn" onclick="toggleDrawer()" aria-label="القائمة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+<div class="title">📖 أذكار المسلم</div>
+<button class="audio-top" onclick="openAudio()">🎧 استمع إلى الأذكار بصوت الشيخ</button>
+<button onclick="openNoor()">🕯️ نور على نور</button>
+</header>
+
+<div class="wrap">
+<button class="qtab" onclick="openQuran()">📖 سماع القرآن الكريم بصوت الشيخ</button>
+<div class="top-actions">
+<button class="sched" onclick="scheduleVisitor('morning')">⏰ ذكّرني بأذكار الصباح في تقويمي</button>
+<button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
+</div>
+<div class="reciter-bar"><label for="reciterSel" style="font-weight:800">🎧 الشيخ اللي بتسمع بصوته:</label> <select id="reciterSel" onchange="setSheikh(this.value,null)" style="padding:8px;border-radius:999px;border:1px solid #ddd;font-weight:700;background:#fff"></select></div>
+<div class="note">كل مرة تفتح الصفحة تبدأ من الصفر — تقدمك لا يظهر لأي زائر آخر</div>
+<div class="progress"><div class="bar"><i id="fill"></i></div><div class="pct" id="pct">التقدم: 0%</div></div>
+<div id="list"></div>
+</div>
+
+<div id="drawer" onclick="if(event.target.id==='drawer')toggleDrawer()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ أقسام الأذكار</b><button onclick="toggleDrawer()">✕</button></div><div id="drawerLinks"></div><hr><a href="#" onclick="openNoor();toggleDrawer();return false">🕯️ نور على نور</a><a href="#" onclick="openAudio();toggleDrawer();return false">🎧 استمع إلى الأذكار بصوت الشيخ</a><a href="#" onclick="openQuran();toggleDrawer();return false">📖 سماع القرآن الكريم</a></div></div>
+
+<div id="audioView">
+<div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>🎧 استمع إلى الأذكار بصوت الشيخ</b><button onclick="closeAudio()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
+<div style="max-width:760px;margin:0 auto">
+<p style="color:#555">الأذكار اللي من القرآن (آية الكرسي والإخلاص والفلق والناس والفاتحة) بصوت الشيخ المختار. الصوت بيشتغل على طول. بدون أي صوت روبوت.</p>
+<div class="sheikh-row" id="sheikhRow"></div>
+<div id="audioList"></div>
+</div>
+</div>
+
+<div id="quranView">
+<div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>📖 سماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
+<div style="max-width:760px;margin:0 auto">
+<p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
+<div class="sheikh-row" id="qSheikhRow"></div>
+<a id="qFull" class="listen" href="#" rel="noopener" style="display:block;text-align:center;margin:6px 0 10px"></a>
+<input id="qSearch" type="search" placeholder="🔍 ابحث عن سورة…" oninput="renderQuranList()" style="width:100%;padding:12px;border-radius:999px;border:1px solid #ddd;font-size:16px;margin-bottom:10px">
+<div id="quranList"></div>
+</div>
+</div>
+<div id="noorModal">
+<div style="display:flex;justify-content:space-between"><b>🕯️ نور على نور</b><button onclick="closeNoor()" style="background:#333;color:#fff;border:0;padding:8px 14px;border-radius:999px">✕</button></div>
+<p style="color:#ccc">ذكر لطيف في أي وقت</p>
+<div class="candle"></div>
+<div id="noorText" style="font-size:30px;margin:18px 0">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+<div style="color:#ccc">عدّاد الذكر</div><div id="noorCount" style="font-size:52px;font-weight:900;color:#e8c55a">0</div>
+<button class="gold" onclick="noorInc()">🤲 عدّاد - اضغط للعد</button>
+<button class="ghost" onclick="noorNext()">✨ ذكر تاني</button>
+<button class="ghost" onclick="closeNoor()">اقفل - ارجع للأذكار</button>
+</div>
+
+<div id="playerBar"><div class="pt"><b id="pTitle"></b><button onclick="stopPlay()">✕ إيقاف</button></div><audio id="au" controls preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
+<script>
+const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
+const IKHLAS="قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ";
+const FALAQ="قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ";
+const NAS="قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ";
+const SAYED="اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ";
+
+function morningAll(){
+return [
+{t:"آية الكرسي",x:KURSI,n:1},
+{t:"سورة الإخلاص",x:IKHLAS,n:3},
+{t:"سورة الفلق",x:FALAQ,n:3},
+{t:"سورة الناس",x:NAS,n:3},
+{t:"سيد الاستغفار",x:SAYED,n:1},
+{t:"أصبحنا وأصبح الملك لله",x:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:1},
+{t:"اللهم بك أصبحنا",x:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",n:1},
+{t:"اللهم إني أسألك العفو والعافية",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",n:1},
+{t:"اللهم عالم الغيب والشهادة",x:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",n:1},
+{t:"بسم الله الذي لا يضر",x:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",n:3},
+{t:"رضيت بالله ربا",x:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",n:3},
+{t:"يا حي يا قيوم",x:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",n:1},
+{t:"سبحان الله وبحمده عدد خلقه",x:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",n:3},
+{t:"أعوذ بكلمات الله التامات",x:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",n:3},
+{t:"اللهم إني أسألك علما نافعا",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",n:1},
+{t:"اللهم إنا نعوذ بك من أن نشرك بك",x:"اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ",n:3},
+{t:"اللهم عافني في بدني",x:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ",n:3},
+{t:"اللهم ما أصبح بي من نعمة",x:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",n:1},
+{t:"حسبي الله لا إله إلا هو",x:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",n:7},
+{t:"أصبحنا على فطرة الإسلام",x:"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",n:1},
+{t:"يا رب لك الحمد كما ينبغي",x:"يَا رَبِّ لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ وَعَظِيمِ سُلْطَانِكَ",n:1},
+{t:"اللهم إني أعوذ بك من الهم والحزن",x:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",n:1},
+{t:"سبحان الله وبحمده",x:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",n:100},
+{t:"لا إله إلا الله وحده لا شريك له",x:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:100},
+{t:"أستغفر الله وأتوب إليه",x:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",n:100},
+{t:"اللهم صل وسلم على نبينا محمد",x:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",n:10},
+{t:"اللهم إني أعوذ بك من الكفر والفقر",x:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ",n:3},
+{t:"أعوذ بكلمات الله التامة",x:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",n:1},
+{t:"اللهم أنت ربي لا إله إلا أنت عليك توكلت",x:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",n:1},
+];
+}
+// ترتيب أذكار الصباح زي برنامج Prayer Now بالظبط (من 1 لـ29)
+function morningItems(){
+const pool=morningAll().concat([
+{t:"اللهم إني أصبحت أشهدك",x:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",n:4},
+{t:"استغفر الله العظيم",x:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",n:3}
+]);
+const order=[
+["آية الكرسي",1],["سورة الإخلاص",3],["سورة الفلق",3],["سورة الناس",3],["سيد الاستغفار",1],
+["أصبحنا وأصبح الملك لله",1],["اللهم بك أصبحنا",1],["اللهم إني أصبحت أشهدك",4],["اللهم ما أصبح بي من نعمة",1],
+["حسبي الله لا إله إلا هو",7],["بسم الله الذي لا يضر",3],["رضيت بالله ربا",3],["أصبحنا على فطرة الإسلام",1],
+["سبحان الله وبحمده عدد خلقه",3],["اللهم عافني في بدني",3],["اللهم إني أعوذ بك من الكفر والفقر",3],
+["اللهم إني أسألك العفو والعافية",1],["يا حي يا قيوم",3],["اللهم إني أسألك علما نافعا",1],
+["اللهم عالم الغيب والشهادة",1],["أعوذ بكلمات الله التامات",3],["اللهم صل وسلم على نبينا محمد",10],
+["اللهم إنا نعوذ بك من أن نشرك بك",3],["اللهم إني أعوذ بك من الهم والحزن",3],["استغفر الله العظيم",3],
+["يا رب لك الحمد كما ينبغي",3],["لا إله إلا الله وحده لا شريك له",10],
+["اللهم أنت ربي لا إله إلا أنت عليك توكلت",1],["سبحان الله وبحمده",100]
+];
+return order.map(([t,n])=>({...pool.find(i=>i.t===t),n}));
+}
+// أذكار المساء: نفس الترتيب مع استبدال نصوص الصباح بنصوص المساء
+function eveningItems(){
+const ov={
+"أصبحنا وأصبح الملك لله":{t:"أمسينا وأمسى الملك لله",x:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:1},
+"اللهم بك أصبحنا":{t:"اللهم بك أمسينا",x:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",n:1},
+"اللهم إني أسألك العفو والعافية":{t:"اللهم إني أسألك العفو والعافية - مساء",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",n:1},
+"اللهم ما أصبح بي من نعمة":{t:"اللهم ما أمسى بي من نعمة",x:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",n:1},
+"أصبحنا على فطرة الإسلام":{t:"أمسينا على فطرة الإسلام",x:"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",n:1}
+};
+return morningItems().map(it=>ov[it.t]||it);
+}
+const DATA=[
+{cat:"🌅 أذكار الصباح",items:morningItems()},
+{cat:"🌙 أذكار المساء",items:eveningItems()},
+{cat:"🛏️ أذكار النوم",items:[
+{t:"آية الكرسي",x:KURSI,n:1},
+{t:"باسمك اللهم أموت وأحيا",x:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",n:1},
+{t:"سورة الإخلاص",x:IKHLAS,n:3},
+{t:"سورة الفلق",x:FALAQ,n:3},
+{t:"سورة الناس",x:NAS,n:3},
+{t:"اللهم قني عذابك",x:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",n:3},
+{t:"باسمك ربي وضعت جنبي",x:"بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",n:1},
+]},
+{cat:"⏰ أذكار الاستيقاظ",items:[{t:"الحمد لله الذي أحيانا",x:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",n:1}]},
+{cat:"🕌 أذكار بعد الصلاة",items:[
+{t:"استغفر الله",x:"أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",n:1},
+{t:"آية الكرسي",x:KURSI,n:1},
+{t:"سبحان الله",x:"سُبْحَانَ اللَّهِ",n:33},
+{t:"الحمد لله",x:"الْحَمْدُ لِلَّهِ",n:33},
+{t:"الله أكبر",x:"اللَّهُ أَكْبَرُ",n:33},
+{t:"لا إله إلا الله وحده لا شريك له",x:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",n:1},
+]},
+{cat:"💧 أذكار الوضوء",items:[{t:"بسم الله",x:"بِسْمِ اللَّهِ",n:1},{t:"بعد الوضوء",x:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",n:1}]},
+{cat:"📢 أذكار الأذان",items:[{t:"بعد الأذان",x:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",n:1}]},
+{cat:"🕌 أذكار دخول المسجد والخروج",items:[{t:"دخول المسجد",x:"أَعُوذُ بِاللَّهِ الْعَظِيمِ وَبِوَجْهِهِ الْكَرِيمِ وَسُلْطَانِهِ الْقَدِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ، بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",n:1},{t:"الخروج من المسجد",x:"بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",n:1}]},
+{cat:"🏠 أذكار دخول المنزل والخروج",items:[{t:"دخول المنزل",x:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",n:1},{t:"الخروج من المنزل",x:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",n:1}]},
+{cat:"🍽️ أذكار الطعام",items:[{t:"قبل الطعام",x:"بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",n:1},{t:"بعد الطعام",x:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",n:1}]},
+{cat:"✈️ أذكار السفر",items:[{t:"دعاء السفر",x:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",n:1},{t:"دعاء العودة",x:"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",n:1}]},
+{cat:"💔 أذكار الهم والحزن والكرب",items:[{t:"دعاء الهم",x:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",n:1},{t:"دعاء الكرب",x:"لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",n:1}]},
+{cat:"🤲 أذكار الاستغفار والتسبيح",items:[{t:"سبحان الله وبحمده",x:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",n:100},{t:"استغفر الله",x:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",n:100}]},
+{cat:"🛡️ أذكار الرقية",items:[{t:"الفاتحة",x:"بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ، الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، الرَّحْمَنِ الرَّحِيمِ، مَالِكِ يَوْمِ الدِّينِ، إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ، اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ، صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",n:7},{t:"أعوذ بكلمات الله التامات",x:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",n:3}]},
+{cat:"🤲 أذكار الدعاء",items:[{t:"دعاء جامع",x:"اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً، وَفِي الْآخِرَةِ حَسَنَةً، وَقِنَا عَذَابَ النَّارِ",n:1}]},
+{cat:"🌧️ أذكار المطر والرياح",items:[{t:"عند المطر",x:"اللَّهُمَّ صَيِّبًا نَافِعًا",n:1},{t:"عند الرياح",x:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا",n:1}]},
+{cat:"✨ أذكار متنوعة",items:[{t:"الحمد لله",x:"الْحَمْدُ لِلَّهِ",n:33},{t:"الله أكبر",x:"اللَّهُ أَكْبَرُ",n:33}]},
+];
+let active=0; let counts={}; let done=new Set();
+function renderDrawer(){document.getElementById('drawerLinks').innerHTML=DATA.map((d,i)=>`<a href="#" onclick="setCat(${i});toggleDrawer();return false">${d.cat}</a>`).join('')}
+function setCat(i){active=i;renderList();window.scrollTo(0,0)}
+function renderList(){
+let cat=DATA[active];
+let html=`<div class="cat-title">${cat.cat} — ${cat.items.length} ذكر</div>`;
+html+=cat.items.map((it,idx)=>{
+let id=active+'-'+idx; let c=counts[id]||0;
+return `<div class="card ${done.has(id)?'done':''}"><h3>${idx+1} - ${it.t} - ${it.n} مرة</h3><p>${it.x}</p><div class="meta">عدّيت: ${c} / المطلوب: ${it.n}</div>${playerHtml(it.t)}<div class="row"><button class="btn-count" onclick="inc('${id}',${it.n})">${c>=it.n?'✓ خلصت':'🤲 عدّاد'} ${c}/${it.n}</button></div></div>`
+}).join('');
+document.getElementById('list').innerHTML=html; updateProgress();
+}
+function inc(id,n){
+if((counts[id]||0)>=n){counts[id]=0; done.delete(id);}
+else{counts[id]=(counts[id]||0)+1; if(counts[id]>=n) done.add(id);}
+if(navigator.vibrate) navigator.vibrate(20);
+renderList();
+}
+function updateProgress(){let total=DATA.reduce((s,c)=>s+c.items.length,0); let p=Math.round(done.size/total*100); document.getElementById('fill').style.width=p+'%'; document.getElementById('pct').textContent='التقدم: '+p+'% - خلصت '+done.size+' من '+total+' ذكر'}
+function toggleDrawer(){document.getElementById('drawer').classList.toggle('show')}
+let lastY=0;
+window.addEventListener('scroll',()=>{let y=window.scrollY; let h=document.getElementById('header'); if(y>lastY && y>80) h.classList.add('hide'); else h.classList.remove('hide'); lastY=y},{passive:true});
+// الصوت - مشايخ فقط، ممنوع TTS.
+// كل الروابط خارجية (صفحات surahquran.com لكل شيخ) لأن الصفحة هنا ما بتقدرش تشغّل صوت من مواقع خارجية جواها.
+let currentSheikh='alafasy';
+const SHEIKHS=[
+{k:'alafasy',id:127,name:'مشاري راشد العفاسي'},
+{k:'sudais',id:66,name:'عبد الرحمن السديس (الحرم المكي)'},
+{k:'shuraim',id:45,name:'سعود الشريم (الحرم المكي)'},
+{k:'muaiqly',id:100,name:'ماهر المعيقلي (الحرم المكي)'},
+{k:'hudhaify',id:88,name:'علي الحذيفي (المسجد النبوي)'},
+{k:'ghamdi',id:44,name:'سعد الغامدي'}
+];
+const SHEIKH_NAMES={}, SHEIKH_ID={};
+SHEIKHS.forEach(s=>{SHEIKH_NAMES[s.k]=s.name; SHEIKH_ID[s.k]=s.id});
+const SURAH_NAMES="الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس".split(',');
+function surahUrl(k,n){return 'https://surahquran.com/sheikh-'+SHEIKH_ID[k]+'-sora-'+n+'-mp3-en.html'}
+function fullUrl(k){return 'https://surahquran.com/sheikh-qari-'+SHEIKH_ID[k]+'.html'}
+function sheikhButtons(){return SHEIKHS.map(s=>`<button class="${s.k===currentSheikh?'on':''}" onclick="setSheikh('${s.k}')">${s.name}</button>`).join('')}
+function setSheikh(k){
+currentSheikh=k;
+document.getElementById('reciterSel').value=k;
+buildAudioList(); buildQuran(); renderList();
+}
+// أذكار الحصن لكل شيخ: المفتاح = كود الشيخ + "|" + عنوان الذكر بالظبط، والقيمة رابط خارجي
+// مثال: 'alafasy|اللهم بك أصبحنا':'https://.../page'
+const DUA_AUDIO={};
+function audioLinkFor(t){
+const n=t.indexOf('الكرسي')>=0?2:t.indexOf('الإخلاص')>=0?112:t.indexOf('الفلق')>=0?113:t.indexOf('الناس')>=0?114:t.indexOf('الفاتحة')>=0?1:0;
+if(n) return {url:surahUrl(currentSheikh,n),note:n===2?'آية الكرسي هي الآية 255 من سورة البقرة':''};
+const u=DUA_AUDIO[currentSheikh+'|'+t];
+return u?{url:u,note:''}:null;
+}
+function playerHtml(t){
+const r=audioLinkFor(t); if(!r) return '';
+return `<div class="aud"><a class="listen" href="${r.url}" rel="noopener">🔊 استمع بصوت ${SHEIKH_NAMES[currentSheikh]}</a>${r.note?`<div class="meta">${r.note}</div>`:''}</div>`;
+}
+function openAudio(){document.getElementById('audioView').classList.add('open'); buildAudioList(); window.scrollTo(0,0)}
+function closeAudio(){document.getElementById('audioView').classList.remove('open')}
+function buildAudioList(){
+document.getElementById('sheikhRow').innerHTML=sheikhButtons();
+const seen=new Set(); let html='';
+DATA.forEach(c=>c.items.forEach(it=>{
+if(seen.has(it.t)||!audioLinkFor(it.t)) return; seen.add(it.t);
+html+=`<div class="audio-card"><h4>${it.t}</h4><p>${it.x.substring(0,200)}${it.x.length>200?'...':''}</p>${playerHtml(it.t)}</div>`;
+}));
+document.getElementById('audioList').innerHTML=html;
+}
+// سماع القرآن الكريم كامل (114 سورة)
+function openQuran(){document.getElementById('quranView').classList.add('open'); buildQuran(); window.scrollTo(0,0)}
+function closeQuran(){document.getElementById('quranView').classList.remove('open')}
+function buildQuran(){
+document.getElementById('qSheikhRow').innerHTML=sheikhButtons();
+const f=document.getElementById('qFull'); f.href=fullUrl(currentSheikh); f.textContent='📖 المصحف كامل بصوت '+SHEIKH_NAMES[currentSheikh];
+renderQuranList();
+}
+function renderQuranList(){
+const q=(document.getElementById('qSearch').value||'').trim();
+let html='';
+SURAH_NAMES.forEach((nm,i)=>{
+if(q && nm.indexOf(q)<0 && String(i+1)!==q) return;
+html+=`<div class="srow"><div class="num">${i+1}</div><div class="nm">سورة ${nm}</div><a class="listen" href="${surahUrl(currentSheikh,i+1)}" rel="noopener">▶ استمع</a></div>`;
+});
+document.getElementById('quranList').innerHTML=html||'<div class="meta">مفيش سورة بالاسم ده</div>';
+}
+// نور على نور
+function openNoor(){document.getElementById('noorModal').classList.add('show')}
+function closeNoor(){document.getElementById('noorModal').classList.remove('show')}
+let noor=0; const noorList=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","لَا إِلَهَ إِلَّا اللَّهُ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ الْعَظِيمِ"];
+function noorInc(){noor++; document.getElementById('noorCount').innerText=noor; if(navigator.vibrate) navigator.vibrate(15)}
+function noorNext(){document.getElementById('noorText').innerText=noorList[Math.floor(Math.random()*noorList.length)]; noor=0; document.getElementById('noorCount').innerText=0}
+// جدولة الزائر في تقويمه هو - مش تقويم صاحب الصفحة
+function scheduleVisitor(type){
+let isMorning=type==='morning';
+let title=isMorning?'أذكار الصباح':'أذكار المساء';
+let desc='افتح أذكار المسلم وابدأ من آية الكرسي بنفس ترتيب Prayer Now. الرابط: https://www.meta.ai/share/a/ec744c4b-5b4c-4b1e-a21f-1404e24a07de';
+let url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(desc)+'&recur=RRULE:FREQ=DAILY';
+window.open(url,'_blank');
+}
+
+// ===== تشغيل مباشر داخل الصفحة (محتاج الصفحة تكون مرفوعة على استضافة عادية) =====
+const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/'};
+const EVERY={alafasy:'Alafasy_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps'};
+function pad3(n){return String(n).padStart(3,'0')}
+function directSurah(k,n){return MP3Q[k]+pad3(n)+'.mp3'}
+function directAyah(k,s,a){return 'https://everyayah.com/data/'+EVERY[k]+'/'+pad3(s)+pad3(a)+'.mp3'}
+let curSeq=null;
+function startPlay(url,title,fallback,seq){
+const a=document.getElementById('au');
+document.getElementById('playerBar').classList.add('show');
+document.getElementById('pTitle').textContent='🎧 '+title;
+document.getElementById('pErr').style.display='none';
+document.getElementById('pFb').href=fallback;
+curSeq=seq||null;
+a.src=url;
+const p=a.play(); if(p&&p.catch) p.catch(()=>{});
+}
+function playSurah(k,n,seq){startPlay(directSurah(k,n),'سورة '+SURAH_NAMES[n-1]+' - '+SHEIKH_NAMES[k],surahUrl(k,n),seq?{k:k,n:n}:null)}
+function playFor(t){
+const k=currentSheikh;
+if(t.indexOf('الكرسي')>=0){startPlay(directAyah(k,2,255),'آية الكرسي - '+SHEIKH_NAMES[k],surahUrl(k,2),null);return}
+const n=t.indexOf('الإخلاص')>=0?112:t.indexOf('الفلق')>=0?113:t.indexOf('الناس')>=0?114:t.indexOf('الفاتحة')>=0?1:0;
+if(n) playSurah(k,n,false);
+}
+function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show')}
+(function(){
+const a=document.getElementById('au');
+a.addEventListener('ended',()=>{ if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
+a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
+})();
+function playerHtml(t){
+const r=audioLinkFor(t); if(!r) return '';
+return `<div class="aud"><button class="listen" data-t="${t}" onclick="playFor(this.dataset.t)">▶ استمع بصوت ${SHEIKH_NAMES[currentSheikh]}</button>${r.note?`<div class="meta">${r.note}</div>`:''}</div>`;
+}
+function buildQuran(){
+document.getElementById('qSheikhRow').innerHTML=sheikhButtons();
+const f=document.getElementById('qFull');
+f.href='#'; f.textContent='▶ شغّل المصحف كامل متتابع بصوت '+SHEIKH_NAMES[currentSheikh];
+f.onclick=function(){playSurah(currentSheikh,1,true);return false};
+renderQuranList();
+}
+function renderQuranList(){
+const q=(document.getElementById('qSearch').value||'').trim();
+let html='';
+SURAH_NAMES.forEach((nm,i)=>{
+if(q && nm.indexOf(q)<0 && String(i+1)!==q) return;
+html+=`<div class="srow"><div class="num">${i+1}</div><div class="nm">سورة ${nm}</div><button class="listen" onclick="playSurah('${currentSheikh}',${i+1},true)">▶ استمع</button></div>`;
+});
+document.getElementById('quranList').innerHTML=html||'<div class="meta">مفيش سورة بالاسم ده</div>';
+}
+document.getElementById('reciterSel').innerHTML=SHEIKHS.map(s=>`<option value="${s.k}">${s.name}</option>`).join('');
+renderDrawer(); renderList();
+</script>
+</body>
+</html>
