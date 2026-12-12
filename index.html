@@ -64,6 +64,14 @@ header .audio-top{background:#e8c55a;color:#111}
 #remBox button.rb.gr{background:#eee;color:#111}
 #remSt{margin-top:10px;font-weight:700;color:#0f5132}
 #remNote{margin-top:10px;font-size:13px;color:#666;line-height:1.7}
+#shModal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
+#shModal.show{display:flex}
+#shBox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+#shBox h3{margin:0 0 4px;color:#0f5132}
+#shGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+#shGrid a,#shGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:14px;padding:12px 4px;font-weight:800;font-size:13px;font-family:inherit;color:#fff;text-decoration:none;cursor:pointer}
+#shGrid span{font-size:24px}
+#shSt{margin-top:10px;font-weight:700;color:#0f5132;min-height:20px}
 .progress{background:#fff;border-radius:12px;padding:10px;margin-bottom:12px;border:1px solid #eee}
 .bar{height:10px;background:#eee;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:#1a9a5a;width:0%;transition:width .2s}
@@ -184,6 +192,7 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <button class="sched" onclick="scheduleVisitor('morning')">⏰ ذكّرني بأذكار الصباح في تقويمي</button>
 <button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
 <button class="sched" onclick="openRem()">🔔 تنبيهات الأذكار كل شوية</button>
+<button class="sched" onclick="openShare()">📤 شارك الصفحة (صدقة جارية)</button>
 </div>
 <div class="reciter-bar"><label for="reciterSel" style="font-weight:800">🎧 الشيخ اللي بتسمع بصوته:</label> <select id="reciterSel" onchange="setSheikh(this.value,null)" style="padding:8px;border-radius:999px;border:1px solid #ddd;font-weight:700;background:#fff"></select></div>
 <div class="note">كل مرة تفتح الصفحة تبدأ من الصفر — تقدمك لا يظهر لأي زائر آخر</div>
@@ -250,6 +259,13 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <div id="remSt"></div>
 <div id="remNote">تنبيهات المتصفح بتشتغل طول ما الصفحة مفتوحة (حتى في الخلفية) أو متثبتة على جهازك، وبتطلع بصوت الإشعارات العادي بتاع جهازك. لو عايز تنبيه والصفحة مقفولة خالص، استخدم التقويم (الذكر المتكرر في التقويم كل 15 دقيقة على الأقل). الإعدادات بتتحفظ على جهازك إنت بس.</div>
 <button class="rb gr" onclick="closeRem()">إغلاق</button>
+</div></div>
+<div id="shModal" onclick="if(event.target.id==='shModal')closeShare()"><div id="shBox">
+<h3>📤 شارك أذكار المسلم</h3>
+<div style="color:#666;font-size:13px">«مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ». اختار المنصة:</div>
+<div id="shGrid"></div>
+<button onclick="closeShare()" style="display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:12px;font-weight:800;font-family:inherit;background:#eee;cursor:pointer">إغلاق</button>
+<div id="shSt"></div>
 </div></div>
 <div id="playerBar"><div class="pt"><b id="pTitle"></b><button onclick="stopPlay()">✕ إيقاف</button></div><audio id="au" controls preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
@@ -578,6 +594,18 @@ const add=(hm,sum,desc)=>{ev+='BEGIN:VEVENT\r\nUID:azkar-'+(u++)+'-'+ds+'@azkar-
 if(c.rep.e){const st=Math.max(15,c.rep.int);for(let m=c.rep.from*60;m<c.rep.to*60;m+=st)add(pad(Math.floor(m/60))+pad(m%60),'🤲 وقت الذكر','سبّح واذكر الله.')}
 return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
 function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+// مشاركة الصفحة على كل المنصات
+const SH_URL='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/',SH_TXT='أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء + المصحف الشريف. من غير برنامج ومن غير إعلانات. ابعته لحد بتحبه وخليه صدقة جارية 🤲';
+function openShare(){const e=encodeURIComponent,u=e(SH_URL),t=e(SH_TXT),all=e(SH_TXT+'\n'+SH_URL);
+const L=[['واتساب','💬','#25D366','https://wa.me/?text='+all],['فيسبوك','📘','#1877F2','https://www.facebook.com/sharer/sharer.php?u='+u],['تليجرام','✈️','#229ED9','https://t.me/share/url?url='+u+'&text='+t],['إكس (تويتر)','✖️','#111','https://twitter.com/intent/tweet?text='+t+'&url='+u],['لينكدإن','💼','#0A66C2','https://www.linkedin.com/sharing/share-offsite/?url='+u],['إيميل','✉️','#6b7c88','mailto:?subject='+e('أذكار المسلم')+'&body='+all],['رسالة SMS','📱','#34a853','sms:?&body='+all]];
+let h=L.map(x=>'<a style="background:'+x[2]+'" href="'+x[3]+'" target="_blank" rel="noopener"><span>'+x[1]+'</span>'+x[0]+'</a>').join('');
+if(navigator.share)h='<button style="background:#0f5132;grid-column:1/-1" onclick="shNative()"><span>📤</span>مشاركة من جهازك (كل التطبيقات)</button>'+h;
+h+='<button style="background:#e8c55a;color:#111" onclick="shCopy()"><span>🔗</span>نسخ الرابط</button>';
+document.getElementById('shGrid').innerHTML=h;document.getElementById('shSt').textContent='';document.getElementById('shModal').classList.add('show')}
+function closeShare(){document.getElementById('shModal').classList.remove('show')}
+function shNative(){navigator.share({title:'أذكار المسلم',text:SH_TXT,url:SH_URL}).catch(()=>{})}
+function shCopy(){const st=document.getElementById('shSt'),done=()=>st.textContent='✅ اتنسخ الرابط';
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SH_URL).then(done).catch(()=>{prompt('انسخ الرابط:',SH_URL)});else prompt('انسخ الرابط:',SH_URL)}
 function openNoor(){document.getElementById('noorModal').classList.add('show')}
 function closeNoor(){document.getElementById('noorModal').classList.remove('show')}
 let noor=0; const noorList=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","لَا إِلَهَ إِلَّا اللَّهُ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ الْعَظِيمِ"];
