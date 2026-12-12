@@ -615,9 +615,11 @@ function openShare(){const e=encodeURIComponent,u=e(SH_URL),t=e(SH_TXT),all=e(SH
 const L=[['واتساب','💬','#25D366','https://wa.me/?text='+all],['فيسبوك','📘','#1877F2','https://www.facebook.com/sharer/sharer.php?u='+u],['تليجرام','✈️','#229ED9','https://t.me/share/url?url='+u+'&text='+t],['إكس (تويتر)','✖️','#111','https://twitter.com/intent/tweet?text='+t+'&url='+u],['لينكدإن','💼','#0A66C2','https://www.linkedin.com/sharing/share-offsite/?url='+u],['إيميل','✉️','#6b7c88','mailto:?subject='+e('أذكار المسلم')+'&body='+all],['رسالة SMS','📱','#34a853','sms:?&body='+all]];
 let h=L.map(x=>'<a style="background:'+x[2]+'" href="'+x[3]+'" target="_blank" rel="noopener"><span>'+x[1]+'</span>'+x[0]+'</a>').join('');
 if(navigator.share)h='<button style="background:#0f5132;grid-column:1/-1" onclick="shNative()"><span>📤</span>مشاركة من جهازك (كل التطبيقات)</button>'+h;
+h+='<button style="background:#0084FF" onclick="shMsgr()"><span>💙</span>ماسنجر</button>';
 h+='<button style="background:#e8c55a;color:#111" onclick="shCopy()"><span>🔗</span>نسخ الرابط</button>';
 document.getElementById('shGrid').innerHTML=h;document.getElementById('shSt').textContent='';document.getElementById('shModal').classList.add('show')}
 function closeShare(){document.getElementById('shModal').classList.remove('show')}
+function shMsgr(){const st=document.getElementById('shSt');if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){location.href='fb-messenger://share/?link='+encodeURIComponent(SH_URL);st.textContent='لو ماسنجر مفتحش: اضغط «نسخ الرابط» وابعته في أي محادثة.'}else{shCopy();window.open('https://www.messenger.com/','_blank','noopener');st.textContent='✅ اتنسخ الرابط - الصقه في أي محادثة على ماسنجر'}}
 function shNative(){navigator.share({title:'أذكار المسلم',text:SH_TXT,url:SH_URL}).catch(()=>{})}
 function shCopy(){const st=document.getElementById('shSt'),done=()=>st.textContent='✅ اتنسخ الرابط';
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SH_URL).then(done).catch(()=>{prompt('انسخ الرابط:',SH_URL)});else prompt('انسخ الرابط:',SH_URL)}
