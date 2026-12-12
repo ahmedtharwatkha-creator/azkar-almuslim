@@ -51,6 +51,18 @@ header .audio-top{background:#e8c55a;color:#111}
 .top-actions{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
 .top-actions button{flex:1;min-width:140px;border:1px solid #ddd;background:#fff;padding:11px;border-radius:999px;font-weight:800;cursor:pointer}
 .top-actions .sched{background:#0f5132;color:#fff;border-color:#0f5132}
+#remModal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
+#remModal.show{display:flex}
+#remBox{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+#remBox h3{margin:0 0 8px;color:#0f5132}
+#remBox label{display:block;font-weight:800;margin:10px 0 4px}
+#remBox select{width:100%;padding:10px;border-radius:12px;border:1px solid #ddd;font-size:15px;font-family:inherit}
+#remBox .two{display:flex;gap:8px}
+#remBox button.rb{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;padding:12px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;background:#0f5132;color:#fff}
+#remBox button.rb.alt{background:#e8c55a;color:#111}
+#remBox button.rb.gr{background:#eee;color:#111}
+#remSt{margin-top:10px;font-weight:700;color:#0f5132}
+#remNote{margin-top:10px;font-size:13px;color:#666;line-height:1.7}
 .progress{background:#fff;border-radius:12px;padding:10px;margin-bottom:12px;border:1px solid #eee}
 .bar{height:10px;background:#eee;border-radius:999px;overflow:hidden}
 .bar i{display:block;height:100%;background:#1a9a5a;width:0%;transition:width .2s}
@@ -170,6 +182,7 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <div class="top-actions">
 <button class="sched" onclick="scheduleVisitor('morning')">⏰ ذكّرني بأذكار الصباح في تقويمي</button>
 <button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
+<button class="sched" onclick="openRem()">🔔 تنبيهات الأذكار كل شوية</button>
 </div>
 <div class="reciter-bar"><label for="reciterSel" style="font-weight:800">🎧 الشيخ اللي بتسمع بصوته:</label> <select id="reciterSel" onchange="setSheikh(this.value,null)" style="padding:8px;border-radius:999px;border:1px solid #ddd;font-weight:700;background:#fff"></select></div>
 <div class="note">كل مرة تفتح الصفحة تبدأ من الصفر — تقدمك لا يظهر لأي زائر آخر</div>
@@ -222,6 +235,18 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 </div>
 <div id="mSheet" onclick="if(event.target.id==='mSheet')mSheet(0)"><div id="mSheetIn"><div class="mtabs"><button onclick="mTab(0)">السور</button><button onclick="mTab(1)">الأجزاء والأحزاب</button><button onclick="mTab(2)">الفواصل</button><button onclick="mTab(3)">⚙️</button><button style="flex:none;padding:9px 12px" onclick="mSheet(0)">✕</button></div><div id="mSheetBody"></div></div></div>
 </div>
+<div id="remModal" onclick="if(event.target.id==='remModal')closeRem()"><div id="remBox">
+<h3>🔔 تنبيهات الأذكار</h3>
+<label>كل قد إيه؟</label>
+<select id="remInt"><option value="30">كل نص ساعة</option><option value="60">كل ساعة</option><option value="120">كل ساعتين</option><option value="180">كل 3 ساعات</option><option value="240">كل 4 ساعات</option><option value="360">كل 6 ساعات</option></select>
+<div class="two"><div style="flex:1"><label>من الساعة</label><select id="remFrom"></select></div><div style="flex:1"><label>لحد الساعة</label><select id="remTo"></select></div></div>
+<button class="rb" id="remOnBtn" onclick="remToggle()">🔔 فعّل التنبيهات من المتصفح</button>
+<button class="rb alt" onclick="remIcs()">📅 ضيفها لتقويمي (ملف .ics)</button>
+<button class="rb gr" onclick="remTest()">تجربة تنبيه الآن</button>
+<div id="remSt"></div>
+<div id="remNote">تنبيهات المتصفح بتشتغل طول ما الصفحة مفتوحة (حتى في الخلفية) أو متثبتة على جهازك. لو عايز تنبيه والصفحة مقفولة خالص، استخدم التقويم. الإعدادات بتتحفظ على جهازك إنت بس.</div>
+<button class="rb gr" onclick="closeRem()">إغلاق</button>
+</div></div>
 <div id="playerBar"><div class="pt"><b id="pTitle"></b><button onclick="stopPlay()">✕ إيقاف</button></div><audio id="au" controls preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
 const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
@@ -508,6 +533,36 @@ function mPageAyahs(n){const lo=mG[n],hi=n<MP?mG[n+1]-1:6235,l=[];for(let g=lo;g
 function mListenUi(){const b=document.getElementById('mListenBtn');if(!b)return;b.classList.toggle('on',!!mAud);b.textContent=mAud?'⏹ إيقاف التلاوة':'🎧 استمع للصفحة'}
 function mListen(){if(mAud){stopPlay();return}const n=mBase();mAud={k:currentSheikh,n:n,list:mPageAyahs(n),i:0,url:''};mPlayAyah()}
 function mPlayAyah(){const m=mAud;if(!m)return;const [s,a]=m.list[m.i];m.url=directAyah(m.k,s,a);startPlay(m.url,'صفحة '+m.n+' • سورة '+SURAH_NAMES[s-1]+' آية '+a+' • '+SHEIKH_NAMES[m.k],surahUrl(m.k,s),null);mListenUi()}
+// تنبيهات الأذكار: من المتصفح (Notification) أو ملف تقويم .ics
+let remLast='';
+function remCfg(){return Object.assign({on:false,int:120,from:7,to:23},lsG('azkar_rem',{}))}
+function remRead(){const c=remCfg();c.int=+document.getElementById('remInt').value;c.from=+document.getElementById('remFrom').value;c.to=+document.getElementById('remTo').value;if(c.to<=c.from)c.to=Math.min(23,c.from+1);return c}
+function remUi(){const c=remCfg(),f=document.getElementById('remFrom'),t=document.getElementById('remTo');
+if(!f.options.length){for(let h=0;h<24;h++){const l=(h%12||12)+(h<12?' ص':' م');f.add(new Option(l,h));t.add(new Option(l,h))}}
+document.getElementById('remInt').value=String(c.int);f.value=c.from;t.value=c.to;
+document.getElementById('remOnBtn').textContent=c.on?'🔕 إيقاف تنبيهات المتصفح':'🔔 فعّل التنبيهات من المتصفح';
+document.getElementById('remSt').textContent=c.on?'✅ التنبيهات شغالة':'';}
+function openRem(){remUi();document.getElementById('remModal').classList.add('show')}
+function closeRem(){document.getElementById('remModal').classList.remove('show')}
+function remNotify(){const b=noorList[Math.floor(Math.random()*noorList.length)];const o={body:b,icon:'icon-192.png',tag:'azkar',lang:'ar',dir:'rtl'};
+const direct=()=>{try{new Notification('🤲 وقت الذكر',o)}catch(e){}};
+if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification('🤲 وقت الذكر',o):direct()).catch(direct);else direct()}
+async function remToggle(){const st=document.getElementById('remSt');let c=remRead();
+if(remCfg().on){c.on=false;lsS('azkar_rem',c);remUi();st.textContent='تم إيقاف التنبيهات';return}
+if(!('Notification' in window)){st.textContent='متصفحك مش بيدعم التنبيهات. استخدم التقويم.';return}
+let p=Notification.permission;if(p!=='granted'&&p!=='denied')p=await Notification.requestPermission();
+if(p!=='granted'){st.textContent='لازم تسمح بالتنبيهات من إعدادات المتصفح. أو استخدم التقويم.';return}
+try{if(navigator.serviceWorker)await navigator.serviceWorker.register('sw.js')}catch(e){}
+c.on=true;lsS('azkar_rem',c);remLast=remKey(c);remUi();remNotify();st.textContent='✅ اتفعّلت. سيب الصفحة مفتوحة أو ثبّتها.'}
+function remKey(c){const n=new Date(),m=n.getHours()*60+n.getMinutes(),s=c.from*60;if(m<s||m>c.to*60)return '';return n.toDateString()+'#'+Math.floor((m-s)/c.int)}
+setInterval(()=>{const c=remCfg();if(!c.on||!('Notification' in window)||Notification.permission!=='granted')return;const k=remKey(c);if(k&&k!==remLast){remLast=k;remNotify()}},20000);
+function remTest(){if(!('Notification' in window)){document.getElementById('remSt').textContent='متصفحك مش بيدعم التنبيهات.';return}
+Notification.requestPermission().then(p=>{if(p==='granted')remNotify();else document.getElementById('remSt').textContent='لازم تسمح بالتنبيهات الأول.'})}
+function remIcsText(c){const pad=n=>String(n).padStart(2,'0'),d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());let ev='';
+for(let m=c.from*60,i=0;m<=c.to*60;m+=c.int,i++){const T=ds+'T'+pad(Math.floor(m/60))+pad(m%60)+'00';
+ev+='BEGIN:VEVENT\r\nUID:azkar-'+i+'-'+ds+'@azkar-almuslim\r\nDTSTAMP:'+ds+'T000000Z\r\nDTSTART:'+T+'\r\nDURATION:PT5M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:🤲 وقت الذكر\r\nDESCRIPTION:افتح أذكار المسلم: https://ahmedtharwatkha-creator.github.io/azkar-almuslim/\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:وقت الذكر\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n'}
+return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
+function remIcs(){const c=remRead();lsS('azkar_rem',Object.assign(remCfg(),c));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
 function openNoor(){document.getElementById('noorModal').classList.add('show')}
 function closeNoor(){document.getElementById('noorModal').classList.remove('show')}
 let noor=0; const noorList=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","لَا إِلَهَ إِلَّا اللَّهُ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ الْعَظِيمِ"];
