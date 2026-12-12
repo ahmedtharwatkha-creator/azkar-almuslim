@@ -193,6 +193,7 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
 <button class="sched" onclick="openRem()">🔔 تنبيهات الأذكار كل شوية</button>
 <button class="sched" onclick="openShare()">📤 شارك الصفحة (صدقة جارية)</button>
+<button class="sched" id="instBtn" onclick="installApp()">📲 ثبّت الصفحة على شاشتك</button>
 </div>
 <div class="reciter-bar"><label for="reciterSel" style="font-weight:800">🎧 الشيخ اللي بتسمع بصوته:</label> <select id="reciterSel" onchange="setSheikh(this.value,null)" style="padding:8px;border-radius:999px;border:1px solid #ddd;font-weight:700;background:#fff"></select></div>
 <div class="note">كل مرة تفتح الصفحة تبدأ من الصفر — تقدمك لا يظهر لأي زائر آخر</div>
@@ -260,6 +261,7 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <div id="remNote">تنبيهات المتصفح بتشتغل طول ما الصفحة مفتوحة (حتى في الخلفية) أو متثبتة على جهازك، وبتطلع بصوت الإشعارات العادي بتاع جهازك. لو عايز تنبيه والصفحة مقفولة خالص، استخدم التقويم (الذكر المتكرر في التقويم كل 15 دقيقة على الأقل). الإعدادات بتتحفظ على جهازك إنت بس.</div>
 <button class="rb gr" onclick="closeRem()">إغلاق</button>
 </div></div>
+<div id="inModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center;padding:16px" onclick="if(event.target.id==='inModal')this.style.display='none'"><div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:18px;text-align:right;line-height:1.9;max-height:85vh;overflow:auto"><h3 style="margin:0 0 6px;color:#0f5132">📲 تثبيت على الشاشة</h3><div id="inBody"></div><button onclick="document.getElementById('inModal').style.display='none'" style="margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;background:#0f5132;color:#fff;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer">تمام</button></div></div>
 <div id="shModal" onclick="if(event.target.id==='shModal')closeShare()"><div id="shBox">
 <h3>📤 شارك أذكار المسلم</h3>
 <div style="color:#666;font-size:13px">«مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ». اختار المنصة:</div>
@@ -594,6 +596,19 @@ const add=(hm,sum,desc)=>{ev+='BEGIN:VEVENT\r\nUID:azkar-'+(u++)+'-'+ds+'@azkar-
 if(c.rep.e){const st=Math.max(15,c.rep.int);for(let m=c.rep.from*60;m<c.rep.to*60;m+=st)add(pad(Math.floor(m/60))+pad(m%60),'🤲 وقت الذكر','سبّح واذكر الله.')}
 return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
 function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+// تثبيت الصفحة على الشاشة
+let _dip=null;
+const _isStd=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dip=e});
+window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElementById('instBtn');if(b)b.style.display='none'});
+if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
+function _inShow(h){document.getElementById('inBody').innerHTML=h;document.getElementById('inModal').style.display='flex'}
+async function installApp(){
+if(_dip){_dip.prompt();try{await _dip.userChoice}catch(e){}_dip=null;return}
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios){_inShow('<b>على الآيفون / الآيباد (من Safari):</b><ol style="margin:6px 0;padding-right:20px"><li>اضغط زر المشاركة <b>⬆️</b> في أسفل الشاشة.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«إضافة»</b> وهتلاقي الأيقونة جنب تطبيقاتك.</li></ol><small>لو فاتح من فيسبوك أو ماسنجر: اضغط ⋯ واختار «فتح في Safari» الأول.</small>');return}
+if(/Android/.test(ua)){_inShow('<b>على الأندرويد (من Chrome):</b><ol style="margin:6px 0;padding-right:20px"><li>اضغط القائمة <b>⋮</b> فوق.</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b>.</li></ol><small>لو فاتح من فيسبوك: اضغط ⋯ واختار «فتح في المتصفح» الأول.</small>');return}
+_inShow('<b>على الكمبيوتر (Chrome / Edge):</b><ol style="margin:6px 0;padding-right:20px"><li>دوّر على أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان.</li><li>أو القائمة <b>⋮</b> ← <b>«حفظ ومشاركة»</b> ← <b>«تثبيت الصفحة كتطبيق»</b>.</li></ol>')}
 // مشاركة الصفحة على كل المنصات
 const SH_URL='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/',SH_TXT='أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء + المصحف الشريف. من غير برنامج ومن غير إعلانات. ابعته لحد بتحبه وخليه صدقة جارية 🤲';
 function openShare(){const e=encodeURIComponent,u=e(SH_URL),t=e(SH_TXT),all=e(SH_TXT+'\n'+SH_URL);
