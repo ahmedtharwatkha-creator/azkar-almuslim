@@ -605,7 +605,7 @@ window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElemen
 if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
 function _inShow(h){document.getElementById('inBody').innerHTML=h;document.getElementById('inModal').style.display='flex'}
 async function installApp(){
-if(_dip){_dip.prompt();try{await _dip.userChoice}catch(e){}_dip=null;return}
+if(_dip){try{_dip.prompt();const ch=await _dip.userChoice;_dip=null;if(ch&&ch.outcome==='accepted')return}catch(e){_dip=null}}
 const ua=navigator.userAgent;
 if(/Electron|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|TikTok|Snapchat|; wv\)/i.test(ua)){_inShow('<b>المتصفح ده (جوه تطبيق) مش بيدعم التثبيت.</b><br>افتح الرابط في <b>Chrome</b> أو <b>Edge</b> (أو <b>Safari</b> على الآيفون) وبعدين اضغط الزر تاني وهيتثبت بجد.<br><button onclick="navigator.clipboard&&navigator.clipboard.writeText(SH_URL);this.textContent=\'✅ اتنسخ الرابط\'" style="margin-top:8px;border:0;border-radius:10px;padding:8px 14px;background:#e8c55a;font-weight:800;font-family:inherit;cursor:pointer">🔗 نسخ الرابط</button>');return}
 const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
