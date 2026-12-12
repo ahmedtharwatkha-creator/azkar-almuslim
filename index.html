@@ -606,7 +606,9 @@ if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='no
 function _inShow(h){document.getElementById('inBody').innerHTML=h;document.getElementById('inModal').style.display='flex'}
 async function installApp(){
 if(_dip){_dip.prompt();try{await _dip.userChoice}catch(e){}_dip=null;return}
-const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ua=navigator.userAgent;
+if(/Electron|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|TikTok|Snapchat|; wv\)/i.test(ua)){_inShow('<b>المتصفح ده (جوه تطبيق) مش بيدعم التثبيت.</b><br>افتح الرابط في <b>Chrome</b> أو <b>Edge</b> (أو <b>Safari</b> على الآيفون) وبعدين اضغط الزر تاني وهيتثبت بجد.<br><button onclick="navigator.clipboard&&navigator.clipboard.writeText(SH_URL);this.textContent=\'✅ اتنسخ الرابط\'" style="margin-top:8px;border:0;border-radius:10px;padding:8px 14px;background:#e8c55a;font-weight:800;font-family:inherit;cursor:pointer">🔗 نسخ الرابط</button>');return}
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 if(ios){_inShow('<b>على الآيفون / الآيباد (من Safari):</b><ol style="margin:6px 0;padding-right:20px"><li>اضغط زر المشاركة <b>⬆️</b> في أسفل الشاشة.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«إضافة»</b> وهتلاقي الأيقونة جنب تطبيقاتك.</li></ol><small>لو فاتح من فيسبوك أو ماسنجر: اضغط ⋯ واختار «فتح في Safari» الأول.</small>');return}
 if(/Android/.test(ua)){_inShow('<b>على الأندرويد (من Chrome):</b><ol style="margin:6px 0;padding-right:20px"><li>اضغط القائمة <b>⋮</b> فوق.</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b>.</li></ol><small>لو فاتح من فيسبوك: اضغط ⋯ واختار «فتح في المتصفح» الأول.</small>');return}
 _inShow('<b>على الكمبيوتر (Chrome / Edge):</b><ol style="margin:6px 0;padding-right:20px"><li>دوّر على أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان.</li><li>أو القائمة <b>⋮</b> ← <b>«حفظ ومشاركة»</b> ← <b>«تثبيت الصفحة كتطبيق»</b>.</li></ol>')}
