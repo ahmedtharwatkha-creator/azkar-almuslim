@@ -48,8 +48,8 @@ header button{background:#fff;color:#0f5132;border:0;border-radius:999px;padding
 header .title{flex:1;text-align:center;font-weight:900;font-size:16px}
 header .audio-top{background:#e8c55a;color:#111}
 .wrap{max-width:760px;margin:0 auto;padding:64px 12px 120px}
-.top-actions{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
-.top-actions button{flex:1;min-width:140px;border:1px solid #ddd;background:#fff;padding:11px;border-radius:999px;font-weight:800;cursor:pointer}
+.top-actions{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.top-actions button{flex:1;min-width:104px;border:1px solid #ddd;background:#fff;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12.5px;line-height:1.5;cursor:pointer}
 .top-actions .sched{background:#0f5132;color:#fff;border-color:#0f5132}
 #remModal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px}
 #remModal.show{display:flex}
@@ -106,7 +106,7 @@ header .audio-top{background:#e8c55a;color:#111}
 .ghost{background:transparent;color:#e8c55a;border:1px solid #555;width:100%;padding:13px;border-radius:999px;font-weight:800;margin-top:10px;cursor:pointer}
 #quranView{position:fixed;inset:0;background:#f6f1e7;z-index:60;display:none;overflow:auto;padding:12px}
 #quranView.open{display:block}
-.qtab{width:100%;margin:10px 0 0;padding:12px;border:0;border-radius:999px;background:#e8c55a;color:#111;font-weight:900;font-size:16px;cursor:pointer}
+.qtab{width:100%;margin:8px 0 0;padding:8px;border:0;border-radius:999px;background:#e8c55a;color:#111;font-weight:800;font-size:14px;cursor:pointer}
 .listen{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:999px;background:#0f5132;color:#fff!important;font-weight:800;text-decoration:none;font-size:15px}
 .srow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .srow .num{min-width:34px;height:34px;border-radius:50%;background:#e9f7ef;color:#0f5132;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -599,6 +599,7 @@ function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href
 // تثبيت الصفحة على الشاشة
 let _dip=null;
 const _isStd=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dip=e});
 window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElementById('instBtn');if(b)b.style.display='none'});
 if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
