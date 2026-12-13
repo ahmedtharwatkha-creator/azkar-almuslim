@@ -176,6 +176,39 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 .menu-btn svg{display:block}
 .note{background:#fff3cd;border:1px solid #e8d27a;border-radius:12px;padding:12px;font-weight:700;text-align:center;margin-bottom:12px}
 </style>
+<style id="viewcss">
+/* نسخة الموبايل: ألوان دافئة هادية وخط أكبر وأزرار مريحة للّمس */
+body.vm{background:#efe6d0;color:#2b2518;-webkit-text-size-adjust:100%}
+body.vm header{background:#1c5a40;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+body.vm .wrap{padding-left:10px;padding-right:10px}
+body.vm .top-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.vm .top-actions button{min-width:0;padding:9px 8px;font-size:13.5px;border-radius:14px}
+body.vm .qtab{padding:12px;font-size:16px;border-radius:16px;margin-top:10px}
+body.vm .progress{background:#fbf7ec;border-color:#e3d9bd}
+body.vm .cat-title{font-size:21px;margin:18px 4px 12px}
+body.vm .card{background:#fbf7ec;border:1px solid #e3d9bd;border-radius:20px;padding:20px 18px;margin-bottom:16px;box-shadow:none}
+body.vm .card h3{font-size:16px;color:#2f6b4f;font-weight:800;margin-bottom:10px}
+body.vm .card p{font-size:24px;line-height:2.3;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',system-ui,serif;color:#2b2518;text-align:center;word-spacing:1px}
+body.vm .meta{text-align:center;font-size:13.5px;margin-top:12px}
+body.vm .row button{min-height:54px;font-size:18px;border-radius:16px;background:#2f6b4f}
+body.vm .btn-count{background:#2f6b4f}
+body.vm .done{opacity:.55;background:#eef3e6}
+body.vm header .title{font-size:14px;line-height:1.3}
+body.vm header button{padding:7px 10px;font-size:13px}
+/* نسخة الكمبيوتر: عرض أوسع وبطاقات في عمودين */
+body.vd .wrap{max-width:1120px;padding-left:24px;padding-right:24px}
+body.vd .top-actions button{flex:0 1 auto;min-width:150px;font-size:14px;padding:9px 16px}
+body.vd .qtab{max-width:540px;margin-left:auto;margin-right:auto;display:block;font-size:16px;padding:11px}
+body.vd .card p{font-size:23px;line-height:2.1}
+body.vd .row button:hover,body.vd .top-actions button:hover,body.vd .qtab:hover{filter:brightness(1.07)}
+body.vd .card{transition:box-shadow .15s}
+body.vd .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.09)}
+@media(min-width:900px){
+body.vd #list{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+body.vd #list .cat-title{grid-column:1/-1}
+body.vd #list .card{margin:0}
+}
+</style>
 </head>
 <body>
 <header id="header">
@@ -193,6 +226,7 @@ button.listen{border:0;cursor:pointer;font-family:inherit}
 <button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
 <button class="sched" onclick="openRem()">🔔 تنبيهات الأذكار كل شوية</button>
 <button class="sched" onclick="openShare()">📤 شارك الصفحة (صدقة جارية)</button>
+<button class="sched" id="viewBtn" onclick="toggleView()">🖥️ نسخة الكمبيوتر</button>
 <button class="sched" id="instBtn" onclick="installApp()">📲 ثبّت الصفحة على شاشتك</button>
 </div>
 <div class="reciter-bar"><label for="reciterSel" style="font-weight:800">🎧 الشيخ اللي بتسمع بصوته:</label> <select id="reciterSel" onchange="setSheikh(this.value,null)" style="padding:8px;border-radius:999px;border:1px solid #ddd;font-weight:700;background:#fff"></select></div>
@@ -596,6 +630,11 @@ const add=(hm,sum,desc)=>{ev+='BEGIN:VEVENT\r\nUID:azkar-'+(u++)+'-'+ds+'@azkar-
 if(c.rep.e){const st=Math.max(15,c.rep.int);for(let m=c.rep.from*60;m<c.rep.to*60;m+=st)add(pad(Math.floor(m/60))+pad(m%60),'🤲 وقت الذكر','سبّح واذكر الله.')}
 return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
 function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+// نسختين في صفحة واحدة: موبايل / كمبيوتر
+function setView(v,save){document.body.classList.remove('vm','vd');document.body.classList.add(v==='d'?'vd':'vm');const b=document.getElementById('viewBtn');if(b)b.textContent=v==='d'?'📱 نسخة الموبايل':'🖥️ نسخة الكمبيوتر';if(save){try{localStorage.setItem('azkar_view',v)}catch(e){}}if(typeof fixTop==='function')fixTop()}
+function curView(){return document.body.classList.contains('vd')?'d':'m'}
+function toggleView(){setView(curView()==='d'?'m':'d',true)}
+(function(){let v=null;try{v=localStorage.getItem('azkar_view')}catch(e){}if(v!=='m'&&v!=='d')v=window.innerWidth<820?'m':'d';setView(v,false)})();
 // ضبط مسافة الهيدر الثابت علشان مايغطيش المحتوى
 function fixTop(){const h=document.getElementById('header'),w=document.querySelector('.wrap');if(h&&w)w.style.paddingTop=(h.offsetHeight+10)+'px'}
 window.addEventListener('load',fixTop);window.addEventListener('resize',fixTop);window.addEventListener('orientationchange',fixTop);fixTop();setTimeout(fixTop,400);
