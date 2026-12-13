@@ -232,8 +232,6 @@ body.vm .rcbox{background:#f6edd2;border-color:#e3d3a0}
 <button class="qtab" onclick="openQuran()">📖 سماع القرآن الكريم بصوت الشيخ</button>
 <button class="qtab" style="background:#0f5132;color:#fff" onclick="openMushaf()">📜 المصحف الشريف (صور مصحف المدينة)</button>
 <div class="top-actions">
-<button class="sched" onclick="scheduleVisitor('morning')">⏰ ذكّرني بأذكار الصباح في تقويمي</button>
-<button class="sched" onclick="scheduleVisitor('evening')">⏰ ذكّرني بأذكار المساء في تقويمي</button>
 <button class="sched" onclick="openRem()">🔔 تنبيهات الأذكار كل شوية</button>
 <button class="sched" onclick="openShare()">📤 شارك الصفحة (صدقة جارية)</button>
 <button class="sched" id="viewBtn" onclick="toggleView()">🖥️ نسخة الكمبيوتر</button>
@@ -302,7 +300,9 @@ body.vm .rcbox{background:#f6edd2;border-color:#e3d3a0}
 <div class="rr"><label><input type="checkbox" id="rE_rep"> 🤲 ذكر معين كل</label><select id="rI"><option value="5">5 دقايق</option><option value="10">10 دقايق</option><option value="15">15 دقيقة</option><option value="30">نص ساعة</option><option value="60">ساعة</option><option value="120">ساعتين</option></select></div>
 <div class="rr"><span style="font-weight:700">في الفترة من</span><span><select id="rF"></select> إلى <select id="rTo"></select></span></div>
 <button class="rb" id="remOnBtn" onclick="remToggle()">🔔 فعّل التنبيهات من المتصفح</button>
-<button class="rb alt" onclick="remIcs()">📅 ضيفها لتقويمي (ملف .ics)</button>
+<button class="rb alt" onclick="remIcs()">📅 ضيف الأذكار لتقويمي (جدولة يومية)</button>
+<button class="rb alt" onclick="remG()">📆 أو افتحها في جوجل كلندر</button>
+<div id="remG"></div>
 <button class="rb gr" onclick="remTest()">تجربة تنبيه الآن</button>
 <div id="remSt"></div>
 <div id="remNote">تنبيهات المتصفح بتشتغل طول ما الصفحة مفتوحة (حتى في الخلفية) أو متثبتة على جهازك، وبتطلع بصوت الإشعارات العادي بتاع جهازك. لو عايز تنبيه والصفحة مقفولة خالص، استخدم التقويم (الذكر المتكرر في التقويم كل 15 دقيقة على الأقل). الإعدادات بتتحفظ على جهازك إنت بس.</div>
@@ -642,7 +642,13 @@ const add=(hm,sum,desc)=>{ev+='BEGIN:VEVENT\r\nUID:azkar-'+(u++)+'-'+ds+'@azkar-
 ['morning','evening','sleep'].forEach(k=>{if(c[k].e)add(c[k].t.replace(':',''),REM_TXT[k][0],REM_TXT[k][1]+'.')});
 if(c.rep.e){const st=Math.max(15,c.rep.int);for(let m=c.rep.from*60;m<c.rep.to*60;m+=st)add(pad(Math.floor(m/60))+pad(m%60),'🤲 وقت الذكر','سبّح واذكر الله.')}
 return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
-function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+function remG(){const c=remSaveUi(),pad=n=>String(n).padStart(2,'0'),d=new Date(),ds=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const nm={morning:'☀️ الصباح',evening:'🌙 المساء',sleep:'😴 قبل النوم'};let h='';
+['morning','evening','sleep'].forEach(k=>{if(!c[k].e)return;const t=c[k].t.replace(':',''),t2=pad((+c[k].t.slice(0,2)+(+c[k].t.slice(3)>=55?1:0))%24)+pad((+c[k].t.slice(3)+5)%60);
+const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(REM_TXT[k][0])+'&details='+encodeURIComponent(REM_TXT[k][1]+'. https://ahmedtharwatkha-creator.github.io/azkar-almuslim/')+'&dates='+ds+'T'+t+'00/'+ds+'T'+t2+'00&recur='+encodeURIComponent('RRULE:FREQ=DAILY');
+h+='<a class="rb gr" style="display:block;text-decoration:none;text-align:center;margin-top:6px" target="_blank" rel="noopener" href="'+u+'">إضافة '+nm[k]+' ('+c[k].t+') لجوجل كلندر</a>'});
+document.getElementById('remG').innerHTML=h||'<div style="margin-top:6px">فعّل واحد على الأقل من الأذكار الأول (صباح / مساء / نوم).</div>'}
+function remIcs(){const c=remSaveUi();if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(remIcsText(c));document.getElementById('remSt').textContent='لو ظهرت لك «إضافة إلى التقويم» اضغط «إضافة الكل».';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
 // نسختين في صفحة واحدة: موبايل / كمبيوتر
 function setView(v,save){document.body.classList.remove('vm','vd');document.body.classList.add(v==='d'?'vd':'vm');const b=document.getElementById('viewBtn');if(b)b.textContent=v==='d'?'📱 نسخة الموبايل':'🖥️ نسخة الكمبيوتر';if(save){try{localStorage.setItem('azkar_view',v)}catch(e){}}if(typeof fixTop==='function')fixTop()}
 function curView(){return document.body.classList.contains('vd')?'d':'m'}
@@ -686,15 +692,6 @@ function closeNoor(){document.getElementById('noorModal').classList.remove('show
 let noor=0; const noorList=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","لَا إِلَهَ إِلَّا اللَّهُ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ الْعَظِيمِ"];
 function noorInc(){noor++; document.getElementById('noorCount').innerText=noor; if(navigator.vibrate) navigator.vibrate(15)}
 function noorNext(){document.getElementById('noorText').innerText=noorList[Math.floor(Math.random()*noorList.length)]; noor=0; document.getElementById('noorCount').innerText=0}
-// جدولة الزائر في تقويمه هو - مش تقويم صاحب الصفحة
-function scheduleVisitor(type){
-let isMorning=type==='morning';
-let title=isMorning?'أذكار الصباح':'أذكار المساء';
-let desc='افتح أذكار المسلم وابدأ من آية الكرسي بنفس ترتيب Prayer Now. الرابط: https://www.meta.ai/share/a/ec744c4b-5b4c-4b1e-a21f-1404e24a07de';
-let url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(desc)+'&recur=RRULE:FREQ=DAILY';
-window.open(url,'_blank');
-}
-
 // ===== تشغيل مباشر داخل الصفحة (محتاج الصفحة تكون مرفوعة على استضافة عادية) =====
 const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',husary:'https://server13.mp3quran.net/husr/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/'};
 const EVERY={alafasy:'Alafasy_128kbps',husary:'Husary_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps'};
