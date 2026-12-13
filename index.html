@@ -208,6 +208,16 @@ body.vd #list{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:st
 body.vd #list .cat-title{grid-column:1/-1}
 body.vd #list .card{margin:0}
 }
+.rcbox{background:#fff8e1;border:1px solid #ecd9a0;border-radius:16px;padding:12px;margin:8px 0 14px}
+body.vm .rcbox{background:#f6edd2;border-color:#e3d3a0}
+.rcbox h4{margin:0 0 8px;color:#0f5132;font-size:16px}
+#rcSearch{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:999px;border:1px solid #d8c88f;font-size:16px;font-family:inherit;background:#fff}
+#rcRes,#rcMo{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rcb{border:1px solid #d8c88f;background:#fff;color:#222;border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.rcb.on{background:#0f5132;color:#fff;border-color:#0f5132}
+.rcmsg{width:100%;color:#555;font-size:14px;line-height:1.8}
+#rcPlayer{margin-top:10px}
+#rcAll{display:block;width:100%;border:0;border-radius:14px;padding:13px;background:#0f5132;color:#fff;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -250,6 +260,9 @@ body.vd #list .card{margin:0}
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>📖 سماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
 <div style="max-width:760px;margin:0 auto">
 <p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
+<div class="rcbox"><h4>🔎 ابحث عن أي شيخ تاني وشغّل ختمته المرتلة</h4>
+<input id="rcSearch" type="search" placeholder="اكتب اسم الشيخ… مثلاً: المنشاوي، ماهر، الحذيفي" oninput="rcSearch()" autocomplete="off">
+<div id="rcRes"></div><div id="rcMo"></div><div id="rcPlayer"></div></div>
 <div class="sheikh-row" id="qSheikhRow"></div>
 <a id="qFull" class="listen" href="#" rel="noopener" style="display:block;text-align:center;margin:6px 0 10px"></a>
 <input id="qSearch" type="search" placeholder="🔍 ابحث عن سورة…" oninput="renderQuranList()" style="width:100%;padding:12px;border-radius:999px;border:1px solid #ddd;font-size:16px;margin-bottom:10px">
@@ -709,7 +722,7 @@ if(n) playSurah(k,n,false);
 function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show')}
 (function(){
 const a=document.getElementById('au');
-a.addEventListener('ended',()=>{ if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
+a.addEventListener('ended',()=>{ if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
 a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
 })();
 function playerHtml(t){
@@ -732,6 +745,40 @@ html+=`<div class="srow"><div class="num">${i+1}</div><div class="nm">سورة $
 });
 document.getElementById('quranList').innerHTML=html||'<div class="meta">مفيش سورة بالاسم ده</div>';
 }
+// البحث عن شيوخ تانيين (من موقع mp3quran.net)
+let RC=null,RCP=null,rcT=0;
+const _dia=new RegExp('['+String.fromCharCode(1611)+'-'+String.fromCharCode(1631)+String.fromCharCode(1648)+String.fromCharCode(1600)+']','g');
+const _nrm=s=>(s||'').replace(_dia,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ +/g,' ').trim().toLowerCase();
+const _esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rcLoad(){if(RC)return RC;const r=await fetch('https://mp3quran.net/api/v3/reciters?language=ar');if(!r.ok)throw new Error('x');RC=(await r.json()).reciters;RC.forEach(x=>{x._n=_nrm(x.name)});return RC}
+async function rcSearch(){
+const q=_nrm(document.getElementById('rcSearch').value),res=document.getElementById('rcRes'),my=++rcT;
+document.getElementById('rcMo').innerHTML='';document.getElementById('rcPlayer').innerHTML='';
+if(q.length<2){res.innerHTML='';return}
+res.innerHTML='<div class="rcmsg">⏳ بدوّر…</div>';
+try{await rcLoad()}catch(e){res.innerHTML='<div class="rcmsg">تعذّر تحميل قائمة الشيوخ. تأكد من النت، أو ابحث مباشرة في <a href="https://mp3quran.net/ar" target="_blank" rel="noopener">موقع mp3quran</a>.</div>';return}
+if(my!==rcT)return;
+const w=q.split(' '),hit=RC.filter(x=>x.moshaf&&x.moshaf.length&&w.every(t=>x._n.includes(t))).slice(0,30);
+res.innerHTML=hit.length?hit.map(x=>'<button class="rcb" onclick="rcPick('+x.id+')">'+_esc(x.name)+'</button>').join(''):'<div class="rcmsg">مفيش شيخ بالاسم ده. جرّب كتابة جزء تاني من الاسم، أو ابحث في <a href="https://mp3quran.net/ar" target="_blank" rel="noopener">موقع mp3quran</a>.</div>';
+}
+function rcPick(id){
+const r=RC.find(x=>x.id===id);if(!r)return;
+const ms=r.moshaf.slice().sort((a,b)=>((/مرتل/.test(b.name)?1:0)-(/مرتل/.test(a.name)?1:0))||(b.surah_total-a.surah_total));
+document.getElementById('rcRes').innerHTML='<div class="rcmsg"><b>🎙️ '+_esc(r.name)+'</b> — اختار الرواية:</div>';
+document.getElementById('rcMo').innerHTML=ms.map(m=>'<button class="rcb" data-m="'+m.id+'" onclick="rcMoshaf('+r.id+','+m.id+')">'+_esc(m.name)+(m.surah_total<114?' ('+m.surah_total+' سورة)':'')+'</button>').join('');
+rcMoshaf(r.id,ms[0].id);
+}
+function rcMoshaf(rid,mid){
+const r=RC.find(x=>x.id===rid),m=r.moshaf.find(x=>x.id===mid);if(!m)return;
+document.querySelectorAll('#rcMo .rcb').forEach(b=>b.classList.toggle('on',b.dataset.m===String(mid)));
+const av=m.surah_list.split(',').map(Number).filter(n=>n>=1&&n<=114).sort((a,b)=>a-b);
+RCP={srv:m.server,av:av,nm:r.name};
+let h='<button id="rcAll" onclick="rcPlay(RCP,'+av[0]+')">▶ شغّل الختمة كاملة متتابعة ('+_esc(m.name)+')</button>';
+h+=av.map(n=>'<div class="srow"><div class="num">'+n+'</div><div class="nm">سورة '+SURAH_NAMES[n-1]+'</div><button class="listen" onclick="rcPlay(RCP,'+n+')">▶ استمع</button></div>').join('');
+document.getElementById('rcPlayer').innerHTML=h;
+}
+function rcPlay(c,n){const u=c.srv+pad3(n)+'.mp3';startPlay(u,'سورة '+SURAH_NAMES[n-1]+' - '+c.nm,u,{c:c,n:n})}
+function rcNext(){const c=curSeq.c,nx=c.av.find(x=>x>curSeq.n);if(nx)rcPlay(c,nx)}
 document.getElementById('reciterSel').innerHTML=SHEIKHS.map(s=>`<option value="${s.k}">${s.name}</option>`).join('');
 renderDrawer(); renderList();
 </script>
