@@ -340,6 +340,14 @@ body .card.ac p{background:linear-gradient(180deg,#fffdf4,#f6edd2);border:2px so
 body.vm .card.ac p{font-size:24px}
 body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-color:#1f8a5b}
 </style>
+<style id="guidecss">
+.gdhead{background:linear-gradient(180deg,#fffdf4,#f6edd2);border:2px solid #e8c55a;border-radius:18px;padding:12px;text-align:center;color:#0f5132;font-weight:900;font-size:18px;margin-bottom:10px}
+.gdhead small{display:block;color:#7a6a3a;font-size:13px;font-weight:700;margin-top:2px}
+.gd{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e6dcc0;border-radius:16px;padding:10px 12px;margin:8px 0}
+.gi{flex:none;width:40px;height:40px;border-radius:50%;background:#0f5132;color:#e8c55a;display:flex;align-items:center;justify-content:center;font-size:20px}
+.gd b{color:#0f5132;font-size:16px}.gd p{margin:2px 0 0;font-size:14.5px;line-height:1.8;color:#2b2518}
+.gdtip{background:#fff3cd;border:1px solid #e8d27a;border-radius:14px;padding:9px 12px;color:#6b5400;font-weight:800;font-size:13.5px;margin-top:10px;text-align:center}
+</style>
 </head>
 <body>
 <header id="header">
@@ -362,7 +370,7 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 
 <div id="vSheet" onclick="if(event.target.id==='vSheet')vClose()"><div class="vin"><div class="vhead"><b id="vTitle">📖 آيات الصفحة</b><button onclick="vClose()">✕</button></div><div class="vhint">▶ تسمع الآية لوحدها • 📚 التفسير الميسر • 🔤 معاني الكلمات (الميسر في غريب القرآن)</div><div id="vList"></div></div></div>
 <div id="moreSheet" onclick="if(event.target.id==='moreSheet')closeMore()"><div class="msin"><div class="mshead"><b>☰ المزيد</b><button onclick="closeMore()">✕</button></div>
-<div class="mstabs"><button class="on" id="mt0" onclick="mtab(0)">⚙️ خدمات</button><button id="mt1" onclick="mtab(1)">✨ معنى اسم التطبيق</button></div>
+<div class="mstabs"><button class="on" id="mt0" onclick="mtab(0)">⚙️ خدمات</button><button id="mt2" onclick="mtab(2)">📘 إرشادات</button><button id="mt1" onclick="mtab(1)">✨ معنى الاسم</button></div>
 <div class="msgrid" id="msg0">
 <button onclick="closeMore();openRem()"><span>🔔</span>تنبيهات وتذكير الأذكار</button>
 <button onclick="closeMore();openShare()"><span>📤</span>شارك الصفحة (صدقة جارية)</button>
@@ -371,6 +379,7 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 <button onclick="closeMore();openNoor()"><span>📿</span>خاتم التسبيح</button>
 <button onclick="closeMore();openAudio()"><span>🎧</span>الأذكار بالصوت</button>
 </div>
+<div id="msg2" class="msabout"><div class="gdhead">أهلًا بيك في «لعلّك ترضى» 🌿<small>دليل سريع يوريك كل حاجة في الصفحة</small></div><div class="gd"><span class="gi">☰</span><div><b>قائمة الأذكار</b><p>اضغط عليها تفتح أقسام الأذكار: الصباح، المساء، النوم، وغيرهم. اختار القسم وابدأ.</p></div></div><div class="gd"><span class="gi">🤲</span><div><b>عدّاد الذكر</b><p>اضغط الزرار الأخضر الكبير كل مرة تقول الذكر. الشريط فوقه بيوريك «عدّيت كام وباقي كام»، ولما تخلّص الكارت يبقى أخضر وعليه «تم — تقبّل الله».</p></div></div><div class="gd"><span class="gi">▶</span><div><b>الاستماع للذكر</b><p>كل ذكر عليه زرار استمع بصوت الشيخ اللي اخترته. غيّر الشيخ من القائمة اللي فوق.</p></div></div><div class="gd"><span class="gi">🎧</span><div><b>سماع القرآن</b><p>من «سماع القرآن» اختار القارئ (وفيه بحث بالاسم) والسورة وسمعها كاملة.</p></div></div><div class="gd"><span class="gi">📜</span><div><b>قراءة القرآن</b><p>«قراءة القرآن» بيفتح المصحف صفحة صفحة. اسحب يمين وشمال للتنقل، وارقام الصفحات تحت كل صفحة. جوه الإعدادات: وضع ليلي وفواصل وفهرس الأجزاء.</p></div></div><div class="gd"><span class="gi">📖</span><div><b>آيات وتفسير</b><p>في المصحف اضغط «آيات وتفسير»: استمع للآية لوحدها، واقرأ التفسير الميسر، وشوف معاني الكلمات الغريبة.</p></div></div><div class="gd"><span class="gi">📿</span><div><b>خاتم التسبيح</b><p>عدّاد تسبيح: اختار الذكر والهدف (33 أو 100 أو 1000)، واضغط الدايرة. بتحسب لك الدورات والإجمالي.</p></div></div><div class="gd"><span class="gi">🔔</span><div><b>التنبيهات</b><p>من «المزيد ← تنبيهات» فعّل أذكار الصباح والمساء والنوم بمواعيدك، أو أضفها لتقويم الموبايل علشان توصلك حتى لو الصفحة مقفولة.</p></div></div><div class="gd"><span class="gi">📲</span><div><b>التثبيت والمشاركة</b><p>«ثبّت الصفحة» بيحطها على شاشتك زي أي تطبيق. و«شارك الصفحة» لواتساب وفيسبوك وغيرهم، وتبقى صدقة جارية.</p></div></div><div class="gdtip">💡 كل ما تحتاج مساعدة افتح «المزيد ← إرشادات».</div></div>
 <div id="msg1" class="msabout"><div class="mverse"><b>﴿</b>فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ غُرُوبِهَا وَمِنْ ءَانَآئِ ٱلَّيْلِ فَسَبِّحْ وَأَطْرَافَ ٱلنَّهَارِ <b>لَعَلَّكَ تَرْضَىٰ﴾</b><div class="mref">سورة طه • الآية 130</div></div>
 <h4>🌿 ليه الاسم ده؟</h4><p>الآية بتدعو للتسبيح والذكر في أوقات اليوم: قبل الشروق، وقبل الغروب، وساعات من الليل، وأطراف النهار. وبتختم بالرجاء: <span class="mpill">لعلّك ترضى</span> يعني تنال من الله من الثواب ما يرضيك.</p>
 <h4>🤲 وإزاي التطبيق بيرتبط بيها؟</h4><p>• أذكار الصباح والمساء ✓<br>• تنبيهات تذكّرك في أوقاتها ✓<br>• القرآن سماعًا وقراءة وتفسيرًا ✓<br>الفكرة إنك تفضل على ذكر الله طول يومك، رجاءً إنك ترضى.</p>
@@ -837,8 +846,8 @@ w.textContent='';w.appendChild(vEl('h5','','معاني الكلمات — الم
 w.appendChild(document.createTextNode(t===null?'ما قدرتش أحمّل المعاني. اتأكد من الإنترنت وجرّب تاني.':(t||'الآية دي مفيهاش كلمات غريبة محتاجة شرح.')));
 }
 // قائمة المزيد + تلميح الهيدر
-function mtab(i){document.getElementById('msg0').style.display=i?'none':'';document.getElementById('msg1').classList.toggle('show',!!i);document.getElementById('mt0').classList.toggle('on',!i);document.getElementById('mt1').classList.toggle('on',!!i)}
-function openMore(){mtab(0);document.getElementById('moreSheet').classList.add('show');hideTip()}
+function mtab(i){document.getElementById('msg0').style.display=i?'none':'';document.getElementById('msg1').classList.toggle('show',i===1);document.getElementById('msg2').classList.toggle('show',i===2);[0,1,2].forEach(k=>document.getElementById('mt'+k).classList.toggle('on',k===i))}
+function openMore(i){mtab(i||0);document.getElementById('moreSheet').classList.add('show');hideTip()}
 function closeMore(){document.getElementById('moreSheet').classList.remove('show')}
 function hideTip(){const t=document.getElementById('htip');if(t){t.remove();if(typeof fixTop==='function')fixTop()}}
 setTimeout(hideTip,9000);
