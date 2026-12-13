@@ -596,6 +596,9 @@ const add=(hm,sum,desc)=>{ev+='BEGIN:VEVENT\r\nUID:azkar-'+(u++)+'-'+ds+'@azkar-
 if(c.rep.e){const st=Math.max(15,c.rep.int);for(let m=c.rep.from*60;m<c.rep.to*60;m+=st)add(pad(Math.floor(m/60))+pad(m%60),'🤲 وقت الذكر','سبّح واذكر الله.')}
 return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//azkar-almuslim//AR\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'}
 function remIcs(){const c=remSaveUi();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+// ضبط مسافة الهيدر الثابت علشان مايغطيش المحتوى
+function fixTop(){const h=document.getElementById('header'),w=document.querySelector('.wrap');if(h&&w)w.style.paddingTop=(h.offsetHeight+10)+'px'}
+window.addEventListener('load',fixTop);window.addEventListener('resize',fixTop);window.addEventListener('orientationchange',fixTop);fixTop();setTimeout(fixTop,400);
 // تثبيت الصفحة على الشاشة
 let _dip=null;
 const _isStd=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
