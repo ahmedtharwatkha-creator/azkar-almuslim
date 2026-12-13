@@ -21,9 +21,9 @@
 <meta name="twitter:description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
 <meta name="twitter:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og.png">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-l-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-l-512.png">
+<link rel="apple-touch-icon" href="icon-l-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لعلّك ترضى">
@@ -312,10 +312,38 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 .mpill{display:inline-block;background:#fff3cd;border:1px solid #e8d27a;color:#6b5400;border-radius:999px;padding:3px 11px;font-weight:800;font-size:13px}
 .msrc{font-size:12px;color:#8a7a4a;margin-top:12px}
 </style>
+<style id="tsbhcss">
+#noorModal{background:linear-gradient(180deg,#0b2a1c,#0f5132)}
+.tsh{max-width:480px;margin:0 auto;padding:4px 4px 24px}
+.tshead{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:#e8c55a;margin-bottom:10px}
+.tshead button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer}
+.tschips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.tschips button{border:1px solid rgba(232,197,90,.55);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.tschips button.on{background:#e8c55a;color:#111;border-color:#e8c55a}
+.tsverse{background:linear-gradient(180deg,#fffdf4,#f6edd2);border:2px solid #e8c55a;border-radius:20px;padding:12px 14px;color:#2b2518;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:26px;line-height:2.1}
+.tsgoal{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0;color:#e8d9a8;font-weight:800}
+.tsgoal button{border:1px solid rgba(232,197,90,.55);background:transparent;color:#fff;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:800;cursor:pointer}
+.tsgoal button.on{background:#e8c55a;color:#111}
+#tsBtn{position:relative;display:block;width:230px;height:230px;margin:6px auto;border:0;border-radius:50%;background:radial-gradient(circle at 50% 35%,#1f8a5b,#0f5132);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 6px rgba(232,197,90,.18);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+#tsBtn:active{transform:scale(.96)}
+#tsBtn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#tsBtn .bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:8}
+#tsBtn .fg{fill:none;stroke:#e8c55a;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .2s}
+#tsBtn #noorCount{position:relative;display:block;font-size:70px;font-weight:900;color:#e8c55a;line-height:1.1;margin-top:46px}
+#tsBtn small{position:relative;display:block;font-size:14px;color:#cfe3d6;font-weight:700}
+.tsmsg{min-height:26px;text-align:center;color:#9ff0c0;font-weight:800;margin-top:8px}
+.tsstats{display:flex;justify-content:center;gap:22px;color:#e8d9a8;font-weight:800;margin:6px 0 12px}
+.tsstats b{color:#fff}
+.tsrow{display:flex;gap:8px}
+.tsrow button{flex:1;border:1px solid rgba(232,197,90,.55);background:transparent;color:#e8c55a;border-radius:999px;padding:12px 6px;font-family:inherit;font-weight:800;cursor:pointer}
+body .card.ac p{background:linear-gradient(180deg,#fffdf4,#f6edd2);border:2px solid #e8c55a;border-radius:20px;padding:14px 14px;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:25px;line-height:2.2;text-align:center;color:#2b2518;margin:6px 0}
+body.vm .card.ac p{font-size:24px}
+body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-color:#1f8a5b}
+</style>
 </head>
 <body>
 <header id="header">
-<div class="hrow1"><button class="hmini" onclick="openNoor()" aria-label="نور على نور">🕯️ <span>نور على نور</span></button><div class="title">📖 لعلّك ترضى<small>أذكار وقرآن وتفسير</small></div><button class="hmini gold" onclick="openAudio()" aria-label="الأذكار بالصوت">🎧 <span>الأذكار بالصوت</span></button></div>
+<div class="hrow1"><button class="hmini" onclick="openNoor()" aria-label="خاتم التسبيح">📿 <span>خاتم التسبيح</span></button><div class="title">📖 لعلّك ترضى<small>أذكار وقرآن وتفسير</small></div><button class="hmini gold" onclick="openAudio()" aria-label="الأذكار بالصوت">🎧 <span>الأذكار بالصوت</span></button></div>
 <nav class="hnav">
 <button class="hn on" onclick="toggleDrawer()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>قائمة الأذكار</b></button>
 <button class="hn" onclick="openQuran()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>سماع القرآن</b></button>
@@ -340,7 +368,7 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 <button onclick="closeMore();openShare()"><span>📤</span>شارك الصفحة (صدقة جارية)</button>
 <button id="instBtn" onclick="closeMore();installApp()"><span>📲</span>ثبّت الصفحة على شاشتك</button>
 <button id="viewBtn" onclick="toggleView()"><span>🖥️</span>نسخة الكمبيوتر</button>
-<button onclick="closeMore();openNoor()"><span>🕯️</span>نور على نور</button>
+<button onclick="closeMore();openNoor()"><span>📿</span>خاتم التسبيح</button>
 <button onclick="closeMore();openAudio()"><span>🎧</span>الأذكار بالصوت</button>
 </div>
 <div id="msg1" class="msabout"><div class="mverse"><b>﴿</b>فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ غُرُوبِهَا وَمِنْ ءَانَآئِ ٱلَّيْلِ فَسَبِّحْ وَأَطْرَافَ ٱلنَّهَارِ <b>لَعَلَّكَ تَرْضَىٰ﴾</b><div class="mref">سورة طه • الآية 130</div></div>
@@ -348,7 +376,7 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 <h4>🤲 وإزاي التطبيق بيرتبط بيها؟</h4><p>• أذكار الصباح والمساء ✓<br>• تنبيهات تذكّرك في أوقاتها ✓<br>• القرآن سماعًا وقراءة وتفسيرًا ✓<br>الفكرة إنك تفضل على ذكر الله طول يومك، رجاءً إنك ترضى.</p>
 <div class="msrc">المعنى مأخوذ من التفسير الميسر / المختصر في تفسير القرآن.</div></div>
 </div></div>
-<div id="drawer" onclick="if(event.target.id==='drawer')toggleDrawer()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ أقسام الأذكار</b><button onclick="toggleDrawer()">✕</button></div><div id="drawerLinks"></div><hr><a href="#" onclick="openNoor();toggleDrawer();return false">🕯️ نور على نور</a><a href="#" onclick="openAudio();toggleDrawer();return false">🎧 استمع إلى الأذكار بصوت الشيخ</a><a href="#" onclick="openQuran();toggleDrawer();return false">📖 سماع القرآن الكريم</a></div></div>
+<div id="drawer" onclick="if(event.target.id==='drawer')toggleDrawer()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ أقسام الأذكار</b><button onclick="toggleDrawer()">✕</button></div><div id="drawerLinks"></div><hr><a href="#" onclick="openNoor();toggleDrawer();return false">📿 خاتم التسبيح</a><a href="#" onclick="openAudio();toggleDrawer();return false">🎧 استمع إلى الأذكار بصوت الشيخ</a><a href="#" onclick="openQuran();toggleDrawer();return false">📖 سماع القرآن الكريم</a></div></div>
 
 <div id="audioView">
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>🎧 استمع إلى الأذكار بصوت الشيخ</b><button onclick="closeAudio()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
@@ -373,14 +401,14 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 </div>
 </div>
 <div id="noorModal">
-<div style="display:flex;justify-content:space-between"><b>🕯️ نور على نور</b><button onclick="closeNoor()" style="background:#333;color:#fff;border:0;padding:8px 14px;border-radius:999px">✕</button></div>
-<p style="color:#ccc">ذكر لطيف في أي وقت</p>
-<div class="candle"></div>
-<div id="noorText" style="font-size:30px;margin:18px 0">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
-<div style="color:#ccc">عدّاد الذكر</div><div id="noorCount" style="font-size:52px;font-weight:900;color:#e8c55a">0</div>
-<button class="gold" onclick="noorInc()">🤲 عدّاد - اضغط للعد</button>
-<button class="ghost" onclick="noorNext()">✨ ذكر تاني</button>
-<button class="ghost" onclick="closeNoor()">اقفل - ارجع للأذكار</button>
+<div class="tsh"><div class="tshead"><b>📿 خاتم التسبيح</b><button onclick="closeNoor()">✕</button></div>
+<div class="tschips" id="tsChips"></div>
+<div class="tsverse" id="noorText"></div>
+<div class="tsgoal"><span>الهدف:</span><button data-g="33" onclick="tsGoal(33)">33</button><button data-g="100" onclick="tsGoal(100)">100</button><button data-g="1000" onclick="tsGoal(1000)">1000</button><button data-g="0" onclick="tsGoal(0)">حرّ ∞</button></div>
+<button id="tsBtn" onclick="tsTap()" aria-label="اضغط للتسبيح"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="bg"/><circle cx="100" cy="100" r="88" class="fg" id="tsRing"/></svg><span id="noorCount">0</span><small id="tsSub">اضغط للتسبيح</small></button>
+<div class="tsmsg" id="tsMsg"></div>
+<div class="tsstats"><span>الدورات: <b id="tsRounds">0</b></span><span>الإجمالي: <b id="tsTotal">0</b></span></div>
+<div class="tsrow"><button onclick="tsReset()">↺ ابدأ من الأول</button><button onclick="closeNoor()">اقفل ورجوع للأذكار</button></div></div>
 </div>
 
 <div id="mushafView">
@@ -725,7 +753,7 @@ document.getElementById('remSt').textContent=c.on?'✅ التنبيهات شغا
 function openRem(){remUi();document.getElementById('remModal').classList.add('show')}
 function closeRem(){document.getElementById('remModal').classList.remove('show')}
 function remNotify(kind){let ti,bo;if(REM_TXT[kind]){ti=REM_TXT[kind][0];bo=REM_TXT[kind][1]}else{ti='🤲 وقت الذكر';bo=noorList[Math.floor(Math.random()*noorList.length)]}
-const o={body:bo,icon:'icon-192.png',tag:'azkar-'+(kind||'rep'),lang:'ar',dir:'rtl',vibrate:[200,100,200],renotify:true};
+const o={body:bo,icon:'icon-l-192.png',tag:'azkar-'+(kind||'rep'),lang:'ar',dir:'rtl',vibrate:[200,100,200],renotify:true};
 const direct=()=>{try{new Notification(ti,o)}catch(e){}};
 if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(ti,o):direct()).catch(direct);else direct()}
 async function remToggle(){const st=document.getElementById('remSt');let c=remSaveUi();
@@ -852,11 +880,18 @@ function shMsgr(){const st=document.getElementById('shSt');if(/Android|iPhone|iP
 function shNative(){navigator.share({title:'لعلّك ترضى',text:SH_TXT,url:SH_URL}).catch(()=>{})}
 function shCopy(){const st=document.getElementById('shSt'),done=()=>st.textContent='✅ اتنسخ الرابط';
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SH_URL).then(done).catch(()=>{prompt('انسخ الرابط:',SH_URL)});else prompt('انسخ الرابط:',SH_URL)}
-function openNoor(){document.getElementById('noorModal').classList.add('show')}
+function openNoor(){document.getElementById('noorModal').classList.add('show');tsInit()}
 function closeNoor(){document.getElementById('noorModal').classList.remove('show')}
-let noor=0; const noorList=["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","لَا إِلَهَ إِلَّا اللَّهُ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ الْعَظِيمِ"];
-function noorInc(){noor++; document.getElementById('noorCount').innerText=noor; if(navigator.vibrate) navigator.vibrate(15)}
-function noorNext(){document.getElementById('noorText').innerText=noorList[Math.floor(Math.random()*noorList.length)]; noor=0; document.getElementById('noorCount').innerText=0}
+const noorList=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","لَا إِلَهَ إِلَّا اللَّهُ","أَسْتَغْفِرُ اللَّهَ","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"];
+const tsShort=["سبحان الله","الحمد لله","الله أكبر","لا إله إلا الله","أستغفر الله","سبحان الله وبحمده","الصلاة على النبي","لا حول ولا قوة إلا بالله"];
+let tsI=0,tsGoalN=33,tsC=0,tsR=0,tsT=0;
+function tsDraw(){const R=2*Math.PI*88,p=tsGoalN?Math.min(1,tsC/tsGoalN):0;const r=document.getElementById('tsRing');r.style.strokeDasharray=R;r.style.strokeDashoffset=R*(1-p);document.getElementById('noorCount').textContent=tsC;document.getElementById('tsRounds').textContent=tsR;document.getElementById('tsTotal').textContent=tsT;document.getElementById('noorText').textContent=noorList[tsI];document.querySelectorAll('#tsChips button').forEach((b,i)=>b.classList.toggle('on',i===tsI));document.querySelectorAll('.tsgoal button').forEach(b=>b.classList.toggle('on',+b.dataset.g===tsGoalN));document.getElementById('tsSub').textContent=tsGoalN?('من '+tsGoalN):'بدون حد'}
+function tsInit(){const box=document.getElementById('tsChips');if(!box.childNodes.length){tsShort.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tsI=i;tsC=0;document.getElementById('tsMsg').textContent='';tsDraw()};box.appendChild(b)})}tsDraw()}
+function tsTap(){tsC++;tsT++;const m=document.getElementById('tsMsg');if(tsGoalN&&tsC>=tsGoalN){tsR++;tsC=0;m.textContent='✅ تم — تقبّل الله، كمّل لو عايز دورة جديدة';if(navigator.vibrate)navigator.vibrate([80,50,80])}else{m.textContent='';if(navigator.vibrate)navigator.vibrate(12)}tsDraw()}
+function tsGoal(n){tsGoalN=n;tsC=0;document.getElementById('tsMsg').textContent='';tsDraw()}
+function tsReset(){tsC=0;tsR=0;tsT=0;document.getElementById('tsMsg').textContent='';tsDraw()}
+function noorInc(){tsTap()}
+function noorNext(){tsI=(tsI+1)%noorList.length;tsC=0;tsDraw()}
 // ===== تشغيل مباشر داخل الصفحة (محتاج الصفحة تكون مرفوعة على استضافة عادية) =====
 const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',husary:'https://server13.mp3quran.net/husr/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/'};
 const EVERY={alafasy:'Alafasy_128kbps',husary:'Husary_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps'};
