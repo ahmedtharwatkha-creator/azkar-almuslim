@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5132">
-<title>أذكار المسلم - Prayer Now</title>
+<title>لعلّك ترضى - أذكار وقرآن وتفسير</title>
 <meta name="description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="أذكار المسلم">
+<meta property="og:site_name" content="لعلّك ترضى">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="أذكار المسلم - Prayer Now">
+<meta property="og:title" content="لعلّك ترضى - أذكار وقرآن وتفسير">
 <meta property="og:description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
 <meta property="og:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="أذكار المسلم - أذكار الصباح والمساء وسماع القرآن الكريم بصوت الشيخ">
+<meta property="og:image:alt" content="لعلّك ترضى - أذكار الصباح والمساء وسماع القرآن الكريم بصوت الشيخ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="أذكار المسلم - Prayer Now">
+<meta name="twitter:title" content="لعلّك ترضى - أذكار وقرآن وتفسير">
 <meta name="twitter:description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
 <meta name="twitter:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og.png">
 <link rel="manifest" href="manifest.json">
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أذكار المسلم">
+<meta name="apple-mobile-web-app-title" content="لعلّك ترضى">
 <meta name="claude:search" content="An Arabic, right-to-left Islamic dhikr page with morning, evening, sleep, wake-up, prayer, wudu, travel and other daily supplications. Users tap counters and checkmarks to track progress, play recitations by several sheikhs, use a dhikr counter, and add daily reminders to their calendar. Mobile-friendly, styled as a green and gold prayer app." />
 <!-- 
   رسالة لكلود:
@@ -222,6 +222,7 @@ body.vm .rcbox{background:#f6edd2;border-color:#e3d3a0}
 <style id="newui">
 header{flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px 8px}
 #header .hrow1{display:flex;align-items:center;gap:8px}
+#header .hrow1 .title small{display:block;font-size:11px;font-weight:600;opacity:.85}
 #header .hrow1 .title{flex:1;text-align:center;font-size:16px;font-weight:900;line-height:1.2;white-space:nowrap}
 #header .hmini{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:6px 9px;font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:3px;white-space:nowrap}
 #header .hmini.gold{background:#e8c55a;color:#111}
@@ -297,10 +298,24 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 .vw b{display:block;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;font-weight:700}
 .vw i{display:block;font-style:normal;font-size:12px;color:#6b5d33;direction:ltr}
 </style>
+<style id="aboutcss">
+#moreSheet .msin{max-height:88vh;overflow:auto}
+.mstabs{display:flex;gap:6px;margin-bottom:12px}
+.mstabs button{flex:1;border:0;border-radius:12px;padding:10px 4px;font-family:inherit;font-weight:800;font-size:14px;background:#eadfbb;color:#3b3317;cursor:pointer}
+.mstabs button.on{background:#0f5132;color:#fff}
+.msabout{display:none}
+.msabout.show{display:block}
+.mverse{background:linear-gradient(180deg,#fffdf4,#f6edd2);border:2px solid #e8c55a;border-radius:20px;padding:14px;text-align:center;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:23px;line-height:2.2;color:#2b2518}
+.mverse b{color:#0f5132}.mref{font-family:inherit;font-size:13px;color:#7a6a3a;font-weight:800;margin-top:2px}
+.msabout h4{color:#0f5132;margin:14px 0 4px;font-size:16px}
+.msabout p{margin:0;font-size:16px;line-height:1.9;color:#2b2518}
+.mpill{display:inline-block;background:#fff3cd;border:1px solid #e8d27a;color:#6b5400;border-radius:999px;padding:3px 11px;font-weight:800;font-size:13px}
+.msrc{font-size:12px;color:#8a7a4a;margin-top:12px}
+</style>
 </head>
 <body>
 <header id="header">
-<div class="hrow1"><button class="hmini" onclick="openNoor()" aria-label="نور على نور">🕯️ <span>نور على نور</span></button><div class="title">📖 أذكار المسلم</div><button class="hmini gold" onclick="openAudio()" aria-label="الأذكار بالصوت">🎧 <span>الأذكار بالصوت</span></button></div>
+<div class="hrow1"><button class="hmini" onclick="openNoor()" aria-label="نور على نور">🕯️ <span>نور على نور</span></button><div class="title">📖 لعلّك ترضى<small>أذكار وقرآن وتفسير</small></div><button class="hmini gold" onclick="openAudio()" aria-label="الأذكار بالصوت">🎧 <span>الأذكار بالصوت</span></button></div>
 <nav class="hnav">
 <button class="hn on" onclick="toggleDrawer()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>قائمة الأذكار</b></button>
 <button class="hn" onclick="openQuran()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>سماع القرآن</b></button>
@@ -319,14 +334,20 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 
 <div id="vSheet" onclick="if(event.target.id==='vSheet')vClose()"><div class="vin"><div class="vhead"><b id="vTitle">📖 آيات الصفحة</b><button onclick="vClose()">✕</button></div><div class="vhint">▶ تسمع الآية لوحدها • 📚 التفسير الميسر • 🔤 معاني الكلمات (الميسر في غريب القرآن)</div><div id="vList"></div></div></div>
 <div id="moreSheet" onclick="if(event.target.id==='moreSheet')closeMore()"><div class="msin"><div class="mshead"><b>☰ المزيد</b><button onclick="closeMore()">✕</button></div>
-<div class="msgrid">
+<div class="mstabs"><button class="on" id="mt0" onclick="mtab(0)">⚙️ خدمات</button><button id="mt1" onclick="mtab(1)">✨ معنى اسم التطبيق</button></div>
+<div class="msgrid" id="msg0">
 <button onclick="closeMore();openRem()"><span>🔔</span>تنبيهات وتذكير الأذكار</button>
 <button onclick="closeMore();openShare()"><span>📤</span>شارك الصفحة (صدقة جارية)</button>
 <button id="instBtn" onclick="closeMore();installApp()"><span>📲</span>ثبّت الصفحة على شاشتك</button>
 <button id="viewBtn" onclick="toggleView()"><span>🖥️</span>نسخة الكمبيوتر</button>
 <button onclick="closeMore();openNoor()"><span>🕯️</span>نور على نور</button>
 <button onclick="closeMore();openAudio()"><span>🎧</span>الأذكار بالصوت</button>
-</div></div></div>
+</div>
+<div id="msg1" class="msabout"><div class="mverse"><b>﴿</b>فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ غُرُوبِهَا وَمِنْ ءَانَآئِ ٱلَّيْلِ فَسَبِّحْ وَأَطْرَافَ ٱلنَّهَارِ <b>لَعَلَّكَ تَرْضَىٰ﴾</b><div class="mref">سورة طه • الآية 130</div></div>
+<h4>🌿 ليه الاسم ده؟</h4><p>الآية بتدعو للتسبيح والذكر في أوقات اليوم: قبل الشروق، وقبل الغروب، وساعات من الليل، وأطراف النهار. وبتختم بالرجاء: <span class="mpill">لعلّك ترضى</span> يعني تنال من الله من الثواب ما يرضيك.</p>
+<h4>🤲 وإزاي التطبيق بيرتبط بيها؟</h4><p>• أذكار الصباح والمساء ✓<br>• تنبيهات تذكّرك في أوقاتها ✓<br>• القرآن سماعًا وقراءة وتفسيرًا ✓<br>الفكرة إنك تفضل على ذكر الله طول يومك، رجاءً إنك ترضى.</p>
+<div class="msrc">المعنى مأخوذ من التفسير الميسر / المختصر في تفسير القرآن.</div></div>
+</div></div>
 <div id="drawer" onclick="if(event.target.id==='drawer')toggleDrawer()"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b>☰ أقسام الأذكار</b><button onclick="toggleDrawer()">✕</button></div><div id="drawerLinks"></div><hr><a href="#" onclick="openNoor();toggleDrawer();return false">🕯️ نور على نور</a><a href="#" onclick="openAudio();toggleDrawer();return false">🎧 استمع إلى الأذكار بصوت الشيخ</a><a href="#" onclick="openQuran();toggleDrawer();return false">📖 سماع القرآن الكريم</a></div></div>
 
 <div id="audioView">
@@ -395,7 +416,7 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 </div></div>
 <div id="inModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10000;align-items:center;justify-content:center;padding:16px" onclick="if(event.target.id==='inModal')this.style.display='none'"><div style="background:#fff;border-radius:18px;max-width:420px;width:100%;padding:18px;text-align:right;line-height:1.9;max-height:85vh;overflow:auto"><h3 style="margin:0 0 6px;color:#0f5132">📲 تثبيت على الشاشة</h3><div id="inBody"></div><button onclick="document.getElementById('inModal').style.display='none'" style="margin-top:12px;width:100%;border:0;border-radius:12px;padding:12px;background:#0f5132;color:#fff;font-weight:800;font-family:inherit;font-size:15px;cursor:pointer">تمام</button></div></div>
 <div id="shModal" onclick="if(event.target.id==='shModal')closeShare()"><div id="shBox">
-<h3>📤 شارك أذكار المسلم</h3>
+<h3>📤 شارك «لعلّك ترضى»</h3>
 <div style="color:#666;font-size:13px">«مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ». اختار المنصة:</div>
 <div id="shGrid"></div>
 <button onclick="closeShare()" style="display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:12px;font-weight:800;font-family:inherit;background:#eee;cursor:pointer">إغلاق</button>
@@ -788,7 +809,8 @@ w.textContent='';w.appendChild(vEl('h5','','معاني الكلمات — الم
 w.appendChild(document.createTextNode(t===null?'ما قدرتش أحمّل المعاني. اتأكد من الإنترنت وجرّب تاني.':(t||'الآية دي مفيهاش كلمات غريبة محتاجة شرح.')));
 }
 // قائمة المزيد + تلميح الهيدر
-function openMore(){document.getElementById('moreSheet').classList.add('show');hideTip()}
+function mtab(i){document.getElementById('msg0').style.display=i?'none':'';document.getElementById('msg1').classList.toggle('show',!!i);document.getElementById('mt0').classList.toggle('on',!i);document.getElementById('mt1').classList.toggle('on',!!i)}
+function openMore(){mtab(0);document.getElementById('moreSheet').classList.add('show');hideTip()}
 function closeMore(){document.getElementById('moreSheet').classList.remove('show')}
 function hideTip(){const t=document.getElementById('htip');if(t){t.remove();if(typeof fixTop==='function')fixTop()}}
 setTimeout(hideTip,9000);
@@ -817,7 +839,7 @@ if(ios){_inShow('<b>على الآيفون / الآيباد (من Safari):</b><ol
 if(/Android/.test(ua)){_inShow('<b>على الأندرويد (من Chrome):</b><ol style="margin:6px 0;padding-right:20px"><li>اضغط القائمة <b>⋮</b> فوق.</li><li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li><li>اضغط <b>«تثبيت»</b>.</li></ol><small>لو فاتح من فيسبوك: اضغط ⋯ واختار «فتح في المتصفح» الأول.</small>');return}
 _inShow('<b>على الكمبيوتر (Chrome / Edge):</b><ol style="margin:6px 0;padding-right:20px"><li>دوّر على أيقونة التثبيت <b>⊕</b> في آخر شريط العنوان.</li><li>أو القائمة <b>⋮</b> ← <b>«حفظ ومشاركة»</b> ← <b>«تثبيت الصفحة كتطبيق»</b>.</li></ol>')}
 // مشاركة الصفحة على كل المنصات
-const SH_URL='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/',SH_TXT='أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء + المصحف الشريف. من غير برنامج ومن غير إعلانات. ابعته لحد بتحبه وخليه صدقة جارية 🤲';
+const SH_URL='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/',SH_TXT='«لعلّك ترضى»: أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء + المصحف الشريف. من غير برنامج ومن غير إعلانات. ابعته لحد بتحبه وخليه صدقة جارية 🤲';
 function openShare(){const e=encodeURIComponent,u=e(SH_URL),t=e(SH_TXT),all=e(SH_TXT+'\n'+SH_URL);
 const L=[['واتساب','💬','#25D366','https://wa.me/?text='+all],['فيسبوك','📘','#1877F2','https://www.facebook.com/sharer/sharer.php?u='+u],['تليجرام','✈️','#229ED9','https://t.me/share/url?url='+u+'&text='+t],['إكس (تويتر)','✖️','#111','https://twitter.com/intent/tweet?text='+t+'&url='+u],['لينكدإن','💼','#0A66C2','https://www.linkedin.com/sharing/share-offsite/?url='+u],['إيميل','✉️','#6b7c88','mailto:?subject='+e('أذكار المسلم')+'&body='+all],['رسالة SMS','📱','#34a853','sms:?&body='+all]];
 let h=L.map(x=>'<a style="background:'+x[2]+'" href="'+x[3]+'" target="_blank" rel="noopener"><span>'+x[1]+'</span>'+x[0]+'</a>').join('');
@@ -827,7 +849,7 @@ h+='<button style="background:#e8c55a;color:#111" onclick="shCopy()"><span>🔗<
 document.getElementById('shGrid').innerHTML=h;document.getElementById('shSt').textContent='';document.getElementById('shModal').classList.add('show')}
 function closeShare(){document.getElementById('shModal').classList.remove('show')}
 function shMsgr(){const st=document.getElementById('shSt');if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){location.href='fb-messenger://share/?link='+encodeURIComponent(SH_URL);st.textContent='لو ماسنجر مفتحش: اضغط «نسخ الرابط» وابعته في أي محادثة.'}else{shCopy();window.open('https://www.messenger.com/','_blank','noopener');st.textContent='✅ اتنسخ الرابط - الصقه في أي محادثة على ماسنجر'}}
-function shNative(){navigator.share({title:'أذكار المسلم',text:SH_TXT,url:SH_URL}).catch(()=>{})}
+function shNative(){navigator.share({title:'لعلّك ترضى',text:SH_TXT,url:SH_URL}).catch(()=>{})}
 function shCopy(){const st=document.getElementById('shSt'),done=()=>st.textContent='✅ اتنسخ الرابط';
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SH_URL).then(done).catch(()=>{prompt('انسخ الرابط:',SH_URL)});else prompt('انسخ الرابط:',SH_URL)}
 function openNoor(){document.getElementById('noorModal').classList.add('show')}
