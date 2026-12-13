@@ -265,6 +265,38 @@ body .card.ac.done .abar i{width:100%!important}
 body .card.ac.done .arep{display:none}
 body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;width:30px;height:30px;border-radius:50%;background:#1f8a5b;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 </style>
+<style id="vcss">
+.mpn{text-align:center;font-weight:900;color:#0f5132;padding:6px 0 8px;font-size:15px;letter-spacing:.5px}
+#mushafView.night .mpn{color:#e8c55a}
+#mushafView.paper .mpn{color:#6b5400}
+#vFab{position:absolute;left:12px;bottom:14px;z-index:5;border:0;border-radius:999px;padding:11px 16px;font-family:inherit;font-weight:900;font-size:15px;background:#e8c55a;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
+#mushafView.pb #vFab{bottom:132px}
+#vSheet{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+#vSheet.show{display:flex}
+#vSheet .vin{background:#fffdf8;color:#222;width:100%;max-width:720px;max-height:86vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#vSheet .vhead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 8px;color:#0f5132;font-size:18px}
+#vSheet .vhead button{border:0;background:#eee;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}
+#vSheet .vtools{display:flex;gap:8px;align-items:center;padding:0 16px 6px;font-weight:800}
+#vSheet .vtools select{flex:1;padding:8px;border-radius:12px;border:1px solid #d9cfae;font-family:inherit;font-weight:700;background:#fff}
+#vSheet .vhint{padding:0 16px 8px;font-size:13px;color:#7a6a3a;font-weight:700}
+#vList{overflow:auto;padding:0 12px 20px;-webkit-overflow-scrolling:touch}
+.vpg{position:sticky;top:0;background:#0f5132;color:#fff;border-radius:10px;padding:5px 12px;font-weight:800;font-size:14px;margin:10px 0 6px;z-index:1}
+.vc{background:#fff;border:1px solid #e6dcc0;border-radius:18px;padding:12px;margin:8px 0}
+.vc.on{border-color:#1f8a5b;box-shadow:0 0 0 2px #cfeadb}
+.vt{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:24px;line-height:2.1;text-align:center;color:#2b2518}
+.vlab{text-align:center;color:#7a6a3a;font-weight:800;font-size:13px;margin-top:2px}
+.vb{display:flex;gap:6px;margin-top:8px}
+.vb button{flex:1;border:0;border-radius:12px;padding:10px 4px;font-family:inherit;font-weight:800;font-size:14px;background:#eadfbb;color:#3b3317;cursor:pointer}
+.vb button.p{background:#0f5132;color:#fff}
+.vb button.on{background:#e8c55a;color:#111}
+.vr{display:none;margin-top:8px;background:#f6f1e1;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.9;white-space:pre-wrap;color:#2b2518}
+.vr.show{display:block}
+.vr h5{margin:0 0 4px;color:#0f5132;font-size:14px}
+.vw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;white-space:normal}
+.vw span{background:#fff;border:1px solid #e0d6b5;border-radius:10px;padding:4px 8px;text-align:center;line-height:1.5}
+.vw b{display:block;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;font-weight:700}
+.vw i{display:block;font-style:normal;font-size:12px;color:#6b5d33;direction:ltr}
+</style>
 </head>
 <body>
 <header id="header">
@@ -285,6 +317,7 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 <div id="list"></div>
 </div>
 
+<div id="vSheet" onclick="if(event.target.id==='vSheet')vClose()"><div class="vin"><div class="vhead"><b id="vTitle">📖 آيات الصفحة</b><button onclick="vClose()">✕</button></div><div class="vhint">▶ تسمع الآية لوحدها • 📚 التفسير الميسر • 🔤 معاني الكلمات (الميسر في غريب القرآن)</div><div id="vList"></div></div></div>
 <div id="moreSheet" onclick="if(event.target.id==='moreSheet')closeMore()"><div class="msin"><div class="mshead"><b>☰ المزيد</b><button onclick="closeMore()">✕</button></div>
 <div class="msgrid">
 <button onclick="closeMore();openRem()"><span>🔔</span>تنبيهات وتذكير الأذكار</button>
@@ -331,6 +364,7 @@ body .card.ac.done::after{content:'✓';position:absolute;top:10px;left:12px;wid
 
 <div id="mushafView">
 <div id="mTop"><button class="mb" onclick="closeMushaf()" aria-label="إغلاق">✕</button><div id="mTitle"></div><button class="mb" id="mBmBtn" onclick="mBm()" aria-label="فاصل">🔖</button><button class="mb" onclick="mSheet(1)" aria-label="الفهرس">☰</button></div>
+<button id="vFab" onclick="vOpen()">📖 آيات وتفسير</button>
 <div id="mErr">ما قدرتش أحمّل الصفحة. اتأكد من الإنترنت. <button onclick="mGo(mp)">🔄 إعادة المحاولة</button></div>
 <div id="mStage"><div id="mPages"></div></div>
 <div id="mBot">
@@ -609,7 +643,7 @@ const two=mWide(),b=mBase(),pgs=two?[b,b+1].filter(x=>x<=MP):[mp];
 const box=document.getElementById('mPages');
 box.className=(two?'two':'')+(dir?' sl-'+dir:'');
 box.style.width=mz>1?(mz*100)+'%':'';box.style.maxWidth=mz>1?'none':'';
-box.innerHTML=pgs.map(n=>'<div class="mpg'+(bms.includes(n)?' bm':'')+'"><img alt="صفحة '+n+'" data-n="'+n+'"><div class="rib"></div></div>').join('');
+box.innerHTML=pgs.map(n=>'<div class="mpg'+(bms.includes(n)?' bm':'')+'"><img alt="صفحة '+n+'" data-n="'+n+'"><div class="rib"></div><div class="mpn">— صفحة '+n+' —</div></div>').join('');
 document.getElementById('mErr').style.display='none';
 pgs.forEach(n=>mLoadImg(box.querySelector('img[data-n="'+n+'"]'),n,0));
 [b+(two?2:1),b-(two?2:1)].forEach(x=>{if(x>=1&&x<=MP){const p=new Image();p.src=mSrc[0](x)}});
@@ -625,7 +659,7 @@ document.getElementById('mSlide').value=b;mNumShow(b);
 document.getElementById('mBmBtn').classList.toggle('on',bms.includes(b));
 }
 function mNumShow(v){document.getElementById('mNumTxt').textContent='صفحة '+v+' من '+MP}
-function mGo(n,keep){
+function mGo(n,keep){setTimeout(()=>{if(document.getElementById('vSheet').classList.contains('show'))vRender()},0);
 n=Math.max(1,Math.min(MP,Math.round(+n)||1));
 const dir=n>mp?'n':'p';mp=n;lsS('mush_last',mp);
 mRender(dir);
@@ -701,6 +735,58 @@ const u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enco
 h+='<a class="rb gr" style="display:block;text-decoration:none;text-align:center;margin-top:6px" target="_blank" rel="noopener" href="'+u+'">إضافة '+nm[k]+' ('+c[k].t+') لجوجل كلندر</a>'});
 document.getElementById('remG').innerHTML=h||'<div style="margin-top:6px">فعّل واحد على الأقل من الأذكار الأول (صباح / مساء / نوم).</div>'}
 function remIcs(){const c=remSaveUi();if(/iPhone|iPad|iPod/.test(navigator.userAgent)){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(remIcsText(c));document.getElementById('remSt').textContent='لو ظهرت لك «إضافة إلى التقويم» اضغط «إضافة الكل».';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([remIcsText(c)],{type:'text/calendar;charset=utf-8'}));a.download='azkar-reminders.ics';document.body.appendChild(a);a.click();a.remove();document.getElementById('remSt').textContent='اتنزّل الملف. افتحه وضيفه لتقويمك (جوجل أو آيفون أو أوتلوك).'}
+// آيات الصفحة + تفسير + معاني الكلمات
+const VTAF=[['ar-tafsir-muyassar','التفسير الميسر']];
+const VCDN='https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/';
+const vPg={},vTx={};const vTaf='ar-tafsir-muyassar';
+function vClose(){document.getElementById('vSheet').classList.remove('show')}
+function vEl(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+async function vFetch(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function vLoadPage(n){if(vPg[n])return vPg[n];const j=await vFetch('https://api.quran.com/api/v4/verses/by_page/'+n+'?words=true&word_fields=text_uthmani&fields=text_uthmani&per_page=60');vPg[n]=j.verses;return vPg[n]}
+async function vText(slug,s,a){const k=slug+'/'+s+'/'+a;if(k in vTx)return vTx[k];let t='';try{const j=await vFetch(VCDN+slug+'/'+s+'/'+a+'.json');t=String(j.text||'').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').trim()}catch(e){t=e&&e.message==='404'?'':null}vTx[k]=t;return t}
+function vOpen(){document.getElementById('vSheet').classList.add('show');vRender()}
+async function vRender(){
+const list=document.getElementById('vList');list.textContent='';
+const two=mWide(),b=mBase(),pgs=two?[b,b+1].filter(x=>x<=MP):[mp];
+document.getElementById('vTitle').textContent='📖 آيات '+(pgs.length>1?'الصفحتين '+pgs.join(' و '):'صفحة '+pgs[0]);
+list.appendChild(vEl('div','vhint','⏳ بحمّل الآيات...'));
+let all=[];
+try{for(const n of pgs){const vs=await vLoadPage(n);all.push([n,vs])}}catch(e){list.textContent='';const m=vEl('div','vhint','ما قدرتش أحمّل الآيات. اتأكد من الإنترنت وجرّب تاني.');const bt=vEl('button','mb','🔄 إعادة المحاولة');bt.style.cssText='background:#0f5132;margin:8px 0';bt.onclick=vRender;list.appendChild(m);list.appendChild(bt);return}
+list.textContent='';
+all.forEach(([n,vs])=>{
+list.appendChild(vEl('div','vpg','صفحة '+n));
+vs.forEach(v=>{
+const [s,a]=v.verse_key.split(':').map(Number);
+const c=vEl('div','vc');c.dataset.s=s;c.dataset.a=a;c.dataset.p=n;
+c.appendChild(vEl('div','vt',(v.text_uthmani||'').trim()));
+c.appendChild(vEl('div','vlab','سورة '+SURAH_NAMES[s-1]+' • آية '+a));
+const bar=vEl('div','vb');
+const b1=vEl('button','p','▶ استمع');b1.onclick=()=>vPlay(c);
+const b2=vEl('button','','📚 التفسير');b2.onclick=()=>vShowTaf(c);
+const b3=vEl('button','','🔤 معاني الكلمات');b3.onclick=()=>vShowWords(c,v);
+bar.append(b1,b2,b3);c.appendChild(bar);
+const r1=vEl('div','vr');r1.dataset.k='t';const r2=vEl('div','vr');r2.dataset.k='w';
+c.append(r1,r2);list.appendChild(c)})})}
+function vPlay(c){
+const s=+c.dataset.s,a=+c.dataset.a;mAud=null;mListenUi();
+document.querySelectorAll('.vc.on').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+startPlay(directAyah(currentSheikh,s,a),'سورة '+SURAH_NAMES[s-1]+' آية '+a+' • '+SHEIKH_NAMES[currentSheikh],surahUrl(currentSheikh,s),null)}
+async function vShowTaf(c,force){
+const r=c.querySelector('.vr[data-k="t"]'),w=c.querySelector('.vr[data-k="w"]');
+if(r.classList.contains('show')&&!force){r.classList.remove('show');return}
+w.classList.remove('show');r.classList.add('show');r.textContent='⏳ بحمّل التفسير...';
+const nm=(VTAF.find(x=>x[0]===vTaf)||[0,''])[1];
+const t=await vText(vTaf,+c.dataset.s,+c.dataset.a);
+r.textContent='';r.appendChild(vEl('h5','',nm+' — مجمع الملك فهد'));
+r.appendChild(document.createTextNode(t===null?'ما قدرتش أحمّل التفسير. اتأكد من الإنترنت وجرّب تاني.':(t||'مفيش تفسير مسجّل لهذه الآية في هذا الكتاب.')))}
+async function vShowWords(c,v){
+const w=c.querySelector('.vr[data-k="w"]'),r=c.querySelector('.vr[data-k="t"]');
+if(w.classList.contains('show')){w.classList.remove('show');return}
+r.classList.remove('show');w.classList.add('show');w.textContent='⏳ بحمّل المعاني...';
+const t=await vText('al-muyassar-fi-al-gharib',+c.dataset.s,+c.dataset.a);
+w.textContent='';w.appendChild(vEl('h5','','معاني الكلمات — الميسر في غريب القرآن'));
+w.appendChild(document.createTextNode(t===null?'ما قدرتش أحمّل المعاني. اتأكد من الإنترنت وجرّب تاني.':(t||'الآية دي مفيهاش كلمات غريبة محتاجة شرح.')));
+}
 // قائمة المزيد + تلميح الهيدر
 function openMore(){document.getElementById('moreSheet').classList.add('show');hideTip()}
 function closeMore(){document.getElementById('moreSheet').classList.remove('show')}
