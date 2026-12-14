@@ -1630,7 +1630,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 16 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 17 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1657,6 +1657,24 @@ a.addEventListener('play',function(){el('pPP').textContent='⏸'});a.addEventLis
 a.addEventListener('timeupdate',function(){var d=a.duration;el('pPgi').style.width=(isFinite(d)&&d?a.currentTime/d*100:0)+'%';el('pTm').textContent=fmt(a.currentTime)+' / '+fmt(d)});
 el('pPg').addEventListener('click',function(e){var r=this.getBoundingClientRect(),x=(document.dir==='rtl'||getComputedStyle(this).direction==='rtl')?(r.right-e.clientX):(e.clientX-r.left);var f=Math.max(0,Math.min(1,x/r.width));if(isFinite(a.duration))a.currentTime=f*a.duration});
 if(window.fixTop)fixTop();
+})();
+</script>
+<script id="v17js">
+(function(){
+var V=17;window.LQ_V=V;
+function chk(){
+ if(!navigator.onLine)return;
+ fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+  var m=t.match(/الإصدار (\d+)/);if(!m)return;var n=+m[1];
+  if(n>V){
+   var k='lq_vr'+n;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+   var go=function(){location.replace(location.pathname+location.search.replace(/[?&]_v=\d+/,'')+(location.search?'&':'?')+'_v='+n)};
+   if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}).then(go,go)}else go();
+  }
+ }).catch(function(){});
+}
+window.addEventListener('load',function(){setTimeout(chk,800)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});
 })();
 </script>
 </body>
