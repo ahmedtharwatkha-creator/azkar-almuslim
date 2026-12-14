@@ -366,6 +366,17 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 #pfChip.show{display:flex}
 #pfChip button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:999px;width:22px;height:22px;font-weight:900;cursor:pointer}
 </style>
+<style id="v5css">
+body .card.ac .aud{margin:10px 0 2px;text-align:right}
+body .card.ac .aud .listen{margin:0;padding:6px 14px;font-size:13px;background:#eef5f0;color:#0f5132!important;border:1px solid #bcd9c8}
+body .card.ac .aud .meta{display:block;margin-top:4px;font-size:12px;color:#8a8470}
+body .card.ac .abar{margin-bottom:22px}
+body .card.ac .acnt:not(.ok){display:flex;align-items:center;justify-content:space-between;gap:12px;height:92px;padding:0 18px;border-radius:26px;background:linear-gradient(180deg,#1f9a63,#0f5132);box-shadow:0 7px 0 #0a3a24,0 12px 18px rgba(15,81,50,.25);border:2px solid #e8c55a;margin-top:0}
+body .card.ac .acnt:not(.ok) .cn{min-width:96px;height:62px;border-radius:20px;background:#fffdf4;color:#0f5132;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 #e8d9a8}
+body .card.ac .acnt:not(.ok) .ct{font-size:21px;font-weight:900;color:#fff;flex:1;text-align:center}
+body .card.ac .acnt:not(.ok):active{transform:translateY(5px);box-shadow:0 2px 0 #0a3a24}
+body .card.ac .acnt.ok{height:56px;border-radius:20px}
+</style>
 </head>
 <body>
 <header id="header">
@@ -592,7 +603,7 @@ let html=`<div class="cat-title">${cat.cat} — ${cat.items.length} ذكر</div>
 html+=cat.items.map((it,idx)=>{
 let id=active+'-'+idx; let c=counts[id]||0;
 const fin=c>=it.n,pc=Math.min(100,Math.round(c/it.n*100));
-return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div><p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div>${playerHtml(it.t)}<button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n},this)">${fin?'✅ خلّصت الذكر ده — تقبّل الله':'🤲 اضغط للعدّ <b>'+c+' / '+it.n+'</b>'}</button>${fin?`<button class="arst" onclick="resetOne('${id}')">🔄 إعادة الذكر من الأول</button>`:''}</div>`
+return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div>${playerHtml(it.t)}<p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div><button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n},this)">${fin?'✅ خلّصت الذكر ده — تقبّل الله':'<span class="cn" dir="ltr">'+c+' / '+it.n+'</span><span class="ct">🤲 اضغط للعدّ</span>'}</button>${fin?`<button class="arst" onclick="resetOne('${id}')">🔄 إعادة الذكر من الأول</button>`:''}</div>`
 }).join('');
 document.getElementById('list').innerHTML=html; updateProgress();
 }
