@@ -348,6 +348,24 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 .gd b{color:#0f5132;font-size:16px}.gd p{margin:2px 0 0;font-size:14.5px;line-height:1.8;color:#2b2518}
 .gdtip{background:#fff3cd;border:1px solid #e8d27a;border-radius:14px;padding:9px 12px;color:#6b5400;font-weight:800;font-size:13.5px;margin-top:10px;text-align:center}
 </style>
+<style id="v4css">
+:root{--fz:1}
+#list,#quranList,#qSheikhRow,#vList,#msg2,#msg1{zoom:var(--fz)}
+.fsz{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;color:#fff;font-weight:800;font-size:13px}
+.fsz button{border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;min-width:44px;height:32px;font-weight:900;font-size:15px;font-family:inherit;cursor:pointer}
+.fsz button:active{background:#e8c55a;color:#111}
+.fsz b{min-width:46px;text-align:center}
+.arst{display:block;width:100%;margin-top:8px;border:1.5px dashed #1f8a5b;background:transparent;color:#0f5132;border-radius:14px;height:42px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.acnt.ok.flash{background:#fff3cd;color:#6b5400}
+#playerBar .pctl{display:none;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+#playerBar.seq .pctl{display:flex}
+#playerBar .pctl button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;min-width:44px;height:36px;padding:0 10px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+#playerBar .pctl button.auto.on{background:#e8c55a;color:#111}
+.srow.cur{border-color:#e8c55a;background:#fff8dc}
+#pfChip{position:fixed;left:10px;bottom:10px;z-index:65;background:#0f5132;color:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;display:none;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+#pfChip.show{display:flex}
+#pfChip button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:999px;width:22px;height:22px;font-weight:900;cursor:pointer}
+</style>
 </head>
 <body>
 <header id="header">
@@ -358,6 +376,7 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 <button class="hn" onclick="openMushaf()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>قراءة القرآن</b></button>
 <button class="hn" onclick="openMore()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>المزيد</b></button>
 </nav>
+<div class="fsz"><span>🔠 حجم الخط</span><button onclick="fz(-1)" aria-label="تصغير الخط">أ−</button><b id="fzv">100%</b><button onclick="fz(1)" aria-label="تكبير الخط">أ+</button><button onclick="fz(0)" aria-label="الحجم الأصلي">↺</button></div>
 <div class="htip" id="htip" onclick="hideTip()">👆 دوس على أي زرار فيهم علشان تفتح القائمة اللي عايزها</div>
 </header>
 
@@ -459,7 +478,7 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 <button onclick="closeShare()" style="display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:12px;font-weight:800;font-family:inherit;background:#eee;cursor:pointer">إغلاق</button>
 <div id="shSt"></div>
 </div></div>
-<div id="playerBar"><div class="pt"><b id="pTitle"></b><button onclick="stopPlay()">✕ إيقاف</button></div><audio id="au" controls preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
+<div id="playerBar"><div class="pt"><b id="pTitle"></b><button onclick="stopPlay()">✕ إيقاف</button></div><div class="pctl"><button onclick="qStep(-1)">⏮ السابقة</button><button onclick="qSeek(-15)">⏪ 15</button><button onclick="qSeek(15)">15 ⏩</button><button onclick="qStep(1)">التالية ⏭</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تشغيل تلقائي: شغّال</button></div><audio id="au" controls preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
 const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
 const IKHLAS="قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ";
@@ -573,13 +592,14 @@ let html=`<div class="cat-title">${cat.cat} — ${cat.items.length} ذكر</div>
 html+=cat.items.map((it,idx)=>{
 let id=active+'-'+idx; let c=counts[id]||0;
 const fin=c>=it.n,pc=Math.min(100,Math.round(c/it.n*100));
-return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div><p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div>${playerHtml(it.t)}<button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n})">${fin?'✓ تم — اضغط لو عايز تعيد':'🤲 اضغط للعدّ <b>'+c+' / '+it.n+'</b>'}</button></div>`
+return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div><p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div>${playerHtml(it.t)}<button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n},this)">${fin?'✅ خلّصت الذكر ده — تقبّل الله':'🤲 اضغط للعدّ <b>'+c+' / '+it.n+'</b>'}</button>${fin?`<button class="arst" onclick="resetOne('${id}')">🔄 إعادة الذكر من الأول</button>`:''}</div>`
 }).join('');
 document.getElementById('list').innerHTML=html; updateProgress();
 }
-function inc(id,n){
-if((counts[id]||0)>=n){counts[id]=0; done.delete(id);}
-else{counts[id]=(counts[id]||0)+1; if(counts[id]>=n) done.add(id);}
+function resetOne(id){counts[id]=0;done.delete(id);renderList()}
+function inc(id,n,btn){
+if((counts[id]||0)>=n){if(btn){const o=btn.innerHTML;btn.classList.add('flash');btn.innerHTML='✓ الذكر خلص — لو عايز تعيده دوس «إعادة» تحته';setTimeout(()=>{btn.classList.remove('flash');btn.innerHTML=o},2200)}return}
+counts[id]=(counts[id]||0)+1; if(counts[id]>=n) done.add(id);
 if(navigator.vibrate) navigator.vibrate(20);
 renderList();
 }
@@ -908,6 +928,17 @@ function pad3(n){return String(n).padStart(3,'0')}
 function directSurah(k,n){return MP3Q[k]+pad3(n)+'.mp3'}
 function directAyah(k,s,a){return 'https://everyayah.com/data/'+EVERY[k]+'/'+pad3(s)+pad3(a)+'.mp3'}
 let curSeq=null;
+function qAutoOn(){try{return localStorage.getItem('lq_auto')!=='0'}catch(e){return true}}
+function qAutoUi(){const b=document.getElementById('qAuto');if(b){b.classList.toggle('on',qAutoOn());b.textContent=qAutoOn()?'🔁 تشغيل تلقائي: شغّال':'⏸ تشغيل تلقائي: مقفول'}}
+function qToggleAuto(){try{localStorage.setItem('lq_auto',qAutoOn()?'0':'1')}catch(e){}qAutoUi()}
+function qSeek(d){const a=document.getElementById('au');if(!a.src)return;a.currentTime=Math.max(0,Math.min(isFinite(a.duration)?a.duration:1e9,a.currentTime+d))}
+function qStep(d){
+if(!curSeq)return;
+if(curSeq.c){const c=curSeq.c,av=c.av;let t=d>0?av.find(x=>x>curSeq.n):[...av].reverse().find(x=>x<curSeq.n);if(t)rcPlay(c,t);return}
+const n=curSeq.n+d;if(n>=1&&n<=114)playSurah(curSeq.k,n,true)}
+function qMeta(t){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم'});
+navigator.mediaSession.setActionHandler('nexttrack',curSeq?()=>qStep(1):null);navigator.mediaSession.setActionHandler('previoustrack',curSeq?()=>qStep(-1):null);
+navigator.mediaSession.setActionHandler('seekforward',()=>qSeek(15));navigator.mediaSession.setActionHandler('seekbackward',()=>qSeek(-15))}catch(e){}}
 function startPlay(url,title,fallback,seq){
 const a=document.getElementById('au');
 document.getElementById('playerBar').classList.add('show');
@@ -915,7 +946,8 @@ document.getElementById('pTitle').textContent='🎧 '+title;
 document.getElementById('pErr').style.display='none';
 document.getElementById('pFb').href=fallback;
 curSeq=seq||null;
-a.src=url;
+document.getElementById('playerBar').classList.toggle('seq',!!curSeq);qAutoUi();
+a.src=url;qMeta(title);if(document.getElementById('quranList'))renderQuranList();
 const p=a.play(); if(p&&p.catch) p.catch(()=>{});
 }
 function playSurah(k,n,seq){startPlay(directSurah(k,n),'سورة '+SURAH_NAMES[n-1]+' - '+SHEIKH_NAMES[k],surahUrl(k,n),seq?{k:k,n:n}:null)}
@@ -925,10 +957,10 @@ if(t.indexOf('الكرسي')>=0){startPlay(directAyah(k,2,255),'آية الكر�
 const n=t.indexOf('الإخلاص')>=0?112:t.indexOf('الفلق')>=0?113:t.indexOf('الناس')>=0?114:t.indexOf('الفاتحة')>=0?1:0;
 if(n) playSurah(k,n,false);
 }
-function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show')}
+function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show','seq');if(document.getElementById('quranList'))renderQuranList()}
 (function(){
 const a=document.getElementById('au');
-a.addEventListener('ended',()=>{ if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
+a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
 a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
 })();
 function playerHtml(t){
@@ -947,7 +979,7 @@ const q=(document.getElementById('qSearch').value||'').trim();
 let html='';
 SURAH_NAMES.forEach((nm,i)=>{
 if(q && nm.indexOf(q)<0 && String(i+1)!==q) return;
-html+=`<div class="srow"><div class="num">${i+1}</div><div class="nm">سورة ${nm}</div><button class="listen" onclick="playSurah('${currentSheikh}',${i+1},true)">▶ استمع</button></div>`;
+html+=`<div class="srow ${curSeq&&!curSeq.c&&curSeq.k===currentSheikh&&curSeq.n===i+1?'cur':''}"><div class="num">${i+1}</div><div class="nm">سورة ${nm}</div><button class="listen" onclick="playSurah('${currentSheikh}',${i+1},true)">▶ استمع</button></div>`;
 });
 document.getElementById('quranList').innerHTML=html||'<div class="meta">مفيش سورة بالاسم ده</div>';
 }
@@ -987,6 +1019,42 @@ function rcPlay(c,n){const u=c.srv+pad3(n)+'.mp3';startPlay(u,'سورة '+SURAH_
 function rcNext(){const c=curSeq.c,nx=c.av.find(x=>x>curSeq.n);if(nx)rcPlay(c,nx)}
 document.getElementById('reciterSel').innerHTML=SHEIKHS.map(s=>`<option value="${s.k}">${s.name}</option>`).join('');
 renderDrawer(); renderList();
+</script>
+<div id="pfChip"><span id="pfTx"></span><button onclick="pfStop()" aria-label="إيقاف">✕</button></div>
+<script id="v4js">
+(function(){
+var FZ=[.85,1,1.15,1.3,1.5,1.7],fi=1;
+try{var v=parseInt(localStorage.getItem('lq_fz'));if(v>=0&&v<FZ.length)fi=v}catch(e){}
+function ap(){document.documentElement.style.setProperty('--fz',FZ[fi]);var e=document.getElementById('fzv');if(e)e.textContent=Math.round(FZ[fi]*100)+'%';try{localStorage.setItem('lq_fz',fi)}catch(e){}}
+window.fz=function(d){fi=d===0?1:Math.max(0,Math.min(FZ.length-1,fi+d));ap()};
+ap();
+var stop=false,run=false;
+window.pfStop=function(){stop=true;try{localStorage.setItem('lq_pfoff','1')}catch(e){}var c=document.getElementById('pfChip');c.classList.remove('show')};
+async function pfRun(){
+if(run||stop||!window.caches||!navigator.onLine)return;
+try{if(localStorage.getItem('lq_pfoff')==='1')return}catch(e){}
+run=true;var chip=document.getElementById('pfChip'),tx=document.getElementById('pfTx');
+try{
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var c=await caches.open('lq-pages');var have=new Set((await c.keys()).map(function(r){return r.url}));
+var todo=[];for(var n=1;n<=MP;n++){if(!have.has(mSrc[0](n)))todo.push(n)}
+if(!todo.length){run=false;return}
+var tot=MP,dn=tot-todo.length,fails=0,i=0;
+chip.classList.add('show');tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%';
+async function one(n){
+for(var k=0;k<mSrc.length;k++){
+try{var r=await fetch(mSrc[k](n),{mode:'cors'});if(r.ok&&r.type!=='opaque'){await c.put(mSrc[0](n),r);return true}}catch(e){}
+}
+return false}
+async function w(){while(i<todo.length&&!stop&&navigator.onLine){var n=todo[i++];var ok=await one(n);if(ok){dn++;fails=0;tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%'}else{fails++;if(fails>=6){stop=true;break}}}}
+await Promise.all([w(),w(),w()]);
+if(dn>=tot){tx.textContent='✅ المصحف جاهز بدون إنترنت';setTimeout(function(){chip.classList.remove('show')},5000)}else chip.classList.remove('show');
+}catch(e){chip.classList.remove('show')}
+run=false}
+function go(){setTimeout(pfRun,6000)}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+window.addEventListener('online',function(){stop=false;pfRun()});
+})();
 </script>
 </body>
 </html>

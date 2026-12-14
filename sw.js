@@ -1,14 +1,22 @@
-const V='lq-v1',SHELL=['./','index.html','manifest.json','icon-l-192.png','icon-l-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>clients.claim())));
-const EXT=/android\.quran\.com|cdn\.jsdelivr\.net|api\.quran\.com|api\.mp3quran\.net|mp3quran\.net\/api/;
+const V='lq-v2',PG='lq-pages',SHELL=['./','index.html','manifest.json','icon-l-192.png','icon-l-512.png','og-lq2.jpg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==PG).map(k=>caches.delete(k)))).then(()=>clients.claim())));
+const API=/api\.quran\.com|cdn\.jsdelivr\.net\/gh\/spa5k|api\.mp3quran\.net|mp3quran\.net\/api/;
+const PAGES=/android\.quran\.com\/data\/|quran-pages-images/;
+function key(u){return u.origin+u.pathname}
 self.addEventListener('fetch',e=>{
 const r=e.request;if(r.method!=='GET'||r.headers.has('range')||r.destination==='audio'||r.destination==='video')return;
 const u=new URL(r.url);
 if(u.origin===location.origin){
-e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r.mode==='navigate'?'index.html':r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));
+e.respondWith(caches.open(V).then(c=>c.match(key(u),{ignoreSearch:true}).then(m=>{
+const net=fetch(r).then(res=>{if(res&&res.ok)c.put(key(u),res.clone());return res}).catch(()=>null);
+if(m){e.waitUntil(net);return m}
+return net.then(res=>res||c.match('index.html'))})));
 return}
-if(EXT.test(u.href)){
-e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})));
+if(PAGES.test(r.url)){
+e.respondWith(caches.open(PG).then(c=>c.match(r.url)).then(m=>m||fetch(r)));
+return}
+if(API.test(r.url)){
+e.respondWith(caches.open(V).then(c=>c.match(r.url).then(m=>m||fetch(r).then(res=>{if(res&&res.ok&&res.type!=='opaque')c.put(r.url,res.clone());return res}))));
 }});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
