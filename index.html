@@ -1085,7 +1085,8 @@ window.addEventListener('load',fixTop);window.addEventListener('resize',fixTop);
 // تثبيت الصفحة على الشاشة
 let _dip=null;
 const _isStd=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
+let _had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!_had){_had=true;return}try{if(sessionStorage.getItem('lq_rl')==='1')return;sessionStorage.setItem('lq_rl','1')}catch(e){}location.reload()})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dip=e});
 window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElementById('instBtn');if(b)b.style.display='none'});
 if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
@@ -1461,6 +1462,9 @@ window.scOpen=function(){
  document.getElementById('scG').innerHTML=h;document.getElementById('scModal').classList.add('show')};
 window.scClose=function(){document.getElementById('scModal').classList.remove('show')};
 })();
+</script>
+<script id="v14js">
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 13 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 </body>
 </html>
