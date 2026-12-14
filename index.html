@@ -483,6 +483,13 @@ html[data-th=night] #pocket .pkn{color:var(--gd)}
 #pocket .pkl{font-size:20px;font-weight:900;margin-top:10px}
 #pocket .pktap.fin{background:linear-gradient(180deg,#2fb176,#1a9a5a)}
 </style>
+<style id="v10css">
+#instBar{display:none;align-items:center;gap:8px;margin-bottom:12px}
+#instBar.show{display:flex}
+#instBar .ib{flex:1;height:52px;border:3px solid var(--gd);border-radius:16px;background:linear-gradient(180deg,var(--prl),var(--pr));color:#fff;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 0 var(--prd)}
+#instBar .ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--prd)}
+#instBar .ix{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;cursor:pointer}
+</style>
 </head>
 <body>
 <header id="header">
@@ -1335,6 +1342,20 @@ window.pkUndo=function(){var c=counts[pkId]||0;if(c>0){counts[pkId]=c-1;done.del
 var lst=el('list');
 lst.insertAdjacentHTML('beforebegin','<div id="streak"></div><div id="prayer" class="prayer"></div>');
 streakUi();renderPrayer();setInterval(renderPrayer,60000);
+})();
+</script>
+<script id="v10js">
+(function(){
+var std=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(std)return;
+var skip=0;try{skip=parseInt(localStorage.getItem('lq_instx')||'0')}catch(e){}
+if(skip&&Date.now()<skip)return;
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+if(!ios&&!and&&window.innerWidth>820)return;
+var lst=document.getElementById('list');if(!lst)return;
+lst.insertAdjacentHTML('beforebegin','<div id="instBar" class="show"><button class="ib" onclick="installApp()">📲 ثبّت «لعلّك ترضى» على شاشتك الرئيسية '+(ios?'(آيفون)':'(أندرويد)')+'</button><button class="ix" aria-label="إخفاء" onclick="instHide()">✕</button></div>');
+window.instHide=function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show');try{localStorage.setItem('lq_instx',String(Date.now()+7*864e5))}catch(e){}};
+window.addEventListener('appinstalled',function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show')});
 })();
 </script>
 </body>
