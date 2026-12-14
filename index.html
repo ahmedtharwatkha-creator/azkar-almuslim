@@ -503,11 +503,11 @@ html[data-th=night] #scModal .scg button{color:var(--gd)}
 #scModal .scx{margin-top:10px;width:100%;height:46px;border-radius:14px;border:0;background:var(--pr);color:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
 </style>
 <style id="v12css">
-#vtog{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center;font-size:12px;font-weight:800;color:var(--tx)}
-#vtog button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 11px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;opacity:.6}
-#vtog button.on{background:var(--ok);color:var(--pr);opacity:1;border-color:var(--pr)}
-html[data-th=night] #vtog button.on{color:var(--gd);border-color:var(--gd)}
-.vhid{display:none!important}
+.prayer{padding:0;overflow:hidden}
+.prayer .pbar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-weight:900;font-size:14px;color:var(--pr);cursor:pointer}
+html[data-th=night] .prayer .pbar{color:var(--gd)}
+.prayer .pbt{font-size:13px;direction:ltr}
+.prayer .pdet{padding:0 12px 10px}
 </style>
 </head>
 <body>
@@ -1275,6 +1275,7 @@ var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.na
 (function(){
 function el(i){return document.getElementById(i)}
 // ===== أوقات الصلاة (تقريبية، حساب على الجهاز - أم القرى) =====
+var PO=false;window.lqPtog=function(){PO=!PO;renderPrayer()};
 var LOC=lsG('lq_loc',{lat:24.7136,lng:46.6753,n:'الرياض (افتراضي)'});
 function ptimes(d,lat,lng,tz){
 var R=Math.PI/180,y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate();
@@ -1300,9 +1301,10 @@ var box=el('prayer');if(!box)return;
 var now=new Date(),tz=-now.getTimezoneOffset()/60,t=ptimes(now,LOC.lat,LOC.lng,tz),cur=now.getHours()+now.getMinutes()/60;
 var nx=null;NAMES.forEach(function(n){if(!nx&&t[n[0]]>cur)nx=n});
 var rest;if(nx)rest=t[nx[0]]-cur;else{nx=NAMES[0];rest=24-cur+t.fajr}
-var h='<div class="pth"><span>🕌 مواقيت الصلاة · '+LOC.n+'</span><span class="ptn">'+nx[1]+' بعد '+fhm(rest)+'</span></div><div class="ptr">';
-NAMES.forEach(function(n){h+='<div class="'+(n[0]===nx[0]?'nx':'')+'">'+n[1]+'<b>'+f12(t[n[0]])+'</b></div>'});
-h+='</div><div class="ptb"><button onclick="lqLoc()">📍 حدّد موقعي</button><button onclick="lqRemSync()">⏰ اضبط تنبيهات الصباح والمساء على الصلاة</button></div><div class="ptn" style="margin-top:6px;font-weight:600;font-size:11.5px">الأوقات تقريبية (حساب أم القرى) وقد تختلف دقيقة أو اثنتين عن مسجدك.</div>';
+var g='<div class="ptr">';
+NAMES.forEach(function(n){g+='<div class="'+(n[0]===nx[0]?'nx':'')+'">'+n[1]+'<b>'+f12(t[n[0]])+'</b></div>'});
+g+='</div><div class="ptb"><button onclick="lqLoc()">📍 حدّد موقعي</button><button onclick="lqRemSync()">⏰ اضبط تنبيهات الصباح والمساء على الصلاة</button></div><div class="ptn" style="margin-top:6px;font-weight:600;font-size:11.5px">'+LOC.n+' · الأوقات تقريبية (حساب أم القرى) وقد تختلف دقيقة أو اثنتين عن مسجدك.</div>';
+var h='<div class="pbar" onclick="lqPtog()"><span>🕌 '+nx[1]+' بعد '+fhm(rest)+'</span><span class="pbt">'+f12(t[nx[0]])+(PO?' ▴':' ▾')+'</span></div><div class="pdet" style="display:'+(PO?'block':'none')+'">'+g+'</div>';
 box.innerHTML=h}
 window.lqLoc=function(){
 if(!navigator.geolocation){alert('جهازك مش بيدعم تحديد الموقع');return}
@@ -1362,6 +1364,11 @@ window.pkUndo=function(){var c=counts[pkId]||0;if(c>0){counts[pkId]=c-1;done.del
 var lst=el('list');
 lst.insertAdjacentHTML('beforebegin','<div id="streak"></div><div id="prayer" class="prayer"></div>');
 streakUi();renderPrayer();setInterval(renderPrayer,60000);
+(function(){var w=document.querySelector('.wrap'),pr=el('prayer');if(w&&pr)w.insertBefore(pr,w.firstChild);
+var n=document.querySelector('.note');if(n){var txt=n.textContent;n.remove();var pc=document.getElementById('pct');
+if(pc){var i=document.createElement('button');i.textContent='ⓘ';i.setAttribute('aria-label','معلومة');i.style.cssText='border:0;background:none;color:inherit;font-size:15px;font-weight:900;margin-inline-start:8px;cursor:pointer;opacity:.7';
+i.onclick=function(){var m=document.getElementById('pcInfo');if(!m){m=document.createElement('div');m.id='pcInfo';m.style.cssText='font-size:12px;margin-top:6px;opacity:.85;display:none';m.textContent=txt;pc.parentNode.appendChild(m)}m.style.display='block';setTimeout(function(){m.style.display='none'},4500)};i.style.position='absolute';i.style.left='10px';i.style.bottom='8px';pc.parentNode.style.position='relative';pc.parentNode.appendChild(i)}}
+if(window.fixTop)fixTop()})();
 })();
 </script>
 <script id="v10js">
@@ -1408,20 +1415,6 @@ window.scOpen=function(){
  var h='';Object.keys(MAP).forEach(function(k){h+='<button onclick="location.href=\''+base+'?c='+k+'\'">'+MAP[k].n+'</button>'});
  document.getElementById('scG').innerHTML=h;document.getElementById('scModal').classList.add('show')};
 window.scClose=function(){document.getElementById('scModal').classList.remove('show')};
-})();
-</script>
-<script id="v12js">
-(function(){
-var T=[['note','📝 الملاحظة',function(){return document.querySelector('.note')}],['prog','📊 التقدم',function(){return document.querySelector('.progress')}],['pray','🕌 المواقيت',function(){return document.getElementById('prayer')}]];
-var st=lsG('lq_vis',{note:true,prog:true,pray:true});
-var anchor=document.getElementById('instBar')||document.getElementById('streak')||document.getElementById('list');
-// نحط الشريط بعد الهيدر مباشرة: قبل أول عنصر من التلاتة
-var first=document.querySelector('.note')||document.querySelector('.progress')||anchor;
-first.insertAdjacentHTML('beforebegin','<div id="vtog"><span>إظهار/إخفاء:</span></div>');
-var box=document.getElementById('vtog');
-function apply(){T.forEach(function(t){var e=t[2]();if(e)e.classList.toggle('vhid',!st[t[0]]);var b=document.getElementById('vt_'+t[0]);if(b)b.classList.toggle('on',!!st[t[0]])});if(window.fixTop)fixTop()}
-T.forEach(function(t){var b=document.createElement('button');b.id='vt_'+t[0];b.textContent=t[1];b.onclick=function(){st[t[0]]=!st[t[0]];lsS('lq_vis',st);apply()};box.appendChild(b)});
-apply();
 })();
 </script>
 </body>
