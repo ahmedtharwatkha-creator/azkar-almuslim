@@ -552,6 +552,11 @@ body .card.ac .acnt:not(.ok) .ct{height:auto!important;min-height:0!important;fl
 html[data-th=layl] body .card.ac .shimg,html[data-th=layl] body .card.ac .arst{color:var(--gd)!important;background:var(--ok)!important;border-color:var(--bd)!important}
 html[data-th=fajr] #moreSheet .msin,html[data-th=fajr] #vSheet .vin,html[data-th=fajr] #drawer .panel,html[data-th=fajr] #scModal .sci,html[data-th=fajr] .audio-card,html[data-th=fajr] .srow{background:#eef2fa!important}
 html[data-th=fajr] #audioView,html[data-th=fajr] #quranView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)!important}
+.atop .aud{flex:1 1 100%!important}
+.atop .shimg{flex:1 1 40%;text-align:center}
+#instBar .ib{height:auto!important;min-height:52px;padding:9px 12px!important;line-height:1.5;font-size:15px!important}
+.progress .bar{background:var(--ring)!important}
+.progress .bar i,#fill{background:linear-gradient(90deg,var(--gd),var(--prl))!important}
 .thm i[data-t=mushaf]{border-color:#b8923a}
 </style>
 </head>
@@ -1426,7 +1431,7 @@ if(skip&&Date.now()<skip)return;
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
 if(!ios&&!and&&!(navigator.maxTouchPoints>1)&&window.innerWidth>820)return;
 var lst=document.getElementById('list');if(!lst)return;
-lst.insertAdjacentHTML('beforebegin','<div id="instBar" class="show"><button class="ib" onclick="installApp()">📲 ثبّت «لعلّك ترضى» على شاشتك الرئيسية '+(ios?'(آيفون)':and?'(أندرويد)':'')+'</button><button class="ix" aria-label="إخفاء" onclick="instHide()">✕</button></div>');
+lst.insertAdjacentHTML('beforebegin','<div id="instBar" class="show"><button class="ib" onclick="installApp()">📲 ثبّت «لعلّك ترضى» على شاشتك الرئيسية '+'</button><button class="ix" aria-label="إخفاء" onclick="instHide()">✕</button></div>');
 window.instHide=function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show');try{localStorage.setItem('lq_instx',String(Date.now()+7*864e5))}catch(e){}};
 window.addEventListener('appinstalled',function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show')});
 })();
