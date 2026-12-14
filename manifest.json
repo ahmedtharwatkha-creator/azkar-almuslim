@@ -35,5 +35,55 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "أذكار الصباح",
+      "short_name": "أذكار الصباح",
+      "url": "./?c=morning&src=shortcut",
+      "icons": [
+        {
+          "src": "icon-l-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "أذكار المساء",
+      "short_name": "أذكار المساء",
+      "url": "./?c=evening&src=shortcut",
+      "icons": [
+        {
+          "src": "icon-l-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "القرآن الكريم",
+      "short_name": "القرآن الكريم",
+      "url": "./?c=quran&src=shortcut",
+      "icons": [
+        {
+          "src": "icon-l-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المسبحة",
+      "short_name": "المسبحة",
+      "url": "./?c=tasbeeh&src=shortcut",
+      "icons": [
+        {
+          "src": "icon-l-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
