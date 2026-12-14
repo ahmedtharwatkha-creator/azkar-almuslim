@@ -377,6 +377,55 @@ body .card.ac .acnt:not(.ok) .ct{font-size:21px;font-weight:900;color:#fff;flex:
 body .card.ac .acnt:not(.ok):active{transform:translateY(5px);box-shadow:0 2px 0 #0a3a24}
 body .card.ac .acnt.ok{height:56px;border-radius:20px}
 </style>
+<style id="v6css">
+.fsz .sep{width:1px;height:22px;background:rgba(255,255,255,.35);margin:0 2px}
+.fsz b{cursor:pointer}
+.thm{display:flex;gap:8px;align-items:center}
+.thm i{width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(255,255,255,.55);display:block;cursor:pointer;box-sizing:border-box}
+.thm i.on{border-color:#e8c55a;box-shadow:0 0 0 3px rgba(232,197,90,.45)}
+html{--pr:#0f5132;--prl:#1f9a63;--prd:#0a3a24;--gd:#e8c55a;--bg:#f6f1e7;--card:#fffdf8;--bd:#e6dcc0;--b1:#fffdf4;--b2:#f6edd2;--tx:#14110a;--ok:#e1f3e8;--dn:#f2faf5;--sf:#fff}
+html[data-th=night]{--pr:#0a2a1d;--prl:#2a9c6a;--prd:#04140e;--gd:#e8c55a;--bg:#0b1210;--card:#15211c;--bd:#2b4137;--b1:#1c2e27;--b2:#14231d;--tx:#f6f1dc;--ok:#1d3a2d;--dn:#13291f;--sf:#15211c}
+html[data-th=gold]{--pr:#7a4b12;--prl:#b8751d;--prd:#4d2c06;--gd:#e0a93c;--bg:#f7ecd6;--card:#fffaf0;--bd:#e5cf9d;--b1:#fffaf0;--b2:#f4e2b8;--tx:#2a1a05;--ok:#f5e6c4;--dn:#fbf1da;--sf:#fffaf0}
+html[data-th=blue]{--pr:#14456e;--prl:#2f7ab8;--prd:#0b2a45;--gd:#f0c75e;--bg:#eaf1f8;--card:#fbfdff;--bd:#c5d7e8;--b1:#f7fbff;--b2:#dbe9f6;--tx:#0b1a28;--ok:#d9e9f7;--dn:#e8f3fc;--sf:#fff}
+html[data-th=plum]{--pr:#5b2c6f;--prl:#8a4aa3;--prd:#3a1a49;--gd:#e8c55a;--bg:#f3ecf7;--card:#fdfaff;--bd:#d9c5e4;--b1:#fcf8ff;--b2:#eadcf3;--tx:#1d0f26;--ok:#eadcf3;--dn:#f4eaf9;--sf:#fff}
+html[data-th=rose]{--pr:#9b2f4a;--prl:#c9506b;--prd:#661b30;--gd:#f0c75e;--bg:#fbeef1;--card:#fffafb;--bd:#ecc7d1;--b1:#fffafb;--b2:#f8dde4;--tx:#2a0d16;--ok:#f8dde4;--dn:#fdecf0;--sf:#fff}
+body{background:var(--bg)!important;color:var(--tx)!important}
+header,#playerBar,#pfChip,.vpg,#rcAll,.mstabs button.on,.mtabs button.on,.mset button.on,.rcb.on,.sheikh-row button.on,.btn-count,#mErr button,.vb button.p,.listen{background:var(--pr)!important}
+header{border-bottom:3px solid var(--gd)}
+#header .hn.on,#header .hmini.gold{background:var(--gd)!important;color:#111!important}
+#header .hn .hbi{color:var(--gd)}
+.cat-title,.atitle,.audio-card h4,#moreSheet .mshead,#vSheet .vhead{color:var(--pr)!important}
+html[data-th=night] .cat-title,html[data-th=night] .atitle,html[data-th=night] .audio-card h4,html[data-th=night] #moreSheet .mshead,html[data-th=night] #vSheet .vhead{color:var(--gd)!important}
+.anum,.gi{background:var(--pr)!important;color:var(--gd)!important}
+body .card.ac{background:var(--card)!important;border-color:var(--bd)!important}
+body .card.ac p{background:linear-gradient(180deg,var(--b1),var(--b2))!important;border-color:var(--gd)!important;color:var(--tx)!important;font-weight:700!important;text-shadow:0 0 .4px currentColor}
+body .card.ac.done{background:var(--dn)!important}
+body .card.ac .aud .listen{background:var(--ok)!important;color:var(--pr)!important;border-color:var(--bd)!important}
+html[data-th=night] body .card.ac .aud .listen{color:var(--gd)!important}
+body .card.ac .acnt:not(.ok){background:linear-gradient(180deg,var(--prl),var(--pr))!important;box-shadow:0 7px 0 var(--prd),0 12px 18px rgba(0,0,0,.25)!important;border-color:var(--gd)!important}
+body .card.ac .acnt:not(.ok) .cn{background:var(--b1)!important;color:var(--pr)!important}
+body .card.ac .acnt.ok{background:var(--ok)!important;color:var(--pr)!important}
+html[data-th=night] body .card.ac .acnt.ok{color:var(--gd)!important}
+.arst{color:var(--pr)!important;border-color:var(--prl)!important}
+html[data-th=night] .arst{color:var(--gd)!important}
+html[data-th=night] body .card.ac .acnt:not(.ok) .cn{color:var(--gd)!important;background:#0b1210!important;box-shadow:inset 0 -3px 0 #000!important}
+.abar{background:var(--bd)!important}.abar i{background:linear-gradient(270deg,var(--prl),var(--pr))!important}
+.abar em{color:var(--tx)!important}
+.progress,.audio-card,.srow,.gd,#moreSheet .msin,#vSheet .vin,#drawer .panel,.reciter-bar select,.sheikh-row button{background:var(--card)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+#audioView,#quranView,#noorModal{background:var(--bg)!important}
+#noorModal{background:var(--prd)!important}
+#drawer .panel a{color:var(--tx)!important;border-color:var(--bd)!important}
+#drawer .panel button,#moreSheet .mshead button,#vSheet .vhead button{background:var(--ok)!important;color:var(--tx)!important}
+.srow .num{background:var(--ok)!important;color:var(--pr)!important}
+html[data-th=night] .srow .num{color:var(--gd)!important}
+.srow.cur{background:var(--ok)!important;border-color:var(--gd)!important}
+.pct,.meta{color:var(--tx)!important;opacity:.75}
+.msgrid button{background:var(--card)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+.gd p,.gd b{color:var(--tx)!important}
+.gdhead{background:linear-gradient(180deg,var(--b1),var(--b2))!important;color:var(--pr)!important}
+html[data-th=night] .gdhead{color:var(--gd)!important}
+.note{color:#4a3a00!important}
+</style>
 </head>
 <body>
 <header id="header">
@@ -387,7 +436,7 @@ body .card.ac .acnt.ok{height:56px;border-radius:20px}
 <button class="hn" onclick="openMushaf()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>قراءة القرآن</b></button>
 <button class="hn" onclick="openMore()"><svg class="hbi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg><b>المزيد</b></button>
 </nav>
-<div class="fsz"><span>🔠 حجم الخط</span><button onclick="fz(-1)" aria-label="تصغير الخط">أ−</button><b id="fzv">100%</b><button onclick="fz(1)" aria-label="تكبير الخط">أ+</button><button onclick="fz(0)" aria-label="الحجم الأصلي">↺</button></div>
+<div class="fsz"><button onclick="fz(-1)" aria-label="تصغير الخط">أ−</button><b id="fzv" onclick="fz(0)" title="الحجم الأصلي">100%</b><button onclick="fz(1)" aria-label="تكبير الخط">أ+</button><span class="sep"></span><span class="thm" id="thm"><i data-t="" style="background:#0f5132" title="أخضر"></i><i data-t="night" style="background:#0e1512" title="ليلي"></i><i data-t="gold" style="background:#8a5a14" title="ذهبي"></i><i data-t="blue" style="background:#14456e" title="أزرق"></i><i data-t="plum" style="background:#5b2c6f" title="بنفسجي"></i><i data-t="rose" style="background:#9b2f4a" title="وردي"></i></span></div>
 <div class="htip" id="htip" onclick="hideTip()">👆 دوس على أي زرار فيهم علشان تفتح القائمة اللي عايزها</div>
 </header>
 
@@ -1037,8 +1086,11 @@ renderDrawer(); renderList();
 var FZ=[.85,1,1.15,1.3,1.5,1.7],fi=1;
 try{var v=parseInt(localStorage.getItem('lq_fz'));if(v>=0&&v<FZ.length)fi=v}catch(e){}
 function ap(){document.documentElement.style.setProperty('--fz',FZ[fi]);var e=document.getElementById('fzv');if(e)e.textContent=Math.round(FZ[fi]*100)+'%';try{localStorage.setItem('lq_fz',fi)}catch(e){}}
+var TH='';try{TH=localStorage.getItem('lq_th')||''}catch(e){}
+function apt(){if(TH)document.documentElement.setAttribute('data-th',TH);else document.documentElement.removeAttribute('data-th');var m=document.querySelector('meta[name=theme-color]');var c=getComputedStyle(document.documentElement).getPropertyValue('--pr').trim();if(m&&c)m.setAttribute('content',c);document.querySelectorAll('#thm i').forEach(function(e){e.classList.toggle('on',(e.dataset.t||'')===TH)})}
+document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#thm i');if(t){TH=t.dataset.t||'';try{localStorage.setItem('lq_th',TH)}catch(e){}apt()}});
 window.fz=function(d){fi=d===0?1:Math.max(0,Math.min(FZ.length-1,fi+d));ap()};
-ap();
+ap();apt();
 var stop=false,run=false;
 window.pfStop=function(){stop=true;try{localStorage.setItem('lq_pfoff','1')}catch(e){}var c=document.getElementById('pfChip');c.classList.remove('show')};
 async function pfRun(){
