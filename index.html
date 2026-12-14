@@ -677,12 +677,13 @@ const SHEIKHS=[
 {k:'shuraim',id:45,name:'سعود الشريم (الحرم المكي)'},
 {k:'muaiqly',id:100,name:'ماهر المعيقلي (الحرم المكي)'},
 {k:'hudhaify',id:88,name:'علي الحذيفي (المسجد النبوي)'},
-{k:'ghamdi',id:44,name:'سعد الغامدي'}
+{k:'ghamdi',id:44,name:'سعد الغامدي'},
+{k:'minshawi',id:0,name:'محمد صديق المنشاوي (تسجيل 1387 هـ - 1967م)'}
 ];
 const SHEIKH_NAMES={}, SHEIKH_ID={};
 SHEIKHS.forEach(s=>{SHEIKH_NAMES[s.k]=s.name; SHEIKH_ID[s.k]=s.id});
 const SURAH_NAMES="الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس".split(',');
-function surahUrl(k,n){return 'https://surahquran.com/sheikh-'+SHEIKH_ID[k]+'-sora-'+n+'-mp3-en.html'}
+function surahUrl(k,n){if(k==='minshawi')return directSurah(k,n);return 'https://surahquran.com/sheikh-'+SHEIKH_ID[k]+'-sora-'+n+'-mp3-en.html'}
 function fullUrl(k){return 'https://surahquran.com/sheikh-qari-'+SHEIKH_ID[k]+'.html'}
 function sheikhButtons(){return SHEIKHS.map(s=>`<button class="${s.k===currentSheikh?'on':''}" onclick="setSheikh('${s.k}')">${s.name}</button>`).join('')}
 function setSheikh(k){
@@ -982,8 +983,8 @@ function tsReset(){tsC=0;tsR=0;tsT=0;document.getElementById('tsMsg').textConten
 function noorInc(){tsTap()}
 function noorNext(){tsI=(tsI+1)%noorList.length;tsC=0;tsDraw()}
 // ===== تشغيل مباشر داخل الصفحة (محتاج الصفحة تكون مرفوعة على استضافة عادية) =====
-const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',husary:'https://server13.mp3quran.net/husr/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/'};
-const EVERY={alafasy:'Alafasy_128kbps',husary:'Husary_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps'};
+const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',husary:'https://server13.mp3quran.net/husr/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/',minshawi:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/'};
+const EVERY={alafasy:'Alafasy_128kbps',husary:'Husary_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps',minshawi:'Minshawy_Murattal_128kbps'};
 function pad3(n){return String(n).padStart(3,'0')}
 function directSurah(k,n){return MP3Q[k]+pad3(n)+'.mp3'}
 function directAyah(k,s,a){return 'https://everyayah.com/data/'+EVERY[k]+'/'+pad3(s)+pad3(a)+'.mp3'}
