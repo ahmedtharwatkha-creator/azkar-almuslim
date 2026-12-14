@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmedtharwatkha-creator.github.io/azkar-almuslim/sitemap.xml

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5132">
 <title>لعلّك ترضى - أذكار وقرآن وتفسير</title>
-<meta name="description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
+<meta name="description" content="أذكار الصباح والمساء وأذكار النوم وبعد الصلاة بعدّاد ذكر، وسماع القرآن الكريم كامل بصوت كبار القراء، وقراءة المصحف مع التفسير الميسر ومعاني الكلمات. بدون إعلانات وتشتغل بدون إنترنت. صدقة جارية.">
+<meta name="keywords" content="أذكار الصباح, أذكار المساء, أذكار النوم, أذكار بعد الصلاة, سماع القرآن, القرآن الكريم, تفسير ميسر, مصحف, عداد تسبيح, مسبحة إلكترونية, لعلك ترضى, أذكار المسلم">
+<link rel="canonical" href="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/">
+<link rel="alternate" hreflang="ar" href="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="لعلّك ترضى">
 <meta property="og:locale" content="ar_AR">
@@ -426,6 +429,13 @@ html[data-th=night] .srow .num{color:var(--gd)!important}
 html[data-th=night] .gdhead{color:var(--gd)!important}
 .note{color:#4a3a00!important}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"لعلّك ترضى","alternateName":"أذكار وقرآن وتفسير","url":"https://ahmedtharwatkha-creator.github.io/azkar-almuslim/","inLanguage":"ar","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"أذكار الصباح والمساء وأذكار النوم بعدّاد ذكر، وسماع القرآن الكريم وقراءة المصحف والتفسير الميسر. مجاني وبدون إعلانات."}</script>
+<style id="v7css">
+.atop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
+body .card.ac .atop .aud{margin:0}
+.shimg{border:1px solid var(--bd,#bcd9c8);background:var(--ok,#eef5f0);color:var(--pr,#0f5132);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
+html[data-th=night] .shimg{color:var(--gd)}
+</style>
 </head>
 <body>
 <header id="header">
@@ -652,7 +662,7 @@ let html=`<div class="cat-title">${cat.cat} — ${cat.items.length} ذكر</div>
 html+=cat.items.map((it,idx)=>{
 let id=active+'-'+idx; let c=counts[id]||0;
 const fin=c>=it.n,pc=Math.min(100,Math.round(c/it.n*100));
-return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div>${playerHtml(it.t)}<p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div><button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n},this)">${fin?'✅ خلّصت الذكر ده — تقبّل الله':'<span class="cn" dir="ltr">'+c+' / '+it.n+'</span><span class="ct">🤲 اضغط للعدّ</span>'}</button>${fin?`<button class="arst" onclick="resetOne('${id}')">🔄 إعادة الذكر من الأول</button>`:''}</div>`
+return `<div class="card ac ${fin?'done':''}"><div class="ach"><span class="anum">${idx+1}</span><span class="atitle">${it.t}</span><span class="arep">${it.n===1?'مرة واحدة':it.n+' مرة'}</span></div><div class="atop">${playerHtml(it.t)}<button class="shimg" onclick="shImg('${id}')">🖼️ شارك كصورة</button></div><p>${it.x}</p><div class="abar"><i style="width:${pc}%"></i><em>${fin?'✅ تم — تقبّل الله':'عدّيت '+c+' من '+it.n+' · باقي '+(it.n-c)}</em></div><button class="acnt ${fin?'ok':''}" onclick="inc('${id}',${it.n},this)">${fin?'✅ خلّصت الذكر ده — تقبّل الله':'<span class="cn" dir="ltr">'+c+' / '+it.n+'</span><span class="ct">🤲 اضغط للعدّ</span>'}</button>${fin?`<button class="arst" onclick="resetOne('${id}')">🔄 إعادة الذكر من الأول</button>`:''}</div>`
 }).join('');
 document.getElementById('list').innerHTML=html; updateProgress();
 }
@@ -1118,6 +1128,40 @@ run=false}
 function go(){setTimeout(pfRun,6000)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go);
 window.addEventListener('online',function(){stop=false;pfRun()});
+})();
+</script>
+<script id="v7js">
+(function(){
+var URLP='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/';
+function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function wrap(x,t,mw){var ws=t.split(/\s+/),ls=[],cur='';ws.forEach(function(w){var tr=cur?cur+' '+w:w;if(x.measureText(tr).width>mw&&cur){ls.push(cur);cur=w}else cur=tr});if(cur)ls.push(cur);return ls}
+window.shImg=async function(id){
+var pr=id.split('-'),it=DATA[+pr[0]].items[+pr[1]];if(!it)return;
+var W=1080,F="'Noto Naskh Arabic','Amiri','Traditional Arabic','Segoe UI',Tahoma,serif";
+var c=document.createElement('canvas'),x=c.getContext('2d');c.width=W;c.height=400;
+var fs=58,lh,ls;x.direction='rtl';
+for(;fs>=34;fs-=4){x.font='700 '+fs+'px '+F;ls=wrap(x,it.x,W-240);lh=fs*1.95;if(ls.length*lh<=1250)break}
+var th=ls.length*lh,H=Math.max(1080,Math.round(th+560));c.height=H;
+x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
+var pr1=cv('--pr')||'#0f5132',gd=cv('--gd')||'#e8c55a',b1=cv('--b1')||'#fffdf4',b2=cv('--b2')||'#f6edd2',tx=cv('--tx')||'#14110a';
+var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,pr1);g.addColorStop(1,cv('--prd')||'#0a3a24');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle=gd;x.lineWidth=6;rr(x,28,28,W-56,H-56,34);x.stroke();
+x.fillStyle=gd;x.font='900 56px '+F;x.fillText('لعلّك ترضى',W/2,130);
+x.fillStyle='#fff';x.font='700 34px '+F;x.fillText(it.t,W/2,190);
+var by=235,bh=th+110,bg=x.createLinearGradient(0,by,0,by+bh);bg.addColorStop(0,b1);bg.addColorStop(1,b2);
+x.fillStyle=bg;rr(x,70,by,W-140,bh,40);x.fill();x.strokeStyle=gd;x.lineWidth=5;x.stroke();
+x.fillStyle=tx;x.font='700 '+fs+'px '+F;
+ls.forEach(function(l,i){x.fillText(l,W/2,by+70+lh*(i+0.7))});
+if(it.n>1){x.fillStyle=gd;x.font='800 32px '+F;x.fillText('يُقال '+it.n+' مرة',W/2,by+bh+60)}
+x.fillStyle='#fff';x.font='800 34px '+F;x.fillText('أذكار وقرآن وتفسير — صدقة جارية 🌿',W/2,H-110);
+x.fillStyle=gd;x.font='700 28px '+F;x.direction='ltr';x.fillText('ahmedtharwatkha-creator.github.io/azkar-almuslim',W/2,H-62);
+var bl=await new Promise(function(r){c.toBlob(r,'image/png')});
+var f=new File([bl],'azkar-lalak-tarda.png',{type:'image/png'});
+var txt='🌿 '+it.t+'\nمن تطبيق «لعلّك ترضى» — أذكار وقرآن وتفسير، صدقة جارية\n'+URLP;
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
+};
 })();
 </script>
 </body>
