@@ -1079,7 +1079,7 @@ document.getElementById('pFb').href=fallback;
 curSeq=seq||null;
 document.getElementById('playerBar').classList.toggle('seq',!!curSeq);qAutoUi();
 a.src=url;qMeta(title);if(document.getElementById('quranList'))renderQuranList();
-const p=a.play(); if(p&&p.catch) p.catch(()=>{});
+const p=a.play(); if(p&&p.catch) p.catch(()=>{const go=()=>{a.removeEventListener('canplay',go);const q=a.play();if(q&&q.catch)q.catch(()=>{})};a.addEventListener('canplay',go)});
 }
 function playSurah(k,n,seq){startPlay(directSurah(k,n),'سورة '+SURAH_NAMES[n-1]+' - '+SHEIKH_NAMES[k],surahUrl(k,n),seq?{k:k,n:n}:null)}
 function playFor(t){
@@ -1093,6 +1093,23 @@ function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAt
 const a=document.getElementById('au');
 a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
 a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
+// تشغيل في الخلفية: حالة الجلسة + أزرار الإشعار + استكمال لو الانتقال اتأخر وأنا خارج
+const ms=()=>('mediaSession' in navigator)?navigator.mediaSession:null;
+a.preload='auto';
+['play','playing'].forEach(e=>a.addEventListener(e,()=>{const m=ms();if(m)m.playbackState='playing'}));
+a.addEventListener('pause',()=>{const m=ms();if(m&&!a.ended)m.playbackState='paused'});
+try{const m=ms();if(m){m.setActionHandler('play',()=>a.play());m.setActionHandler('pause',()=>a.pause());m.setActionHandler('stop',()=>a.pause())}}catch(e){}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState!=='visible'||!curSeq||!qAutoOn())return;
+ if(a.ended){ if(curSeq.c)rcNext(); else if(curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) }
+});
+// بعد ما السورة تقرب تخلص حمّل اللي بعدها مسبقاً عشان الانتقال يبقى فوري حتى والشاشة مقفولة
+let pre=null,preFor='';
+a.addEventListener('timeupdate',()=>{
+ if(!curSeq||curSeq.c||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
+ const u=directSurah(curSeq.k,curSeq.n+1);if(preFor===u)return;preFor=u;
+ try{pre=new Audio();pre.preload='auto';pre.src=u;pre.load()}catch(e){}
+});
 })();
 function playerHtml(t){
 const r=audioLinkFor(t); if(!r) return '';
