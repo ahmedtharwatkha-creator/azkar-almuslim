@@ -1351,9 +1351,9 @@ if(std)return;
 var skip=0;try{skip=parseInt(localStorage.getItem('lq_instx')||'0')}catch(e){}
 if(skip&&Date.now()<skip)return;
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
-if(!ios&&!and&&window.innerWidth>820)return;
+if(!ios&&!and&&!(navigator.maxTouchPoints>1)&&window.innerWidth>820)return;
 var lst=document.getElementById('list');if(!lst)return;
-lst.insertAdjacentHTML('beforebegin','<div id="instBar" class="show"><button class="ib" onclick="installApp()">📲 ثبّت «لعلّك ترضى» على شاشتك الرئيسية '+(ios?'(آيفون)':'(أندرويد)')+'</button><button class="ix" aria-label="إخفاء" onclick="instHide()">✕</button></div>');
+lst.insertAdjacentHTML('beforebegin','<div id="instBar" class="show"><button class="ib" onclick="installApp()">📲 ثبّت «لعلّك ترضى» على شاشتك الرئيسية '+(ios?'(آيفون)':and?'(أندرويد)':'')+'</button><button class="ix" aria-label="إخفاء" onclick="instHide()">✕</button></div>');
 window.instHide=function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show');try{localStorage.setItem('lq_instx',String(Date.now()+7*864e5))}catch(e){}};
 window.addEventListener('appinstalled',function(){var b=document.getElementById('instBar');if(b)b.classList.remove('show')});
 })();
