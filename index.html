@@ -647,6 +647,10 @@ html[data-th=layl] #chips .chp.on{color:#2b2108}
 .favcur{background:var(--gd,#e0b84f)!important;color:#1c1c1c!important;border-color:transparent!important}
 .favlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.favchip{display:inline-flex;align-items:center;gap:2px}.favchip .rcb{margin:0}.favchip small{opacity:.8;font-size:11px}
 .favx{border:0;background:rgba(0,0,0,.12);color:inherit;width:26px;height:26px;border-radius:50%;font-size:12px;cursor:pointer}
+.trtl{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:13px 14px;border-radius:20px;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,#0f766e 0%,#16a34a 55%,#65d36b 120%);box-shadow:0 8px 22px rgba(22,163,74,.25)}
+.trtl-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.trtl-tx{flex:1;min-width:0;line-height:1.5}.trtl-tx b{display:block;font-size:15px}.trtl-tx small{display:block;font-size:12px;opacity:.9}
+.trtl-go{flex:none;background:#fff;color:#0f766e;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -696,6 +700,10 @@ html[data-th=layl] #chips .chp.on{color:#2b2108}
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>📖 سماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
 <div style="max-width:760px;margin:0 auto">
 <p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
+<a class="trtl" href="https://play.google.com/store/apps/details?id=com.mmmoussa.iqra" target="_blank" rel="noopener">
+<span class="trtl-ic">🎙️</span>
+<span class="trtl-tx"><b>راجع حفظك بصوتك</b><small>تطبيق «ترتيل» بيسمعك وانت بتقرأ ويصحّحلك الأخطاء. تطبيق مستقل على Google Play.</small></span>
+<span class="trtl-go">حمّل ↗</span></a>
 <button id="resBtn" class="rcb" onclick="resToggle()" style="margin:4px 0 10px"></button>
 <div class="rcbox" id="favBox"></div>
 <div class="rcbox"><h4>🔎 ابحث عن أي شيخ تاني وشغّل ختمته المرتلة</h4>
@@ -1674,7 +1682,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 21 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 22 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1705,7 +1713,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=21;window.LQ_V=V;
+var V=22;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
