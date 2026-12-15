@@ -1674,7 +1674,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 20 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 21 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1705,7 +1705,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=20;window.LQ_V=V;
+var V=21;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -1791,6 +1791,36 @@ function restore(){
 }
 resUi();
 setTimeout(restore,400);
+})();
+</script>
+<script id="v21js">
+(function(){
+var a=document.getElementById('au'),ms=('mediaSession' in navigator)?navigator.mediaSession:null,lastT=0,lastSrc='';
+a.addEventListener('timeupdate',function(){if(a.currentTime>0){lastT=a.currentTime;lastSrc=a.currentSrc||a.src||lastSrc}});
+function pos(){try{if(ms&&ms.setPositionState&&isFinite(a.duration)&&a.duration>0)ms.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.min(a.currentTime||0,a.duration)})}catch(e){}}
+['loadedmetadata','durationchange','play','pause','seeked'].forEach(function(e){a.addEventListener(e,pos)});
+a.addEventListener('timeupdate',(function(){var n=0;return function(){var t=Date.now();if(t-n>4000){n=t;pos()}}})());
+// تشغيل قوي: لو العنصر وقع (انتهى/خطأ/انقطع بعد وقفة طويلة) يعيد تحميل نفس السورة من نفس المكان
+function robustPlay(){
+ var p;try{p=a.play()}catch(e){p=null}
+ var recover=function(){var u=a.currentSrc||a.src||lastSrc;if(!u)return;var t=a.ended?0:(a.currentTime||lastT||0);
+  var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=t}catch(e){}var q=a.play();if(q&&q.catch)q.catch(function(){})};
+  a.addEventListener('loadedmetadata',f);a.src=u;a.load()};
+ if(p&&p.catch)p.catch(recover);
+ else if(a.error||a.readyState===0)recover();
+ setTimeout(function(){if(a.paused&&!a.ended&&(a.error||a.readyState===0))recover()},1500)}
+window.robustPlay=robustPlay;
+if(ms){
+ try{ms.setActionHandler('play',robustPlay)}catch(e){}
+ try{ms.setActionHandler('pause',function(){a.pause()})}catch(e){}
+ try{ms.setActionHandler('stop',function(){a.pause()})}catch(e){}
+ try{ms.setActionHandler('seekto',function(d){if(d&&typeof d.seekTime==='number'){a.currentTime=d.seekTime;pos()}})}catch(e){}
+}
+// زرار التشغيل/الإيقاف داخل الصفحة يستخدم نفس التشغيل القوي
+var _pt=window.pToggle;
+window.pToggle=function(){if(!a.getAttribute('src')&&!a.src){return _pt&&_pt()}if(a.paused)robustPlay();else a.pause()};
+// لو رجعت للصفحة والصوت واقف بسبب خطأ، جهّزه
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pos()});
 })();
 </script>
 </body>
