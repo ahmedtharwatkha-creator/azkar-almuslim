@@ -696,6 +696,7 @@ html[data-th=layl] #chips .chp.on{color:#2b2108}
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>📖 سماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
 <div style="max-width:760px;margin:0 auto">
 <p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
+<button id="resBtn" class="rcb" onclick="resToggle()" style="margin:4px 0 10px"></button>
 <div class="rcbox" id="favBox"></div>
 <div class="rcbox"><h4>🔎 ابحث عن أي شيخ تاني وشغّل ختمته المرتلة</h4>
 <input id="rcSearch" type="search" placeholder="اكتب اسم الشيخ… مثلاً: المنشاوي، ماهر، الحذيفي" oninput="rcSearch()" autocomplete="off">
@@ -1673,7 +1674,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 19 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 20 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1704,7 +1705,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=19;window.LQ_V=V;
+var V=20;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -1758,6 +1759,38 @@ window.rcMoshaf=function(rid,mid){_rm(rid,mid);var r=RC.find(function(x){return 
 var _bq=window.buildQuran;
 window.buildQuran=function(){_bq();favUi()};
 favUi();
+})();
+</script>
+<script id="v20js">
+(function(){
+var a=document.getElementById('au'),K='lq_np',busy=false,lastW=0;
+function on(){try{return localStorage.getItem('lq_resume')!=='0'}catch(e){return true}}
+function save(t){if(busy||!curSeq||!a.getAttribute('src'))return;
+ try{var o={n:curSeq.n,t:t!=null?t:(a.currentTime||0)};if(curSeq.c)o.c={srv:curSeq.c.srv,av:curSeq.c.av,nm:curSeq.c.nm};else o.k=curSeq.k;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+var _sp=window.startPlay;window.startPlay=function(){_sp.apply(this,arguments);save(0)};
+var _st=window.stopPlay;window.stopPlay=function(){try{localStorage.removeItem(K)}catch(e){}_st.apply(this,arguments)};
+a.addEventListener('timeupdate',function(){var n=Date.now();if(n-lastW>2500){lastW=n;save()}});
+a.addEventListener('pause',function(){save()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+window.addEventListener('pagehide',function(){save()});
+window.resUi=function(){var b=document.getElementById('resBtn');if(b){b.classList.toggle('on',on());b.textContent=on()?'🔄 الاستكمال بعد الرجوع: شغّال':'⏹ الاستكمال بعد الرجوع: موقوف'}};
+window.resToggle=function(){try{localStorage.setItem('lq_resume',on()?'0':'1')}catch(e){}resUi()};
+function restore(){
+ if(!on())return;var o;try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){o=null}
+ if(!o||!o.n)return;
+ busy=true;var t=o.t||0,done=false;
+ var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=Math.max(0,t-2)}catch(e){}busy=false;save()};
+ a.addEventListener('loadedmetadata',f);
+ setTimeout(function(){busy=false},6000);
+ if(o.c)rcPlay(o.c,o.n);else if(o.k&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true);else{busy=false;return}
+ // لو المتصفح منع التشغيل التلقائي: أول لمسة في الصفحة تكمّل
+ var once=function(ev){if(done)return;if(ev.target&&ev.target.closest&&ev.target.closest('#playerBar'))return;done=true;
+  document.removeEventListener('pointerdown',once,true);if(a.paused&&a.getAttribute('src')){var p=a.play();if(p&&p.catch)p.catch(function(){})}};
+ document.addEventListener('pointerdown',once,true);
+ a.addEventListener('playing',function g(){done=true;a.removeEventListener('playing',g);document.removeEventListener('pointerdown',once,true)});
+}
+resUi();
+setTimeout(restore,400);
 })();
 </script>
 </body>
