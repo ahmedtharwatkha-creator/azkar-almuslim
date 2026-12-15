@@ -7,7 +7,6 @@ function key(u){return u.origin+u.pathname}
 self.addEventListener('fetch',e=>{
 const r=e.request;if(r.method!=='GET'||r.headers.has('range')||r.destination==='audio'||r.destination==='video')return;
 const u=new URL(r.url);
-if(u.origin===location.origin&&u.pathname.indexOf('/visits/')>-1)return;
 if(u.origin===location.origin){
 e.respondWith(caches.open(V).then(c=>{
 const net=fetch(r,{cache:'no-store'}).then(res=>{if(res&&res.ok)c.put(key(u),res.clone());return res});
