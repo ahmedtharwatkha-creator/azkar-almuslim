@@ -1682,7 +1682,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 22 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 23 · ديسمبر 2026';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1713,7 +1713,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=22;window.LQ_V=V;
+var V=23;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -1829,6 +1829,20 @@ var _pt=window.pToggle;
 window.pToggle=function(){if(!a.getAttribute('src')&&!a.src){return _pt&&_pt()}if(a.paused)robustPlay();else a.pause()};
 // لو رجعت للصفحة والصوت واقف بسبب خطأ، جهّزه
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pos()});
+})();
+</script>
+<script id="v23js">
+(function(){
+var a=document.getElementById('au'),st=0,tm=null,lastT=0,tries=0;
+a.addEventListener('timeupdate',function(){if(a.currentTime>0)lastT=a.currentTime;tries=0});
+function recover(){var u=a.currentSrc||a.src;if(!u||a.ended)return;if(++tries>4)return;var t=lastT||a.currentTime||0;
+ var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=t}catch(e){}var q=a.play();if(q&&q.catch)q.catch(function(){})};
+ a.addEventListener('loadedmetadata',f);a.src=u;a.load()}
+// انقطاع الشبكة/تهنيج البث: لو الصوت فضل معلّق أكتر من 7 ثواني وهو المفروض شغال، أعد تحميله من نفس المكان
+['waiting','stalled'].forEach(function(e){a.addEventListener(e,function(){if(tm)return;tm=setTimeout(function(){tm=null;if(!a.paused&&a.readyState<3)recover()},7000)})});
+['playing','pause','ended'].forEach(function(e){a.addEventListener(e,function(){if(tm){clearTimeout(tm);tm=null}})});
+a.addEventListener('error',function(){if(a.getAttribute('src')&&!a.ended)setTimeout(recover,1200)});
+window.addEventListener('online',function(){if(!a.paused&&a.readyState<3)recover()});
 })();
 </script>
 </body>
