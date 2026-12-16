@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- crescent and star, white silhouette for the status bar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M10.5,2.5A9.5,9.5 0,1 0,20.3 15.6A7.6,7.6 0,1 1,10.5 2.5Z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M18,4L18.9,6.3L21.3,6.4L19.4,7.9L20.1,10.3L18,8.9L15.9,10.3L16.6,7.9L14.7,6.4L17.1,6.3Z"/>
+</vector>

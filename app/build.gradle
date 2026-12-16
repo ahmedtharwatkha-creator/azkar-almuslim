@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+def ksFile = System.getenv('LQ_KS_FILE')
+
+android {
+    namespace 'com.la3allak.tarda'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.la3allak.tarda'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword System.getenv('LQ_KS_PASS')
+                keyAlias 'lq'
+                keyPassword System.getenv('LQ_KS_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.media:media:1.7.0'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">لعلّك ترضى</string>
+    <string name="channel_name">تشغيل القرآن</string>
+    <string name="play">تشغيل</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="next">التالي</string>
+    <string name="prev">السابق</string>
+    <string name="close">إغلاق</string>
+    <string name="no_app">مفيش تطبيق على الموبايل يفتح الرابط ده</string>
+    <string name="share">مشاركة</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+</resources>
