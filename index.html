@@ -1803,7 +1803,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 31 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 32 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1834,7 +1834,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=31;window.LQ_V=V;
+var V=32;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -1978,9 +1978,14 @@ function play(){
  var p;try{p=a.play()}catch(e){p=null}
  if(p&&p.catch)p.catch(function(e){var n=e&&e.name;if(n==='NotAllowedError'){stt('paused');return}if(n==='AbortError')return;tries=0;recover()})}
 window.robustPlay=play;
-sh('play',play);
-sh('pause',function(){a.pause();stt('paused')});
-sh('stop',function(){a.pause();stt('paused')});
+// v32: زرار التشغيل/الإيقاف في شاشة القفل يشتغل بطريقة كروم نفسه (من غير جافاسكربت)
+// عشان يرجّع الصوت حتى لو الصفحة نايمة بعد إيقاف طويل؛ الاسترجاع بيحصل بعد ما الصوت يبدأ
+sh('play',null);sh('pause',null);sh('stop',null);
+a.addEventListener('play',function(){stt('playing');hold();if(a.error||a.networkState===3){tries=0;recover()}});
+// قفل خفيف طول ما فيه سورة محمّلة، بيقلّل إن كروم ينيّم الصفحة وهي واقفة مؤقتًا
+var rel=null;
+function hold(){if(rel||!navigator.locks||!navigator.locks.request)return;try{navigator.locks.request('lq-audio',{mode:'shared'},function(){return new Promise(function(r){rel=r})}).catch(function(){rel=null})}catch(e){}}
+a.addEventListener('emptied',function(){if(rel&&!cur()){var r=rel;rel=null;r()}});
 sh('seekto',function(d){if(d&&typeof d.seekTime==='number'){if(d.fastSeek&&a.fastSeek)a.fastSeek(d.seekTime);else a.currentTime=d.seekTime;pos()}});
 // بيانات شاشة القفل + أزرار السابق/التالي (بتتظبط مع كل سورة)
 window.qMeta=function(t){
