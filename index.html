@@ -1518,8 +1518,9 @@ let pre=null,preFor='';
 a.addEventListener('timeupdate',()=>{
  if(!curSeq||curSeq.c||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
  const u=directSurah(curSeq.k,curSeq.n+1);if(preFor===u)return;preFor=u;
- try{pre=new Audio();pre.preload='auto';pre.src=u;pre.load()}catch(e){}
+ try{if(pre){pre.removeAttribute('src');pre.load()}pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u;pre.load()}catch(e){}
 });
+a.addEventListener('playing',()=>{if(pre&&preFor===(a.currentSrc||a.src)){try{pre.removeAttribute('src');pre.load()}catch(e){}pre=null}});
 })();
 function playerHtml(t){
 const r=audioLinkFor(t); if(!r) return '';
@@ -1608,7 +1609,8 @@ for(var k=0;k<mSrc.length;k++){
 try{var r=await fetch(mSrc[k](n),{mode:'cors'});if(r.ok&&r.type!=='opaque'){await c.put(mSrc[0](n),r);return true}}catch(e){}
 }
 return false}
-async function w(){while(i<todo.length&&!stop&&navigator.onLine){var n=todo[i++];var ok=await one(n);if(ok){dn++;fails=0;tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%'}else{fails++;if(fails>=6){stop=true;break}}}}
+function vis(){return new Promise(function(r){if(!document.hidden)return r();var f=function(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)})}
+async function w(){while(i<todo.length&&!stop&&navigator.onLine){if(document.hidden)await vis();var n=todo[i++];var ok=await one(n);if(ok){dn++;fails=0;tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%'}else{fails++;if(fails>=6){stop=true;break}}}}
 await Promise.all([w(),w(),w()]);
 if(dn>=tot){tx.textContent='✅ المصحف جاهز بدون إنترنت';setTimeout(function(){chip.classList.remove('show')},5000)}else chip.classList.remove('show');
 }catch(e){chip.classList.remove('show')}
@@ -1832,7 +1834,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=30;window.LQ_V=V;
+var V=31;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -1845,6 +1847,7 @@ function hard(n){
 window.lqHardUpdate=hard;
 function chk(){
  if(!navigator.onLine)return;
+ var au=document.getElementById('au');if(au&&!au.paused)return;
  fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!(j.v>V))return;
   // منع التكرار: محاولة واحدة لنفس الإصدار كل دقيقة ونص
@@ -1932,47 +1935,68 @@ setTimeout(restore,400);
 })();
 </script>
 <script id="v21js">
+// v31: مشغّل ثابت في الخلفية وشاشة القفل: عنصر صوت واحد، أزرار شاشة القفل كلها من هنا، والاسترجاع بالأحداث مش بالمؤقّتات (المؤقّتات بتتأخر والشاشة مقفولة)
 (function(){
-var a=document.getElementById('au'),ms=('mediaSession' in navigator)?navigator.mediaSession:null,lastT=0,lastSrc='';
-a.addEventListener('timeupdate',function(){if(a.currentTime>0){lastT=a.currentTime;lastSrc=a.currentSrc||a.src||lastSrc}});
-function pos(){try{if(ms&&ms.setPositionState&&isFinite(a.duration)&&a.duration>0)ms.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.min(a.currentTime||0,a.duration)})}catch(e){}}
-['loadedmetadata','durationchange','play','pause','seeked'].forEach(function(e){a.addEventListener(e,pos)});
+var a=document.getElementById('au'),ms=('mediaSession' in navigator)?navigator.mediaSession:null;
+var lastT=0,lastU='',tries=0,loading=false,tm=null,eTm=null,pend=null;
+var art=[{src:'icon-l-192.png',sizes:'192x192',type:'image/png'},{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}];
+function cur(){return a.getAttribute('src')?(a.currentSrc||a.src):''}
+function stt(s){try{if(ms)ms.playbackState=s}catch(e){}}
+function sh(n,f){try{if(ms)ms.setActionHandler(n,f)}catch(e){}}
+function clr(){if(tm){clearTimeout(tm);tm=null}}
+function drop(){if(pend){a.removeEventListener('loadedmetadata',pend);pend=null}}
+function pos(){try{if(ms&&ms.setPositionState&&isFinite(a.duration)&&a.duration>0)ms.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.max(0,Math.min(a.currentTime||0,a.duration))})}catch(e){}}
+a.addEventListener('timeupdate',function(){if(a.currentTime>0&&!loading&&!a.seeking){lastT=a.currentTime;lastU=cur()||lastU}});
+['loadedmetadata','durationchange','play','pause','seeked','ratechange'].forEach(function(e){a.addEventListener(e,pos)});
 a.addEventListener('timeupdate',(function(){var n=0;return function(){var t=Date.now();if(t-n>4000){n=t;pos()}}})());
-// تشغيل قوي: لو العنصر وقع (انتهى/خطأ/انقطع بعد وقفة طويلة) يعيد تحميل نفس السورة من نفس المكان
-function robustPlay(){
+a.addEventListener('playing',function(){tries=0;clr();stt('playing');var e=document.getElementById('pErr');if(e)e.style.display='none'});
+a.addEventListener('pause',function(){clr();if(!a.ended&&!loading)stt('paused')});
+['ended','emptied'].forEach(function(e){a.addEventListener(e,clr)});
+// يعيد تحميل نفس الملف ويكمّل من نفس الثانية
+function recover(){
+ var u=cur()||lastU;if(!u||loading||a.ended)return;if(++tries>6)return;
+ var t=u===lastU?lastT:0;loading=true;stt('playing');drop();
+ var done=function(){drop();loading=false;try{if(t>1)a.currentTime=t}catch(e){}var q=a.play();if(q&&q.catch)q.catch(function(){})};
+ pend=done;a.addEventListener('loadedmetadata',done);
+ a.src=u;a.load();
+ var q=a.play();if(q&&q.catch)q.catch(function(){})}
+// خطأ في التحميل: أول محاولة فورًا، وبعدها بفاصل صغير
+a.addEventListener('error',function(){
+ if(!a.getAttribute('src'))return;loading=false;
+ if(navigator.onLine===false)return;
+ if(eTm)return;if(!tries){recover();return}
+ eTm=setTimeout(function(){eTm=null;recover()},1500)});
+// البث علّق وهو شغال: «stalled» بيوصل من المتصفح نفسه حتى والشاشة مقفولة
+a.addEventListener('stalled',function(){if(!a.paused&&a.readyState<3&&a.currentTime>0)recover()});
+a.addEventListener('waiting',function(){clr();tm=setTimeout(function(){tm=null;if(!a.paused&&a.readyState<3)recover()},10000)});
+window.addEventListener('online',function(){if(cur()&&(a.error||(!a.paused&&a.readyState<3))){tries=0;recover()}});
+// تشغيل من الصفحة أو من شاشة القفل
+function play(){
+ if(!cur())return;
+ if(a.error||a.networkState===3){tries=0;recover();return}
+ stt('playing');
  var p;try{p=a.play()}catch(e){p=null}
- var recover=function(){var u=a.currentSrc||a.src||lastSrc;if(!u)return;var t=a.ended?0:(a.currentTime||lastT||0);
-  var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=t}catch(e){}var q=a.play();if(q&&q.catch)q.catch(function(){})};
-  a.addEventListener('loadedmetadata',f);a.src=u;a.load()};
- if(p&&p.catch)p.catch(recover);
- else if(a.error||a.readyState===0)recover();
- setTimeout(function(){if(a.paused&&!a.ended&&(a.error||a.readyState===0))recover()},1500)}
-window.robustPlay=robustPlay;
-if(ms){
- try{ms.setActionHandler('play',robustPlay)}catch(e){}
- try{ms.setActionHandler('pause',function(){a.pause()})}catch(e){}
- try{ms.setActionHandler('stop',function(){a.pause()})}catch(e){}
- try{ms.setActionHandler('seekto',function(d){if(d&&typeof d.seekTime==='number'){a.currentTime=d.seekTime;pos()}})}catch(e){}
-}
-// زرار التشغيل/الإيقاف داخل الصفحة يستخدم نفس التشغيل القوي
+ if(p&&p.catch)p.catch(function(e){var n=e&&e.name;if(n==='NotAllowedError'){stt('paused');return}if(n==='AbortError')return;tries=0;recover()})}
+window.robustPlay=play;
+sh('play',play);
+sh('pause',function(){a.pause();stt('paused')});
+sh('stop',function(){a.pause();stt('paused')});
+sh('seekto',function(d){if(d&&typeof d.seekTime==='number'){if(d.fastSeek&&a.fastSeek)a.fastSeek(d.seekTime);else a.currentTime=d.seekTime;pos()}});
+// بيانات شاشة القفل + أزرار السابق/التالي (بتتظبط مع كل سورة)
+window.qMeta=function(t){
+ if(!ms)return;
+ try{ms.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم',artwork:art})}catch(e){}
+ sh('nexttrack',curSeq?function(){qStep(1)}:null);
+ sh('previoustrack',curSeq?function(){qStep(-1)}:null);
+ sh('seekforward',function(){qSeek(15)});
+ sh('seekbackward',function(){qSeek(-15)});
+ stt('playing')};
+// تشغيل سورة جديدة: نصفّر عدّاد المحاولات
+var _sp=window.startPlay;window.startPlay=function(){tries=0;loading=false;clr();drop();return _sp.apply(this,arguments)};
+// زرار التشغيل/الإيقاف داخل الصفحة
 var _pt=window.pToggle;
-window.pToggle=function(){if(!a.getAttribute('src')&&!a.src){return _pt&&_pt()}if(a.paused)robustPlay();else a.pause()};
-// لو رجعت للصفحة والصوت واقف بسبب خطأ، جهّزه
+window.pToggle=function(){if(!cur())return _pt&&_pt();if(a.paused)play();else a.pause()};
 document.addEventListener('visibilitychange',function(){if(!document.hidden)pos()});
-})();
-</script>
-<script id="v23js">
-(function(){
-var a=document.getElementById('au'),st=0,tm=null,lastT=0,tries=0;
-a.addEventListener('timeupdate',function(){if(a.currentTime>0)lastT=a.currentTime;tries=0});
-function recover(){var u=a.currentSrc||a.src;if(!u||a.ended)return;if(++tries>4)return;var t=lastT||a.currentTime||0;
- var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=t}catch(e){}var q=a.play();if(q&&q.catch)q.catch(function(){})};
- a.addEventListener('loadedmetadata',f);a.src=u;a.load()}
-// انقطاع الشبكة/تهنيج البث: لو الصوت فضل معلّق أكتر من 7 ثواني وهو المفروض شغال، أعد تحميله من نفس المكان
-['waiting','stalled'].forEach(function(e){a.addEventListener(e,function(){if(tm)return;tm=setTimeout(function(){tm=null;if(!a.paused&&a.readyState<3)recover()},7000)})});
-['playing','pause','ended'].forEach(function(e){a.addEventListener(e,function(){if(tm){clearTimeout(tm);tm=null}})});
-a.addEventListener('error',function(){if(a.getAttribute('src')&&!a.ended)setTimeout(recover,1200)});
-window.addEventListener('online',function(){if(!a.paused&&a.readyState<3)recover()});
 })();
 </script>
 <script id="v24js">
