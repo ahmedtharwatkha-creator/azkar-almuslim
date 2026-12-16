@@ -1361,7 +1361,7 @@ window.addEventListener('load',fixTop);window.addEventListener('resize',fixTop);
 let _dip=null;
 const _isStd=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
-let _had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!_had){_had=true;return}try{if(sessionStorage.getItem('lq_rl')==='1')return;sessionStorage.setItem('lq_rl','1')}catch(e){}location.reload()})}
+let _had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!_had){_had=true;return}try{var l=+(sessionStorage.getItem('lq_rl2')||0);if(Date.now()-l<30000)return;sessionStorage.setItem('lq_rl2',String(Date.now()))}catch(e){}location.reload()})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();_dip=e});
 window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElementById('instBtn');if(b)b.style.display='none'});
 if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
@@ -1739,7 +1739,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 27 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 28 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1770,20 +1770,31 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=27;window.LQ_V=V;
+var V=28;window.LQ_V=V;
+function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
+function hard(n){
+ msg(n);
+ var go=function(){location.replace(location.pathname+'?_v='+n+'&t='+Date.now())};
+ var t=setTimeout(go,4000);
+ var a=(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve();
+ var b=window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve();
+ Promise.all([a,b]).then(function(){clearTimeout(t);go()},function(){clearTimeout(t);go()});
+}
+window.lqHardUpdate=hard;
 function chk(){
  if(!navigator.onLine)return;
- fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-  var m=t.match(/الإصدار (\d+)/);if(!m)return;var n=+m[1];
-  if(n>V){
-   var k='lq_vr'+n;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
-   var go=function(){location.replace(location.pathname+location.search.replace(/[?&]_v=\d+/,'')+(location.search?'&':'?')+'_v='+n)};
-   if(window.caches){caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}).then(go,go)}else go();
-  }
+ fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  if(!j||!(j.v>V))return;
+  // منع التكرار: محاولة واحدة لنفس الإصدار كل دقيقة ونص
+  var last={};try{last=JSON.parse(localStorage.getItem('lq_upd')||'{}')}catch(e){}
+  if(last.v===j.v&&Date.now()-last.t<90000)return;
+  try{localStorage.setItem('lq_upd',JSON.stringify({v:j.v,t:Date.now()}))}catch(e){}
+  hard(j.v);
  }).catch(function(){});
 }
-window.addEventListener('load',function(){setTimeout(chk,800)});
+window.addEventListener('load',function(){setTimeout(chk,600)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});
+setInterval(function(){if(!document.hidden)chk()},5*60000);
 })();
 </script>
 <script id="v19js">
@@ -1919,7 +1930,7 @@ window.addEventListener('appinstalled',function(){el.classList.remove('show');ib
 })();
 </script>
 <script id="v25js">
-window.forceUpdate=function(){
+window.forceUpdate=function(){if(window.lqHardUpdate){return lqHardUpdate(LQ_V)}
  var done=function(){var u=location.pathname+'?_u='+Date.now();location.replace(u)};
  var t=setTimeout(done,3500);
  var p1=(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve();
