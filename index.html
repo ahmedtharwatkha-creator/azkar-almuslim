@@ -700,6 +700,7 @@ html[data-th=amber] #chips .chp.on{color:#2b2108}
 .trtl-tx{flex:1;min-width:0;line-height:1.5}.trtl-tx b{display:block;font-size:15px}.trtl-tx small{display:block;font-size:12px;opacity:.9}
 .trtl-go{flex:none;background:#fff;color:#0f766e;font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px}
 #instBar{display:none!important}
+header{top:var(--ibh,0px)!important}
 #instTop{position:sticky;top:0;z-index:90;display:none;align-items:center;gap:8px;padding:8px 10px;background:linear-gradient(135deg,#0f5132,#16794c);box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #instTop.show{display:flex}
 #instTop .it{flex:1;min-width:0;color:#fff;font-size:13px;line-height:1.4;font-weight:700}
@@ -1738,7 +1739,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 26 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 27 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1769,7 +1770,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=26;window.LQ_V=V;
+var V=27;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -1910,10 +1911,11 @@ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=
 var el=document.createElement('div');el.id='instTop';
 el.innerHTML='<div class="it">📲 ثبّت «لعلّك ترضى» على شاشتك<small>تفتح بضغطة زي أي تطبيق، وتشتغل من غير نت</small></div><button class="ib2" onclick="installApp()">ثبّت</button><button class="ix2" aria-label="إخفاء" onclick="instTopHide()">✕</button>';
 document.body.insertBefore(el,document.body.firstChild);
-if(mob)el.classList.add('show');
-window.addEventListener('beforeinstallprompt',function(){el.classList.add('show')});
-window.instTopHide=function(){el.classList.remove('show');try{sessionStorage.setItem('lq_ix2','1')}catch(e){}};
-window.addEventListener('appinstalled',function(){el.classList.remove('show')});
+function ibh(){document.documentElement.style.setProperty('--ibh',el.classList.contains('show')?el.offsetHeight+'px':'0px')}
+if(mob){el.classList.add('show');ibh()}
+window.addEventListener('beforeinstallprompt',function(){el.classList.add('show');ibh()});window.addEventListener('resize',ibh);setTimeout(ibh,300);
+window.instTopHide=function(){el.classList.remove('show');ibh();try{sessionStorage.setItem('lq_ix2','1')}catch(e){}};
+window.addEventListener('appinstalled',function(){el.classList.remove('show');ibh()});
 })();
 </script>
 <script id="v25js">
