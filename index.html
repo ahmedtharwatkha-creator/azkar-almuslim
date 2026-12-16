@@ -1690,7 +1690,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.textContent='الإصدار 24 · ديسمبر 2026';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 25 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1721,7 +1721,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=24;window.LQ_V=V;
+var V=25;window.LQ_V=V;
 function chk(){
  if(!navigator.onLine)return;
  fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -1867,6 +1867,15 @@ window.addEventListener('beforeinstallprompt',function(){el.classList.add('show'
 window.instTopHide=function(){el.classList.remove('show');try{sessionStorage.setItem('lq_ix2','1')}catch(e){}};
 window.addEventListener('appinstalled',function(){el.classList.remove('show')});
 })();
+</script>
+<script id="v25js">
+window.forceUpdate=function(){
+ var done=function(){var u=location.pathname+'?_u='+Date.now();location.replace(u)};
+ var t=setTimeout(done,3500);
+ var p1=(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve();
+ var p2=window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve();
+ Promise.all([p1,p2]).then(function(){clearTimeout(t);done()},function(){clearTimeout(t);done()});
+};
 </script>
 </body>
 </html>
