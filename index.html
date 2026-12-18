@@ -1809,7 +1809,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 44 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 45 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1840,7 +1840,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=44;window.LQ_V=V;
+var V=45;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2370,8 +2370,11 @@ function inside(){return IN.some(function(i){var e=document.getElementById(i);re
 function pos(){try{return JSON.parse(localStorage.getItem('lq_mini'))||{}}catch(e){return {}}}
 function sp(k,v){pb.style.setProperty(k,v,'important')}
 function place(){var p=pos(),H=innerHeight,h=pb.offsetHeight||56,ms=document.getElementById('mushafView'),bh=document.body.classList.contains('bnhide')?16:98,y=p.y!=null?p.y*H:(ms&&ms.classList.contains('open')?H*0.62:H-h-bh);if(inside())y=H-h-(document.body.classList.contains('bnhide')?16:98);y=Math.max(70,Math.min(H-h-14,y));
- sp('top',y+'px');sp('bottom','auto');if(p.s==='l'){sp('left','10px');sp('right','auto')}else{sp('right','10px');sp('left','auto')}}
-function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)})}
+ sp('top',y+'px');sp('bottom','auto');var g=p.t?'0px':'10px';pb.classList.toggle('tk',!!p.t);pb.classList.toggle('tl',p.s==='l');if(p.s==='l'){sp('left',g);sp('right','auto')}else{sp('right',g);sp('left','auto')}}
+function setT(v,side){var p=pos();p.t=v?1:0;if(side)p.s=side;try{localStorage.setItem('lq_mini',JSON.stringify(p))}catch(_){}place()}
+window.pTuck=function(){setT(1)};window.pUntuck=function(){setT(0)};
+(function(){var t=document.createElement('button');t.className='ptk';t.type='button';t.setAttribute('aria-label','دخّل المشغّل على جنب');t.onclick=function(e){e.stopPropagation();pTuck()};pb.querySelector('.pt').appendChild(t);var g=document.createElement('button');g.className='ptg';g.type='button';g.setAttribute('aria-label','طلّع المشغّل');g.onclick=function(e){e.stopPropagation();pUntuck()};pb.querySelector('.pt').appendChild(g)})();
+function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)});pb.classList.remove('tk','tl')}
 function upd(){var on=pb.classList.contains('show'),ins=inside(),m=on&&!exp,cm=on&&exp;
  if(m!==pb.classList.contains('mini'))pb.classList.toggle('mini',m);
  if(cm!==pb.classList.contains('canmin'))pb.classList.toggle('canmin',cm);
@@ -2386,10 +2389,11 @@ pb.addEventListener('pointerdown',function(e){if(!pb.classList.contains('mini'))
 pb.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
  if(!moved){if(Math.abs(dx)+Math.abs(dy)<8)return;moved=true;pb.classList.add('drg');try{pb.setPointerCapture(drag.id)}catch(_){}}
  var l=Math.max(4,Math.min(innerWidth-drag.w-4,drag.l+dx)),t=Math.max(60,Math.min(innerHeight-drag.h-8,drag.t+dy));
- sp('left',l+'px');sp('right','auto');sp('top',t+'px');e.preventDefault()});
+ drag.dx=dx;sp('left',l+'px');sp('right','auto');sp('top',t+'px');e.preventDefault()});
 function end(e){if(!drag||(e&&e.pointerId!==drag.id))return;var d=drag;drag=null;pb.classList.remove('drg');
- if(!moved)return;var r=pb.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'l':'r';
- try{localStorage.setItem('lq_mini',JSON.stringify({s:side,y:r.top/innerHeight}))}catch(_){}
+ if(!moved)return;var r=pb.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'l':'r',o=pos(),tk=o.t?1:0,dx=d.dx||0,rx=d.l+dx;
+ if(!tk&&(rx<-28||rx+d.w>innerWidth+28)){tk=1;side=rx<0?'l':'r'}else if(tk){if(Math.abs(dx)>36&&((o.s!=='l'&&dx<0)||(o.s==='l'&&dx>0)))tk=0;else side=o.s==='l'?'l':'r'}
+ try{localStorage.setItem('lq_mini',JSON.stringify({s:side,y:r.top/innerHeight,t:tk}))}catch(_){}
  place();setTimeout(function(){moved=false},60)}
 pb.addEventListener('pointerup',end);pb.addEventListener('pointercancel',end);
 pb.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false;return}
@@ -3142,5 +3146,20 @@ if(qv){var hp=qv.querySelector('p'),tr=qv.querySelector('.trtl'),rb=el('resBtn')
  tidy();try{resUi()}catch(e){}}
 })();
 </script>
+<style id="v45css">
+#playerBar .ptk,#playerBar .ptg{display:none}
+#playerBar.mini:not(.tk) .ptk{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:34px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.75);font-size:20px;line-height:1;cursor:pointer;padding:0;margin-inline-start:-2px}
+#playerBar.mini:not(.tk) .ptk::before{content:"›"}
+#playerBar.mini.tl:not(.tk) .ptk::before{content:"‹"}
+#playerBar.mini.tk{padding:5px 5px 5px 4px!important;border-radius:22px 0 0 22px!important;box-shadow:-4px 6px 18px rgba(0,0,0,.33)!important;opacity:.94}
+#playerBar.mini.tk.tl{border-radius:0 22px 22px 0!important;padding:5px 4px 5px 5px!important;box-shadow:4px 6px 18px rgba(0,0,0,.33)!important}
+#playerBar.mini.tk .ptx,#playerBar.mini.tk .pexp{display:none!important}
+#playerBar.mini.tk .pt{gap:2px}
+#playerBar.mini.tk.tl .pt{flex-direction:row-reverse}
+#playerBar.mini.tk .ppb{width:34px!important;height:34px!important;min-width:34px!important;font-size:14px!important}
+#playerBar.mini.tk .ptg{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:34px;border:0;background:transparent;color:rgba(255,255,255,.85);font-size:20px;cursor:pointer;padding:0}
+#playerBar.mini.tk .ptg::before{content:"‹"}
+#playerBar.mini.tk.tl .ptg::before{content:"›"}
+</style>
 </body>
 </html>
