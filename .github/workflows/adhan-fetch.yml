@@ -1,0 +1,40 @@
+name: Adhan audio copy (temporary)
+
+on:
+  push:
+    branches: [riyad-timing]
+    paths: [.github/workflows/adhan-fetch.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download and shrink (archive.org item adhan.notifications, Public Domain Mark 1.0)
+        run: |
+          set -e
+          mkdir -p adhan
+          for f in Nasser_al_Qatami_Adhan Majed_al_Hamathani_Adhan Ahmed_al_Imadi_Adhan Mokhtar_Hadj_Slimane_Adhan Mishary_Rashid_al_Afasy_Fajr_Adhan; do
+            for v in "" _with_Dua; do
+              n="$f$v"
+              curl -fsSL --retry 4 -o "/tmp/$n.mp3" "https://archive.org/download/adhan.notifications/$n.mp3"
+              ffmpeg -loglevel error -y -i "/tmp/$n.mp3" -ac 1 -ar 44100 -b:a 64k "adhan/$n.mp3"
+              ls -l "adhan/$n.mp3"
+            done
+          done
+          echo "Adhan recordings copied from the Internet Archive item adhan.notifications (https://archive.org/details/adhan.notifications), marked Public Domain Mark 1.0 by the uploader. Re-encoded to 64 kbps mono." > adhan/SOURCE.txt
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git pull -q origin main
+          git add adhan
+          git commit -m "Adhan recordings hosted with the page" || exit 0
+          git push origin HEAD:main
