@@ -1475,6 +1475,7 @@ function qToggleAuto(){try{localStorage.setItem('lq_auto',qAutoOn()?'0':'1')}cat
 function qSeek(d){const a=document.getElementById('au');if(!a.src)return;a.currentTime=Math.max(0,Math.min(isFinite(a.duration)?a.duration:1e9,a.currentTime+d))}
 function qStep(d){
 if(!curSeq)return;
+if(curSeq.r){riPlay(curSeq.n+d);return}
 if(curSeq.c){const c=curSeq.c,av=c.av;let t=d>0?av.find(x=>x>curSeq.n):[...av].reverse().find(x=>x<curSeq.n);if(t)rcPlay(c,t);return}
 const n=curSeq.n+d;if(n>=1&&n<=114)playSurah(curSeq.k,n,true)}
 function qMeta(t){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم'});
@@ -1501,7 +1502,7 @@ if(n) playSurah(k,n,false);
 function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show','seq');if(document.getElementById('quranList'))renderQuranList()}
 (function(){
 const a=document.getElementById('au');
-a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
+a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.r){if(curSeq.n<373)riPlay(curSeq.n+1)} else if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
 a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
 // تشغيل في الخلفية: حالة الجلسة + أزرار الإشعار + استكمال لو الانتقال اتأخر وأنا خارج
 const ms=()=>('mediaSession' in navigator)?navigator.mediaSession:null;
@@ -1511,12 +1512,12 @@ a.addEventListener('pause',()=>{const m=ms();if(m&&!a.ended)m.playbackState='pau
 try{const m=ms();if(m){m.setActionHandler('play',()=>a.play());m.setActionHandler('pause',()=>a.pause());m.setActionHandler('stop',()=>a.pause())}}catch(e){}
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState!=='visible'||!curSeq||!qAutoOn())return;
- if(a.ended){ if(curSeq.c)rcNext(); else if(curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) }
+ if(a.ended){ if(curSeq.r){if(curSeq.n<373)riPlay(curSeq.n+1)} else if(curSeq.c)rcNext(); else if(curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) }
 });
 // بعد ما السورة تقرب تخلص حمّل اللي بعدها مسبقاً عشان الانتقال يبقى فوري حتى والشاشة مقفولة
 let pre=null,preFor='';
 a.addEventListener('timeupdate',()=>{
- if(!curSeq||curSeq.c||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
+ if(!curSeq||curSeq.c||curSeq.r||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
  const u=directSurah(curSeq.k,curSeq.n+1);if(preFor===u)return;preFor=u;
  try{if(pre){pre.removeAttribute('src');pre.load()}pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u;pre.load()}catch(e){}
 });
@@ -1803,7 +1804,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 32 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 33 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1834,7 +1835,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=32;window.LQ_V=V;
+var V=33;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -1907,7 +1908,7 @@ favUi();
 var a=document.getElementById('au'),K='lq_np',busy=false,lastW=0;
 function on(){try{return localStorage.getItem('lq_resume')!=='0'}catch(e){return true}}
 function save(t){if(busy||!curSeq||!a.getAttribute('src'))return;
- try{var o={n:curSeq.n,t:t!=null?t:(a.currentTime||0)};if(curSeq.c)o.c={srv:curSeq.c.srv,av:curSeq.c.av,nm:curSeq.c.nm};else o.k=curSeq.k;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ try{var o={n:curSeq.n,t:t!=null?t:(a.currentTime||0)};if(curSeq.r)o.r=1;else if(curSeq.c)o.c={srv:curSeq.c.srv,av:curSeq.c.av,nm:curSeq.c.nm};else o.k=curSeq.k;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 var _sp=window.startPlay;window.startPlay=function(){_sp.apply(this,arguments);save(0)};
 var _st=window.stopPlay;window.stopPlay=function(){try{localStorage.removeItem(K)}catch(e){}_st.apply(this,arguments)};
 a.addEventListener('timeupdate',function(){var n=Date.now();if(n-lastW>2500){lastW=n;save()}});
@@ -1923,7 +1924,7 @@ function restore(){
  var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=Math.max(0,t-2)}catch(e){}busy=false;save()};
  a.addEventListener('loadedmetadata',f);
  setTimeout(function(){busy=false},6000);
- if(o.c)rcPlay(o.c,o.n);else if(o.k&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true);else{busy=false;return}
+ if(o.r&&window.riPlay)riPlay(o.n);else if(o.c)rcPlay(o.c,o.n);else if(o.k&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true);else{busy=false;return}
  // لو المتصفح منع التشغيل التلقائي: أول لمسة في الصفحة تكمّل
  var once=function(ev){if(done)return;if(ev.target&&ev.target.closest&&ev.target.closest('#playerBar'))return;done=true;
   document.removeEventListener('pointerdown',once,true);if(a.paused&&a.getAttribute('src')){var p=a.play();if(p&&p.catch)p.catch(function(){})}};
@@ -1990,7 +1991,7 @@ sh('seekto',function(d){if(d&&typeof d.seekTime==='number'){if(d.fastSeek&&a.fas
 // بيانات شاشة القفل + أزرار السابق/التالي (بتتظبط مع كل سورة)
 window.qMeta=function(t){
  if(!ms)return;
- try{ms.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم',artwork:art})}catch(e){}
+ try{ms.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:curSeq&&curSeq.r?'رياض الصالحين':'القرآن الكريم',artwork:art})}catch(e){}
  sh('nexttrack',curSeq?function(){qStep(1)}:null);
  sh('previoustrack',curSeq?function(){qStep(-1)}:null);
  sh('seekforward',function(){qSeek(15)});
@@ -2092,11 +2093,11 @@ function sync(){
  var a=mo?'more':q?'listen':m?'mushaf':(document.body.classList.contains('vhome')?'home':'adhkar');
  bn.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===a)});
 }
-function closeAll(){try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}try{closeNoor()}catch(e){}}
+function closeAll(){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}try{closeNoor()}catch(e){}}
 window.goTab=function(t){
  if(t==='home'||t==='adhkar'){closeAll();document.body.classList.toggle('vhome',t==='home');if(t==='home')build();window.scrollTo(0,0)}
- else if(t==='mushaf'){try{closeQuran()}catch(e){}try{closeMore()}catch(e){}openMushaf()}
- else if(t==='listen'){try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}openQuran()}
+ else if(t==='mushaf'){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMore()}catch(e){}openMushaf()}
+ else if(t==='listen'){try{closeRiyad()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}openQuran()}
  else if(t==='more'){openMore()}
  sync();
 };
@@ -2108,6 +2109,161 @@ var CAT={morning:1,evening:1,sleep:1,wake:1,salah:1};
 document.body.classList.toggle('vhome',!CAT[c]);
 sync();
 if(window.fixTop)fixTop();
+})();
+</script>
+<style id="v33css">
+#riyadView{position:fixed;inset:0;z-index:60;display:none;overflow:auto;padding:12px 12px 200px;background:var(--bg,#f6f1e7);color:var(--tx)}
+#riyadView.open{display:block}
+html[data-th=fajr] #riyadView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)}
+#riyadView .rin{max-width:760px;margin:0 auto}
+#riyadView .rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-12px;z-index:3;padding:10px 0;background:inherit}
+#riyadView .rtop b{font-size:17px}
+#riyadView .rx{border:0;background:var(--card,#eee);color:var(--tx);border:1px solid var(--bd,#ddd);padding:8px 14px;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ri-hero{background:var(--card,#fff);border:1px solid var(--bd,#eee);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);line-height:1.8}
+.ri-hero h3{margin:0;font-family:Amiri,serif;font-size:24px;color:var(--hc,#0f5132)}
+.ri-hero p{margin:4px 0;font-size:13.5px;opacity:.85}
+.ri-hero .rbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ri-b{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-family:inherit;font-size:14px;cursor:pointer;background:linear-gradient(180deg,var(--prl,#1f7a55),var(--pr,#0f5132));color:#fff}
+.ri-b.alt{background:var(--card,#fff);color:var(--tx);border:1px solid var(--bd,#ddd)}
+#riQ{width:100%;padding:12px 16px;border-radius:999px;border:1px solid var(--bd,#ddd);font-size:16px;font-family:inherit;margin-bottom:10px;background:var(--card,#fff);color:var(--tx);box-sizing:border-box}
+.ri-k{background:var(--card,#fff);border:1px solid var(--bd,#eee);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.ri-kh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--tx);font-family:inherit;text-align:right;padding:13px 14px;cursor:pointer}
+.ri-kh b{flex:1;font-size:16px}
+.ri-kh small{opacity:.6;font-size:12px;white-space:nowrap}
+.ri-kh i{font-style:normal;transition:transform .2s}
+.ri-k.open .ri-kh i{transform:rotate(-90deg)}
+.ri-kb{display:none;padding:0 8px 8px}
+.ri-k.open .ri-kb{display:block}
+.ri-row{display:flex;align-items:center;gap:9px;border-top:1px solid var(--bd,#eee);padding:9px 4px}
+.ri-row .num{min-width:34px;height:34px;border-radius:50%;background:var(--gd,#e9f7ef);color:#3b2a00;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.ri-row .nm{flex:1;min-width:0;cursor:pointer;line-height:1.55}
+.ri-row .nm b{display:block;font-size:15px}
+.ri-row .nm small{opacity:.6;font-size:12px}
+.ri-row.cur{background:rgba(232,197,90,.18);border-radius:12px}
+.ri-pl{flex:none;border:1px solid var(--bd,#cde);background:var(--card,#fff);color:var(--hc,#0f5132);border-radius:999px;padding:7px 12px;font-weight:800;font-family:inherit;font-size:13px;cursor:pointer}
+.ri-row.cur .ri-pl{background:var(--pr,#0f5132);color:#fff}
+.ri-bab h2{font-family:Amiri,serif;font-size:calc(22px*var(--fz,1));line-height:1.7;margin:4px 0 6px;color:var(--hc,#0f5132)}
+.ri-bab .kt{font-size:13px;opacity:.7}
+.ri-h{background:var(--card,#fff);border:1px solid var(--bd,#eee);border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:var(--sh)}
+.ri-h.hl{border-color:var(--gd,#e8c55a);box-shadow:0 0 0 2px var(--gd,#e8c55a) inset}
+.ri-h .hn{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ri-h .hn span{background:var(--gd,#e8c55a);color:#3b2a00;border-radius:999px;padding:2px 11px;font-weight:900;font-size:12.5px}
+.ri-h .hn button{border:0;background:none;color:var(--tx);opacity:.65;font-size:13px;font-family:inherit;cursor:pointer;padding:4px 6px}
+.ri-h .ht{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-size:calc(19px*var(--fz,1));line-height:2.05;white-space:pre-line;text-align:justify}
+.ri-empty{background:var(--card,#fff);border:1px dashed var(--bd,#ccc);border-radius:16px;padding:14px;line-height:1.9;opacity:.9}
+.ri-nav{display:flex;gap:8px;justify-content:space-between;margin:14px 0}
+.ri-nav button{flex:1}
+.ri-res{background:var(--card,#fff);border:1px solid var(--bd,#eee);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;line-height:1.8}
+.ri-res small{display:block;opacity:.65;font-size:12px}
+.ri-res mark{background:rgba(232,197,90,.55);color:inherit;border-radius:4px}
+.ri-src{font-size:12px;opacity:.6;line-height:1.8;margin:18px 4px}
+.ri-load{text-align:center;padding:30px;opacity:.75}
+</style>
+<div id="riyadView"><div class="rin">
+<div class="rtop"><button class="rx" id="riBack" onclick="riHome()" style="visibility:hidden">→ الفهرس</button><b>📜 رياض الصالحين</b><button class="rx" onclick="closeRiyad()">✕ اقفل</button></div>
+<div id="riBody"><div class="ri-load">⏳ جاري تحميل الكتاب…</div></div>
+</div></div>
+<script id="v33js">
+(function(){
+var RD=null,ld=null,view='home',curB=0,openK={},q='';
+var AU1='https://archive.org/download/Riyad-us-saliheenAudiobook-/ar_Riad_Assalheen_Addreahem_',AU2='https://archive.org/download/Riadh_Salihin_up-by-muslem/';
+var READER='الشيخ حمد الدريهم',NB=372,KH=373;
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
+function p4(n){return String(n).padStart(4,'0')}
+function url(n){return AU1+p4(n)+'.mp3'}
+function bt(n){return n===KH?'خاتمة الكتاب بصوت القارئ':RD?RD.b[n-1][0]:'الباب '+n}
+function kOf(n){var k=0;for(var i=0;i<RD.k.length;i++)if(RD.k[i][1]<n)k=i;return k}
+function toast(t){var x=el('hmToast');if(!x){x=document.createElement('div');x.id='hmToast';document.body.appendChild(x)}x.textContent=t;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},2200)}
+function load(){
+ if(RD)return Promise.resolve(RD);
+ if(!ld)ld=fetch('riyad.json?v='+(window.LQ_V||1)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){RD=d;return d}).catch(function(e){ld=null;throw e});
+ return ld}
+function last(){try{return parseInt(localStorage.getItem('lq_ri'))||0}catch(e){return 0}}
+function playing(){return curSeq&&curSeq.r?curSeq.n:0}
+// ===== التشغيل =====
+window.riPlay=function(n){
+ if(n<1||n>KH)return;
+ try{localStorage.setItem('lq_ri',n)}catch(e){}
+ startPlay(url(n),(n===KH?'خاتمة رياض الصالحين':'رياض الصالحين '+n+': '+bt(n).replace(/^باب\s*/,'باب '))+' - '+READER,AU2+p4(n)+'.mp3',{r:1,n:n});
+ mark()};
+function mark(){var p=playing();document.querySelectorAll('#riyadView .ri-row').forEach(function(r){r.classList.toggle('cur',+r.dataset.n===p)});var b=el('riPB');if(b)b.textContent=p===curB?'🔊 شغّال دلوقتي… اضغط تاني من الأول':'▶ استمع للباب بصوت '+READER}
+// ===== الشاشات =====
+function rowH(n){var b=RD.b[n-1];return '<div class="ri-row" data-n="'+n+'"><div class="num">'+ar(n)+'</div><div class="nm" onclick="riBab('+n+')"><b>'+esc(b[0])+'</b><small>'+(b[2]?ar(b[2])+' حديث • من '+ar(b[1])+' إلى '+ar(b[1]+b[2]-1):'آيات قرآنية بدون أحاديث')+'</small></div><button class="ri-pl" onclick="riPlay('+n+')">▶ استمع</button></div>'}
+function home(){
+ view='home';el('riBack').style.visibility='hidden';
+ var l=last(),h='<div class="ri-hero"><h3>رياض الصالحين</h3><p>من كلام سيد المرسلين ﷺ، للإمام يحيى بن شرف النووي رحمه الله</p><p>🎧 مسموع بصوت <b>'+READER+'</b> • '+ar(RD.k.length)+' كتاب • '+ar(NB)+' باب • '+ar(RD.h.length)+' حديث</p><div class="rbtns">';
+ h+=l>1?'<button class="ri-b" onclick="riPlay('+l+')">▶ كمّل السماع من الباب '+ar(l)+'</button><button class="ri-b alt" onclick="riPlay(1)">من أول الكتاب</button>':'<button class="ri-b" onclick="riPlay(1)">▶ اسمع الكتاب من أوله متتابع</button>';
+ h+='<button class="ri-b alt" onclick="riBab('+(l||1)+')">📖 اقرأ</button></div></div>';
+ h+='<input id="riQ" type="search" placeholder="🔍 ابحث بكلمة من الحديث أو اسم الباب أو رقم الحديث…" oninput="riSearch(this.value)" autocomplete="off" value="'+esc(q)+'"><div id="riList"></div>';
+ h+='<div class="ri-src">نص الكتاب مرقّم بنفس ترقيم الطبعات المشهورة (١٨٩٦ حديث). التسجيل الصوتي لكل باب بصوت القارئ حمد الدريهم، نشره موقع IslamHouse ومحفوظ على أرشيف الإنترنت (archive.org)، وبيشتغل من هناك مباشرة.</div>';
+ el('riBody').innerHTML=h;
+ if(q)riSearch(q);else list();
+ mark()}
+function list(){
+ var h='';
+ RD.k.forEach(function(k,i){var a=k[1]+1,b=i+1<RD.k.length?RD.k[i+1][1]:NB;
+  h+='<div class="ri-k'+(openK[i]?' open':'')+'" id="riK'+i+'"><button class="ri-kh" onclick="riK('+i+')"><b>'+esc(k[0])+'</b><small>'+ar(b-a+1)+' باب</small><i>◀</i></button><div class="ri-kb">'+(openK[i]?kb(a,b):'')+'</div></div>'});
+ h+='<div class="ri-k" id="riKx"><div class="ri-row" data-n="'+KH+'" style="border:0;padding:10px"><div class="num">✦</div><div class="nm"><b>خاتمة الكتاب</b><small>كلمة ختام بصوت القارئ</small></div><button class="ri-pl" onclick="riPlay('+KH+')">▶ استمع</button></div></div>';
+ el('riList').innerHTML=h;mark()}
+function kb(a,b){var h='';for(var n=a;n<=b;n++)h+=rowH(n);return h}
+window.riK=function(i){openK[i]=!openK[i];var e=el('riK'+i),a=RD.k[i][1]+1,b=i+1<RD.k.length?RD.k[i+1][1]:NB;e.classList.toggle('open',!!openK[i]);e.querySelector('.ri-kb').innerHTML=openK[i]?kb(a,b):'';mark()};
+function nz(s){return s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')}
+var NH=null;
+window.riSearch=function(v){
+ q=v;var s=v.trim(),L=el('riList');if(!L)return;
+ if(!s){list();return}
+ var d=s.replace(/[٠-٩]/g,function(c){return'٠١٢٣٤٥٦٧٨٩'.indexOf(c)});
+ if(/^\d+$/.test(d)){var x=+d;if(x>=1&&x<=RD.h.length){var n=babOf(x);L.innerHTML='<div class="ri-res" onclick="riBab('+n+','+x+')"><small>الحديث رقم '+ar(x)+' • '+esc(bt(n))+'</small>'+esc(RD.h[x-1].slice(0,160))+'…</div>';return}}
+ var t=nz(s),h='',c=0;
+ for(var n=1;n<=NB;n++)if(nz(RD.b[n-1][0]).indexOf(t)>=0){h+=rowH(n);c++}
+ if(h)h='<div class="ri-k open"><div class="ri-kb" style="display:block">'+h+'</div></div>';
+ if(t.length>=3){
+  if(!NH)NH=RD.h.map(nz);
+  var r=0;for(var i=0;i<NH.length&&r<40;i++){var j=NH[i].indexOf(t);if(j<0)continue;r++;var n2=babOf(i+1),o=RD.h[i],a=Math.max(0,j-50);
+   h+='<div class="ri-res" onclick="riBab('+n2+','+(i+1)+')"><small>الحديث '+ar(i+1)+' • '+esc(bt(n2))+'</small>'+(a?'…':'')+esc(o.slice(a,j))+'<mark>'+esc(o.slice(j,j+s.length))+'</mark>'+esc(o.slice(j+s.length,j+s.length+90))+'…</div>'}
+  if(r>=40)h+='<div class="ri-src">بيظهر أول ٤٠ نتيجة بس، زوّد كلمة عشان البحث يبقى أدق.</div>'}
+ L.innerHTML=h||'<div class="ri-empty">مفيش نتايج. جرّب كلمة تانية.</div>';mark()};
+function babOf(x){for(var n=NB;n>=1;n--){var b=RD.b[n-1];if(b[2]&&b[1]<=x)return n}return 1}
+window.riBab=function(n,hl){
+ load().then(function(){
+ view='bab';curB=n;el('riBack').style.visibility='visible';
+ var b=RD.b[n-1],h='<div class="ri-bab"><div class="kt">'+esc(RD.k[kOf(n)][0])+' • الباب '+ar(n)+' من '+ar(NB)+'</div><h2>'+esc(b[0])+'</h2>';
+ h+='<button class="ri-b" id="riPB" onclick="riPlay('+n+')">▶ استمع للباب بصوت '+READER+'</button>';
+ if(!b[2])h+='<div class="ri-empty" style="margin-top:12px">الباب ده الإمام النووي جمع فيه آيات من القرآن الكريم بس من غير أحاديث. اسمعه بصوت الشيخ من الزرار اللي فوق.</div>';
+ else h+='<div style="font-size:12.5px;opacity:.65;margin:8px 2px 0">الشيخ بيقرأ في أول الباب الآيات اللي ذكرها الإمام النووي، وبعدها الأحاديث بالترتيب.</div>';
+ for(var i=0;i<b[2];i++){var x=b[1]+i;h+='<div class="ri-h" id="riH'+x+'"><div class="hn"><span>'+ar(x)+'</span><button onclick="riShare('+x+')">📤 شارك</button></div><div class="ht">'+esc(RD.h[x-1])+'</div></div>'}
+ h+='<div class="ri-nav">'+(n>1?'<button class="ri-b alt" onclick="riBab('+(n-1)+')">→ الباب السابق</button>':'')+(n<NB?'<button class="ri-b alt" onclick="riBab('+(n+1)+')">الباب التالي ←</button>':'')+'</div></div>';
+ el('riBody').innerHTML=h;mark();
+ var v=el('riyadView');if(hl&&el('riH'+hl)){var e=el('riH'+hl);e.classList.add('hl');setTimeout(function(){e.scrollIntoView({block:'center'})},30)}else v.scrollTop=0;
+ }).catch(fail)};
+window.riHome=function(){home();el('riyadView').scrollTop=0;if(curB){var k=kOf(curB);if(!openK[k]&&!q){riK(k)}var r=document.querySelector('#riyadView .ri-row[data-n="'+curB+'"]');if(r)setTimeout(function(){r.scrollIntoView({block:'center'})},30)}};
+window.riShare=function(x){var t=RD.h[x-1]+'\n\n(رياض الصالحين، حديث '+x+')\nمن «لعلّك ترضى»: '+location.origin+location.pathname;
+ if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast('اتنسخ ✓')})};
+function fail(){el('riBody').innerHTML='<div class="ri-empty">ما قدرتش أحمّل الكتاب. اتأكد من الإنترنت وجرّب تاني.<br><button class="ri-b" style="margin-top:8px" onclick="openRiyad()">🔄 حاول تاني</button></div>'}
+window.openRiyad=function(n){
+ try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}
+ var v=el('riyadView');v.classList.add('open');document.body.classList.add('rionly');
+ if(!RD)el('riBody').innerHTML='<div class="ri-load">⏳ جاري تحميل الكتاب…</div>';
+ load().then(function(){if(n)riBab(n);else if(view==='bab'&&curB)riBab(curB);else home()}).catch(fail)};
+window.closeRiyad=function(){el('riyadView').classList.remove('open');document.body.classList.remove('rionly')};
+var a=el('au');['play','pause','emptied','playing'].forEach(function(e){a.addEventListener(e,function(){if(el('riyadView').classList.contains('open'))mark()})});
+// سماع متتابع: بعد ما الباب يخلص يبدأ اللي بعده، وتحميل مسبق للباب الجاي عشان الانتقال يبقى فوري والشاشة مقفولة
+var pre=null,preFor='';
+a.addEventListener('timeupdate',function(){
+ if(!curSeq||!curSeq.r||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=KH)return;
+ var u=url(curSeq.n+1);if(preFor===u)return;preFor=u;
+ try{if(pre){pre.removeAttribute('src');pre.load()}pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u;pre.load()}catch(e){}});
+a.addEventListener('playing',function(){if(pre&&preFor===(a.currentSrc||a.src)){try{pre.removeAttribute('src');pre.load()}catch(e){}pre=null}});
+// مداخل القسم: الدرج، قائمة المزيد، الرئيسية
+var dl=document.querySelector('#drawer .panel');if(dl)dl.insertAdjacentHTML('beforeend','<a href="#" onclick="openRiyad();toggleDrawer();return false">📜 رياض الصالحين (مقروء ومسموع)</a>');
+var mg=el('msg0');if(mg)mg.insertAdjacentHTML('beforeend','<button onclick="closeMore();openRiyad()"><span>📜</span>رياض الصالحين مقروء ومسموع</button>');
+function banner(){var hm=el('home');if(!hm||hm.querySelector('.hm-ri'))return;var d=hm.querySelector('.hm-day');if(!d)return;
+ d.insertAdjacentHTML('afterend','<button class="hm-card hm-now hm-ri" onclick="openRiyad()"><span class="ic">📜</span><span class="tx"><small>جديد • مقروء ومسموع</small><b>رياض الصالحين</b><small>١٨٩٦ حديث بصوت '+READER+'</small></span><span class="go">افتح ◀</span></button>')}
+banner();var hm=el('home');if(hm)new MutationObserver(banner).observe(hm,{childList:true});
+// فتح مباشر من الرابط: ?riyad أو ?riyad=رقم الباب
+var sp=new URLSearchParams(location.search);if(sp.has('riyad')){var bn=parseInt(sp.get('riyad'))||0;setTimeout(function(){openRiyad(bn>0&&bn<=NB?bn:0)},300)}
 })();
 </script>
 </body>
