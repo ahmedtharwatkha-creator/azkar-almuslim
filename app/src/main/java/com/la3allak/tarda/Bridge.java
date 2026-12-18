@@ -31,6 +31,25 @@ final class Bridge {
                 PlaybackService.update(c.getApplicationContext(), o);
                 if ("playing".equals(o.optString("state"))) MainActivity.askNotificationsOnce();
                 break;
+            case "adhan":
+                Adhan.configure(c.getApplicationContext(), o);
+                break;
+            case "adhanAsk":
+                MainActivity.askNotificationsNow();
+                Adhan.report(c.getApplicationContext());
+                break;
+            case "adhanPerm":
+                Adhan.openExactSettings(c);
+                break;
+            case "adhanTest":
+                Adhan.test(c.getApplicationContext(), o);
+                break;
+            case "adhanStop":
+                Adhan.stop(c.getApplicationContext());
+                break;
+            case "adhanState":
+                Adhan.report(c.getApplicationContext());
+                break;
             case "share":
                 shareText(c, o);
                 break;

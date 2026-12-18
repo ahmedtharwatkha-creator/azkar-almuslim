@@ -135,6 +135,11 @@ public class MainActivity extends Activity {
             web.onResume();
             web.resumeTimers();
         }
+        // Back from the system settings: the alarm permission may have changed.
+        if (Adhan.prefs(this).getBoolean("on", false)) {
+            Adhan.schedule(getApplicationContext());
+            Adhan.report(getApplicationContext());
+        }
     }
 
     @Override
@@ -402,9 +407,18 @@ public class MainActivity extends Activity {
         a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
     }
 
+    /** Asks for notifications when the adhan is turned on, so its stop button shows. */
+    static void askNotificationsNow() {
+        MainActivity a = current;
+        if (a == null || Build.VERSION.SDK_INT < 33) return;
+        if (a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return;
+        a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+    }
+
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
         super.onRequestPermissionsResult(code, perms, res);
+        if (code == REQ_NOTIF) Adhan.report(getApplicationContext());
         if (code == REQ_GEO && geoCb != null) {
             boolean ok = false;
             for (int r : res) if (r == PackageManager.PERMISSION_GRANTED) ok = true;
