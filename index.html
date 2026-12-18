@@ -2490,6 +2490,7 @@ window.resCard=resCard;
 var pb=document.getElementById('playerBar');if(pb)new MutationObserver(function(){var on=pb.classList.contains('show');if(on!==resCard._on){resCard._on=on;resCard()}}).observe(pb,{attributes:true,attributeFilter:['class']});
 var hm=document.getElementById('home');if(hm)new MutationObserver(function(){if(!hm.querySelector('#resCard'))setTimeout(function(){if(!hm.querySelector('#resCard'))resCard()},50)}).observe(hm,{childList:true});
 setTimeout(resCard,900);
+a.addEventListener('error',function(){if(a.getAttribute('src')&&window.pExp)pExp()});
 })();
 </script>
 </body>
