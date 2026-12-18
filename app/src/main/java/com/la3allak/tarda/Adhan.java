@@ -42,15 +42,24 @@ final class Adhan {
         return c.getSharedPreferences(PREF, Context.MODE_PRIVATE);
     }
 
+    /** The page's own copy of the same recordings (preferred: archive.org can be unreachable). */
+    static final String ALLOWED2 = "https://ahmedtharwatkha-creator.github.io/azkar-almuslim/adhan/";
+
+    /** Prefers the page's own copy, keeps archive.org as the fallback. */
+    static String pick(JSONObject o, String k2, String k) {
+        String u = o.optString(k2);
+        return okUrl(u) ? u : o.optString(k);
+    }
+
     static boolean okUrl(String u) {
-        return u != null && u.startsWith(ALLOWED) && u.endsWith(".mp3") && !u.contains("..")
+        return u != null && (u.startsWith(ALLOWED) || u.startsWith(ALLOWED2)) && u.endsWith(".mp3") && !u.contains("..")
                 && u.indexOf('?') < 0 && u.length() < 200;
     }
 
     // ------------------------------------------------------------ settings from the page
 
     static void configure(Context c, JSONObject o) {
-        String url = o.optString("url"), fajr = o.optString("fajr");
+        String url = pick(o, "url2", "url"), fajr = pick(o, "fajr2", "fajr");
         if (!okUrl(url)) url = "";
         if (!okUrl(fajr)) fajr = url;
         double lat = o.optDouble("lat", 24.7136), lng = o.optDouble("lng", 46.6753);
@@ -290,7 +299,7 @@ final class Adhan {
     }
 
     static void test(Context c, JSONObject o) {
-        String url = o.optString("url");
+        String url = pick(o, "url2", "url");
         if (!okUrl(url)) return;
         Intent i = new Intent(c, AdhanService.class).setAction(A_TEST).putExtra("url", url)
                 .putExtra("alarm", !"media".equals(o.optString("st")));
