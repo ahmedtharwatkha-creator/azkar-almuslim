@@ -14,21 +14,25 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="لعلّك ترضى">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="لعلّك ترضى - أذكار وقرآن وتفسير">
-<meta property="og:description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء + رياض الصالحين مقروء ومسموع، من نفس الصفحة.">
-<meta property="og:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og-lq3.jpg">
+<meta property="og:url" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/">
+<meta property="og:title" content="لعلّك ترضى | أذكار وقرآن وتفسير ورياض الصالحين">
+<meta property="og:description" content="أذكار بعدّاد، والقرآن كامل بأصوات كبار القراء، والتفسير الميسّر، ورياض الصالحين مسموع، وصحيح البخاري، ومؤذن للصلوات. بدون إعلانات ويشتغل من غير نت. صدقة جارية 🤍">
+<meta property="og:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og-lq4.jpg">
+<meta property="og:image:secure_url" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og-lq4.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="لعلّك ترضى - أذكار الصباح والمساء وسماع القرآن الكريم بصوت الشيخ">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="لعلّك ترضى: أذكار، قرآن بأصوات كبار القراء، تفسير، رياض الصالحين مسموع، صحيح البخاري، مؤذن للصلوات">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="لعلّك ترضى - أذكار وقرآن وتفسير">
-<meta name="twitter:description" content="أذكار الصباح والمساء + القرآن الكريم كامل بصوت كبار القراء، واسمع مباشرة من نفس الصفحة.">
-<meta name="twitter:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og-lq3.jpg">
+<meta name="twitter:title" content="لعلّك ترضى | أذكار وقرآن وتفسير ورياض الصالحين">
+<meta name="twitter:description" content="أذكار بعدّاد، والقرآن كامل بأصوات كبار القراء، والتفسير الميسّر، ورياض الصالحين مسموع، وصحيح البخاري، ومؤذن للصلوات. بدون إعلانات ويشتغل من غير نت. صدقة جارية 🤍">
+<meta name="twitter:image" content="https://ahmedtharwatkha-creator.github.io/azkar-almuslim/og-lq4.jpg">
+<meta name="twitter:image:alt" content="لعلّك ترضى: أذكار وقرآن وتفسير ورياض الصالحين">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-l-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-l-512.png">
-<link rel="apple-touch-icon" href="icon-l-192.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-l2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-l2-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-l2-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-l2.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لعلّك ترضى">
@@ -1324,7 +1328,7 @@ document.getElementById('remSt').textContent=c.on?'✅ التنبيهات شغا
 function openRem(){remUi();document.getElementById('remModal').classList.add('show')}
 function closeRem(){document.getElementById('remModal').classList.remove('show')}
 function remNotify(kind){let ti,bo;if(REM_TXT[kind]){ti=REM_TXT[kind][0];bo=REM_TXT[kind][1]}else{ti='🤲 وقت الذكر';bo=noorList[Math.floor(Math.random()*noorList.length)]}
-const o={body:bo,icon:'icon-l-192.png',tag:'azkar-'+(kind||'rep'),lang:'ar',dir:'rtl',vibrate:[200,100,200],renotify:true};
+const o={body:bo,icon:'icon-l2-192.png',tag:'azkar-'+(kind||'rep'),lang:'ar',dir:'rtl',vibrate:[200,100,200],renotify:true};
 const direct=()=>{try{new Notification(ti,o)}catch(e){}};
 if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(ti,o):direct()).catch(direct);else direct()}
 async function remToggle(){const st=document.getElementById('remSt');let c=remSaveUi();
@@ -1806,7 +1810,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 39 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 40 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1837,7 +1841,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=39;window.LQ_V=V;
+var V=40;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -1942,7 +1946,7 @@ setTimeout(restore,400);
 (function(){
 var a=document.getElementById('au'),ms=('mediaSession' in navigator)?navigator.mediaSession:null;
 var lastT=0,lastU='',tries=0,loading=false,tm=null,eTm=null,pend=null;
-var art=[{src:'icon-l-192.png',sizes:'192x192',type:'image/png'},{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}];
+var art=[{src:'icon-l2-192.png',sizes:'192x192',type:'image/png'},{src:'icon-l2-512.png',sizes:'512x512',type:'image/png'}];
 function cur(){return a.getAttribute('src')?(a.currentSrc||a.src):''}
 function stt(s){try{if(ms)ms.playbackState=s}catch(e){}}
 function sh(n,f){try{if(ms)ms.setActionHandler(n,f)}catch(e){}}
