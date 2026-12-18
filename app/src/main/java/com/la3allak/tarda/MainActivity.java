@@ -101,6 +101,30 @@ public class MainActivity extends Activity {
         }
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        handleIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntent(intent);
+    }
+
+    /** ▶ on the home-screen widget: continue the last thing that was playing. */
+    private static boolean resumePending;
+    private static final String RESUME_JS = "(function t(n){if(window.resGo&&document.readyState==='complete'"
+            + "&&!(document.getElementById('playerBar')||{classList:{contains:function(){return false}}}).classList.contains('show'))"
+            + "{setTimeout(function(){window.resGo()},300)}else if(n<60){setTimeout(function(){t(n+1)},250)}})(0)";
+
+    private void handleIntent(Intent i) {
+        if (i == null || !PlayerWidget.A_RESUME.equals(i.getAction())) return;
+        i.setAction(null);
+        if (web != null && web.getProgress() >= 100 && web.getUrl() != null && isInternal(Uri.parse(web.getUrl()))) {
+            runJs(RESUME_JS);
+        } else {
+            resumePending = true;
+        }
     }
 
     @Override
@@ -209,7 +233,13 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 // Safe to run twice: the script returns at once if it already ran.
-                if (isInternal(Uri.parse(url))) view.evaluateJavascript(injectJs, null);
+                if (isInternal(Uri.parse(url))) {
+                    view.evaluateJavascript(injectJs, null);
+                    if (resumePending) {
+                        resumePending = false;
+                        view.evaluateJavascript(RESUME_JS, null);
+                    }
+                }
             }
 
             @Override

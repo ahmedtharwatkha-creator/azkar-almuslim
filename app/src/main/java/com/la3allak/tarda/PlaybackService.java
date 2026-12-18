@@ -46,7 +46,7 @@ public class PlaybackService extends Service {
 
     private static final String CH = "playback";
     private static final int NOTIF_ID = 7;
-    private static final String A_TOGGLE = "lq.TOGGLE", A_NEXT = "lq.NEXT", A_PREV = "lq.PREV", A_STOP = "lq.STOP";
+    static final String A_TOGGLE = "lq.TOGGLE", A_NEXT = "lq.NEXT", A_PREV = "lq.PREV", A_STOP = "lq.STOP";
     private static final long KEEP_LOCKS_AFTER_PAUSE = 90_000L;
     private static final long STOP_AFTER_PAUSE = 20 * 60_000L;
 
@@ -135,6 +135,16 @@ public class PlaybackService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         startFg();
         String a = intent != null ? intent.getAction() : null;
+        if (MainActivity.web == null && a != null && !A_STOP.equals(a)) {
+            // The page is gone (the system closed the app): open it and continue from the saved spot.
+            try {
+                Intent o = new Intent(this, MainActivity.class).setAction(PlayerWidget.A_RESUME)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(o);
+            } catch (Exception ignored) {}
+            stopAll();
+            return START_NOT_STICKY;
+        }
         if (A_TOGGLE.equals(a)) {
             if ("playing".equals(state)) cmd("pause"); else { requestFocus(); cmd("play"); }
         } else if (A_NEXT.equals(a)) {
@@ -195,6 +205,7 @@ public class PlaybackService extends Service {
         rate = (float) (Double.isNaN(r) || r <= 0 ? 1 : r);
 
         if ("none".equals(st)) {
+            PlayerWidget.push(this, st, ti, ar, false, false);
             stopAll();
             return;
         }
@@ -224,7 +235,10 @@ public class PlaybackService extends Service {
             h.postDelayed(stopAfterPause, STOP_AFTER_PAUSE);
             unregisterNoisy();
         }
-        if (changed) startFg();
+        if (changed) {
+            startFg();
+            PlayerWidget.push(this, state, title, artist, hasNext, hasPrev);
+        }
     }
 
     private void updatePlaybackState() {
@@ -255,6 +269,7 @@ public class PlaybackService extends Service {
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         stopSelf();
         if (inst == this) inst = null;
+        PlayerWidget.refresh(this);
     }
 
     private final Runnable stopIfIdle = () -> {
