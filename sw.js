@@ -1,4 +1,4 @@
-const V='lq-v13',PG='lq-pages',SHELL=['./','index.html','manifest.json','icon-l-192.png','icon-l-512.png','og-lq3.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
+const V='lq-v14',PG='lq-pages',SHELL=['./','index.html','manifest.json','icon-l-192.png','icon-l-512.png','og-lq3.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==PG).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 const API=/api\.quran\.com|cdn\.jsdelivr\.net\/gh\/spa5k|api\.mp3quran\.net|mp3quran\.net\/api/;

@@ -1805,7 +1805,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 37 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 38 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1836,7 +1836,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=37;window.LQ_V=V;
+var V=38;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2584,7 +2584,9 @@ a.addEventListener('error',function(){if(a.getAttribute('src')&&window.pExp)pExp
 <script id="v37js">
 // ===== المؤذن: الأذان في أوقات الصلاة بأكثر من صوت =====
 (function(){
-var B='https://archive.org/download/adhan.notifications/';
+var B='https://archive.org/download/adhan.notifications/',L0=new URL('adhan/',location.href).href;
+// play from the page's own copy first, archive.org only as a fallback
+function mk(name,onFail){var a=new Audio(L0+name+'.mp3'),tried=0;a.addEventListener('error',function(){if(!tried){tried=1;a.src=B+name+'.mp3';a.play().catch(function(e){if(e&&e.name!=='AbortError'&&onFail)onFail()})}else if(onFail)onFail()});return a}
 var VO=[{k:'qatami',n:'ناصر القطامي',f:'Nasser_al_Qatami_Adhan'},{k:'hamathani',n:'ماجد الهمذاني',f:'Majed_al_Hamathani_Adhan'},{k:'imadi',n:'أحمد العمادي',f:'Ahmed_al_Imadi_Adhan'},{k:'slimane',n:'مختار حاج سليمان',f:'Mokhtar_Hadj_Slimane_Adhan'}];
 var FJ='Mishary_Rashid_al_Afasy_Fajr_Adhan';
 var PK=['fajr','dhuhr','asr','maghrib','isha'],PN=['الفجر','الظهر','العصر','المغرب','العشاء'];
@@ -2595,7 +2597,9 @@ var S=gS();
 function sv(){try{localStorage.setItem('lq_adhan',JSON.stringify(S))}catch(e){}}
 function loc(){try{return JSON.parse(localStorage.getItem('lq_loc')||'null')||{lat:24.7136,lng:46.6753,n:'الرياض (افتراضي)'}}catch(e){return{lat:24.7136,lng:46.6753,n:'الرياض (افتراضي)'}}}
 function vo(){for(var i=0;i<VO.length;i++)if(VO[i].k===S.v)return VO[i];return VO[0]}
-function url(f){return B+f+(S.dua?'_with_Dua':'')+'.mp3'}
+function nm(f){return f+(S.dua?'_with_Dua':'')}
+function url(f){return B+nm(f)+'.mp3'}
+function url2(f){return L0+nm(f)+'.mp3'}
 function urlFor(i){return url(i===0&&S.fj?FJ:vo().f)}
 function post(o){try{window.LQBridge.postMessage(JSON.stringify(o))}catch(e){}}
 function f12(ms){var d=new Date(ms),H=d.getHours(),M=d.getMinutes();return((H%12)||12)+':'+(M<10?'0':'')+M+' '+(H<12?'ص':'م')}
@@ -2637,20 +2641,20 @@ window.adhPerm=function(){post({t:'adhanPerm'})};
 // ---- app sync ----
 var lastLoc='';
 function sync(){if(!APP)return;var L=loc();lastLoc=L.lat+','+L.lng;
- post({t:'adhan',on:!!S.on,lat:+L.lat,lng:+L.lng,st:S.st||'alarm',p:PK.map(function(k){return S.p[k]?1:0}),url:url(vo().f),fajr:url(S.fj?FJ:vo().f),name:vo().n})}
+ post({t:'adhan',on:!!S.on,lat:+L.lat,lng:+L.lng,st:S.st||'alarm',p:PK.map(function(k){return S.p[k]?1:0}),url:url(vo().f),fajr:url(S.fj?FJ:vo().f),url2:url2(vo().f),fajr2:url2(S.fj?FJ:vo().f),name:vo().n})}
 window.lqAdhanSt=function(o){APPST=o;if(el('adhModal').classList.contains('show'))nxLine()};
 // ---- preview / test / stop ----
 var pa=null;
 function stopPrev(){if(pa){try{pa.pause()}catch(e){}pa=null}}
 window.adhPrev=function(k){stopPrev();var f=k==='fj'?FJ:null;if(!f)for(var i=0;i<VO.length;i++)if(VO[i].k===k)f=VO[i].f;
- pa=new Audio(B+f+'.mp3');pa.play().catch(function(){alert('ما قدرتش أشغّل الصوت، اتأكد من النت')});setTimeout(function(){if(pa&&pa.src.indexOf(f)>=0)stopPrev()},20000)};
+ var me=pa=mk(f,function(){if(pa===me){pa=null;alert('ما قدرتش أشغّل صوت الأذان دلوقتي. جرّب تاني بعد شوية.')}});pa.play().catch(function(){});setTimeout(function(){if(pa===me)stopPrev()},20000)};
 var au=null,resume=false;
 function playWeb(i,title){stopWeb(true);var m=el('au');resume=!!(m&&!m.paused);if(resume)m.pause();
- au=new Audio(urlFor(i));au.onended=function(){stopWeb()};au.play().catch(function(){});
+ au=mk(nm(i===0&&S.fj?FJ:vo().f));au.onended=function(){stopWeb()};au.play().catch(function(){});
  el('adhBanT').textContent=title;el('adhBan').style.display='flex';
  try{if(i>=0&&window.Notification&&Notification.permission==='granted')new Notification('🕌 حان الآن موعد أذان '+PN[i],{body:loc().n||'',tag:'lq-adhan'})}catch(e){}}
 function stopWeb(keep){if(au){try{au.pause()}catch(e){}au=null}el('adhBan').style.display='none';if(!keep&&resume){resume=false;var m=el('au');if(m)m.play().catch(function(){})}}
-window.adhTest=function(){stopPrev();if(APP){post({t:'adhanTest',url:urlFor(new Date().getHours()<6?0:1),st:S.st||'alarm'});return}playWeb(new Date().getHours()<6?0:1,'🕌 تجربة الأذان')};
+window.adhTest=function(){stopPrev();if(APP){var ti=new Date().getHours()<6?0:1;post({t:'adhanTest',url:urlFor(ti),url2:L0+nm(ti===0&&S.fj?FJ:vo().f)+'.mp3',st:S.st||'alarm'});return}playWeb(new Date().getHours()<6?0:1,'🕌 تجربة الأذان')};
 window.adhStop=function(){stopPrev();if(APP)post({t:'adhanStop'});stopWeb()};
 // ---- run ----
 if(APP){setTimeout(function(){if(localStorage.getItem('lq_adhan'))sync();else post({t:'adhanState'})},1500);
