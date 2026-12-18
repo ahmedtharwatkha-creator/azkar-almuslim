@@ -12,25 +12,25 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "icon-l2-192.png",
+      "src": "icon-l3-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-l2-512.png",
+      "src": "icon-l3-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-l2-mask-192.png",
+      "src": "icon-l3-mask-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-l2-mask-512.png",
+      "src": "icon-l3-mask-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,7 +43,7 @@
       "url": "./?c=morning&src=shortcut",
       "icons": [
         {
-          "src": "icon-l2-192.png",
+          "src": "icon-l3-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -55,7 +55,7 @@
       "url": "./?c=evening&src=shortcut",
       "icons": [
         {
-          "src": "icon-l2-192.png",
+          "src": "icon-l3-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -67,7 +67,7 @@
       "url": "./?c=quran&src=shortcut",
       "icons": [
         {
-          "src": "icon-l2-192.png",
+          "src": "icon-l3-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -79,7 +79,7 @@
       "url": "./?c=tasbeeh&src=shortcut",
       "icons": [
         {
-          "src": "icon-l2-192.png",
+          "src": "icon-l3-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

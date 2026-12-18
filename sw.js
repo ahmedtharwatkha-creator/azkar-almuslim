@@ -1,4 +1,4 @@
-const V='lq-v16',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l2-192.png','icon-l2-512.png','icon-l2-mask-192.png','icon-l2-mask-512.png','apple-touch-l2.png','favicon-l2.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
+const V='lq-v17',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l3-192.png','icon-l3-512.png','icon-l3-mask-192.png','icon-l3-mask-512.png','apple-touch-l3.png','favicon-l3.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
 // ملفات البيانات الكبيرة (رياض الصالحين والبخاري) بتتحفظ في lq-data عشان ما تتمسحش مع كل تحديث
 const DATA=/\/(riyad|riyad-t|bukhari)\.json$/;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
