@@ -820,7 +820,7 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 </div>
 
 <div id="quranView">
-<div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>📖 سماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>🎧 استماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
 <div style="max-width:760px;margin:0 auto">
 <p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
 <a class="trtl" href="https://play.google.com/store/apps/details?id=com.mmmoussa.iqra" target="_blank" rel="noopener">
@@ -1809,7 +1809,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 43 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 44 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1840,7 +1840,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=43;window.LQ_V=V;
+var V=44;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2369,7 +2369,7 @@ var IN=['audioView','quranView','riyadView'],exp=false,drag=null,moved=false;
 function inside(){return IN.some(function(i){var e=document.getElementById(i);return e&&e.classList.contains('open')})}
 function pos(){try{return JSON.parse(localStorage.getItem('lq_mini'))||{}}catch(e){return {}}}
 function sp(k,v){pb.style.setProperty(k,v,'important')}
-function place(){var p=pos(),H=innerHeight,h=pb.offsetHeight||56,y=p.y!=null?p.y*H:H*0.62;if(inside())y=H-h-(document.body.classList.contains('bnhide')?16:98);y=Math.max(70,Math.min(H-h-14,y));
+function place(){var p=pos(),H=innerHeight,h=pb.offsetHeight||56,ms=document.getElementById('mushafView'),bh=document.body.classList.contains('bnhide')?16:98,y=p.y!=null?p.y*H:(ms&&ms.classList.contains('open')?H*0.62:H-h-bh);if(inside())y=H-h-(document.body.classList.contains('bnhide')?16:98);y=Math.max(70,Math.min(H-h-14,y));
  sp('top',y+'px');sp('bottom','auto');if(p.s==='l'){sp('left','10px');sp('right','auto')}else{sp('right','10px');sp('left','auto')}}
 function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)})}
 function upd(){var on=pb.classList.contains('show'),ins=inside(),m=on&&!exp,cm=on&&exp;
@@ -3013,7 +3013,7 @@ window.lqOfflineGo=function(){stop=false;go()};
 #lqShr{z-index:9600}
 #hdSheet.show,#lqShr.show{display:flex}
 #hdSheet .hdin,#lqShr .hdin{background:var(--card,#fffdf8);color:var(--tx,#14110a);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:14px 14px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-#hdSheet .hdin{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#hdSheet .hdin{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .hdhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:17px;margin-bottom:12px;color:var(--pr)}
 html.dk .hdhead,html[data-th=night] .hdhead{color:var(--gd)}
 .hdhead button{flex:none;border:0;background:var(--ok,#eee);color:var(--tx);border-radius:50%;width:36px;height:36px;font-size:15px;cursor:pointer}
