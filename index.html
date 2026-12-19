@@ -1811,7 +1811,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 50 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 51 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1843,7 +1843,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=50;window.LQ_V=V;
+var V=51;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3225,6 +3225,84 @@ if(window.openRiyad){var _o=window.openRiyad;window.openRiyad=function(){var r=_
 if(window.riBab){var _b=window.riBab;window.riBab=function(){var r=_b.apply(this,arguments);setTimeout(function(){curX=0;riMark(true)},500);return r}}
 if(window.vRender){var _v=window.vRender;window.vRender=function(){var r=_v.apply(this,arguments);Promise.resolve(r).then(function(){curK='';mMark()});return r}}
 getT();
+})();
+</script>
+<style id="v51css">
+.srow .listen.fol{background:transparent!important;color:var(--hc,var(--pr,#0f5132))!important;border:1.5px solid currentColor!important;margin-inline-start:6px;white-space:nowrap}
+#fSheet{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+#fSheet.show{display:flex}
+#fSheet .fin{background:var(--card,#fffdf8);color:var(--tx,#14110a);width:100%;max-width:640px;height:92vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#fSheet .fhd{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;border-bottom:1px solid rgba(0,0,0,.08)}
+#fSheet .fhd b{flex:1;font-size:16px}
+#fSheet .fhd small{display:block;font-size:12px;font-weight:600;opacity:.75}
+#fSheet .fhd button{border:0;border-radius:999px;padding:8px 13px;font-weight:800;background:var(--pr,#0f5132);color:#fff;cursor:pointer}
+#fSheet .fhd button.x{background:rgba(0,0,0,.08);color:inherit}
+#fList{flex:1;overflow:auto;padding:10px 12px calc(120px + env(safe-area-inset-bottom))}
+#fList .fa{border:1.5px solid rgba(0,0,0,.08);border-radius:16px;padding:10px 12px;margin:0 0 8px;cursor:pointer;transition:background .25s,box-shadow .25s}
+#fList .fa p{margin:0;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:calc(21px * var(--fz,1));line-height:2}
+#fList .fa i{font-style:normal;font-size:12px;font-weight:800;opacity:.6}
+#fList .fa.on{border-color:var(--gd,#c9a227);background:rgba(232,197,90,.22);box-shadow:0 0 0 3px rgba(201,162,39,.5)}
+#fList .fa.on i{opacity:1;color:var(--hc,var(--pr,#0f5132))}
+#fList .fa.on i::after{content:" • 🔊 بتتقري دلوقتي"}
+#fList .fbs{text-align:center;font-family:'Amiri',serif;font-size:22px;margin:4px 0 10px}
+#fList .fh{text-align:center;padding:30px 10px;opacity:.75}
+</style>
+<script id="v51js">
+// ===== «📖 تابع الآيات»: السورة آية آية بصوت الشيخ مع تظليل الآية اللي بتتقري =====
+(function(){
+var a=document.getElementById('au');if(!a)return;
+function el(i){return document.getElementById(i)}
+var F=null,mine=false,userT=0,sh=null;
+function sheikh(){try{return (typeof EVERY!=='undefined'&&EVERY[currentSheikh])?currentSheikh:'alafasy'}catch(e){return 'alafasy'}}
+function first(s){return mPre[s-1]}
+function count(s){return mPre[s]-mPre[s-1]}
+function ui(){
+ if(sh)return sh;sh=document.createElement('div');sh.id='fSheet';
+ sh.innerHTML='<div class="fin"><div class="fhd"><button class="x" aria-label="اقفل">✕</button><b><span></span><small></small></b><button class="pp">⏸ إيقاف</button></div><div id="fList"></div></div>';
+ sh.querySelector('.x').onclick=fClose;
+ sh.querySelector('.pp').onclick=function(){if(!F)return;if(F.on&&!a.paused)a.pause();else if(F.on&&(a.currentSrc||a.src)===F.url)a.play().catch(function(){});else fPlay(F.i)};
+ sh.addEventListener('click',function(e){if(e.target===sh)fClose()});
+ var L=sh.querySelector('#fList');['touchstart','wheel','pointerdown'].forEach(function(e){L.addEventListener(e,function(){userT=Date.now()},{passive:true})});
+ document.body.appendChild(sh);return sh}
+function ppTxt(){if(!sh)return;var b=sh.querySelector('.pp');var playing=F&&F.on&&!a.paused&&(a.currentSrc||a.src)===F.url;b.textContent=playing?'⏸ إيقاف':'▶ تشغيل'}
+function mark(scroll){
+ if(!sh||!F)return;var L=el('fList');var o=L.querySelector('.fa.on');var c=L.querySelector('.fa[data-a="'+(F.i+1)+'"]');
+ if(o&&o!==c)o.classList.remove('on');if(c&&!c.classList.contains('on'))c.classList.add('on');
+ if(c&&scroll&&sh.classList.contains('show')&&Date.now()-userT>5000){try{c.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+ ppTxt()}
+async function render(s){
+ var L=el('fList');L.innerHTML='<div class="fh">⏳ بحمّل الآيات…</div>';
+ try{
+  var g0=first(s),g1=mPre[s]-1,p0=mPgOf(g0),p1=mPgOf(g1),vs=[];
+  for(var p=p0;p<=p1;p++){var arr=await vLoadPage(p);(arr||[]).forEach(function(v){if(+v.verse_key.split(':')[0]===s)vs.push(v)})}
+  if(!F||F.s!==s)return;
+  var h=(s!==1&&s!==9)?'<div class="fbs">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'';
+  vs.forEach(function(v){var n=+v.verse_key.split(':')[1];h+='<div class="fa" data-a="'+n+'"><i>آية '+n+'</i><p></p></div>'});
+  L.innerHTML=h;var ps=L.querySelectorAll('.fa p');vs.forEach(function(v,i){ps[i].textContent=v.text_uthmani||''});
+  L.querySelectorAll('.fa').forEach(function(d){d.onclick=function(){userT=0;fPlay(+d.dataset.a-1)}});
+  mark(true)
+ }catch(e){L.innerHTML='<div class="fh">ما قدرتش أحمّل نص السورة. اتأكد من الإنترنت وجرّب تاني.</div>'}}
+function fPlay(i){
+ if(!F)return;F.i=i;F.on=true;var k=F.k,s=F.s;F.url=directAyah(k,s,i+1);
+ mine=true;try{startPlay(F.url,'سورة '+SURAH_NAMES[s-1]+' • آية '+(i+1)+' • '+SHEIKH_NAMES[k],surahUrl(k,s),null)}finally{mine=false}
+ mark(true)}
+window.fOpen=function(s){
+ var k=sheikh();
+ if(!F||F.s!==s||F.k!==k){F={s:s,k:k,i:0,on:false,url:''}}
+ ui();sh.querySelector('.fhd span').textContent='📖 سورة '+SURAH_NAMES[s-1];
+ sh.querySelector('.fhd small').textContent=(k===currentSheikh?'':'بصوت ')+SHEIKH_NAMES[k]+(k===currentSheikh?'':' (الشيخ المختار مالوش تلاوة آية آية)')+' • اضغط على أي آية تبدأ منها';
+ sh.classList.add('show');render(s);
+ if(!F.on)fPlay(0)};
+window.fClose=function(){if(sh)sh.classList.remove('show')};
+var _sp=window.startPlay;
+window.startPlay=function(){if(!mine&&F&&F.on){F.on=false;mark(false)}return _sp.apply(this,arguments)};
+a.addEventListener('ended',function(){if(!F||!F.on||(a.currentSrc||a.src)!==F.url)return;
+ if(F.i+1<count(F.s))fPlay(F.i+1);else{F.on=false;ppTxt();try{var t=document.getElementById('pTitle');if(t)t.textContent='✓ خلصت سورة '+SURAH_NAMES[F.s-1]}catch(e){}}});
+['play','pause','playing','emptied'].forEach(function(e){a.addEventListener(e,ppTxt)});
+// زرار جنب كل سورة في صفحة الاستماع
+var _r=window.renderQuranList;
+if(_r){window.renderQuranList=function(){_r.apply(this,arguments);document.querySelectorAll('#quranList .srow').forEach(function(r){if(r.querySelector('.fol'))return;var n=+((r.querySelector('.num')||{}).textContent||0);if(!n)return;var b=document.createElement('button');b.className='listen fol';b.textContent='📖 تابع الآيات';b.onclick=function(){fOpen(n)};r.appendChild(b)})};
+ try{if(document.getElementById('quranList'))renderQuranList()}catch(e){}}
 })();
 </script>
 </body>
