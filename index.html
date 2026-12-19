@@ -1811,7 +1811,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 48 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 49 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1843,7 +1843,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=48;window.LQ_V=V;
+var V=49;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3165,5 +3165,66 @@ if(qv){var hp=qv.querySelector('p'),tr=qv.querySelector('.trtl'),rb=el('resBtn')
 #playerBar.mini.tk .ptg::before{content:"‹"}
 #playerBar.mini.tk.tl .ptg::before{content:"›"}
 </style>
+<style id="v49css">
+.ri-h.rnow{border-color:var(--gd,#c9a227)!important;box-shadow:0 0 0 3px rgba(201,162,39,.55),0 8px 22px rgba(201,162,39,.25)!important;background:linear-gradient(180deg,rgba(232,197,90,.20),rgba(232,197,90,.06)) !important;transition:background .3s,box-shadow .3s}
+.ri-h.rnow::before{content:"🔊 الشيخ بيقرأ الحديث ده دلوقتي";display:block;font-size:12px;font-weight:800;color:var(--hc,var(--pr,#0f5132));margin:0 2px 6px}
+.vc.on{border-color:var(--gd,#c9a227)!important;box-shadow:0 0 0 3px rgba(201,162,39,.55)!important;background:rgba(232,197,90,.16)!important}
+#mNow{display:none;position:absolute;top:58px;left:8px;right:8px;z-index:5;background:rgba(255,250,232,.97);color:#3a2a05;border:2px solid #c9a227;border-radius:16px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.18);cursor:pointer;max-height:34vh;overflow:auto}
+#mNow.show{display:block}
+#mNow small{display:block;font-size:12px;font-weight:800;color:#8a6a10;margin-bottom:3px}
+#mNow b{display:block;font-family:'Amiri','Noto Naskh Arabic',serif;font-size:20px;line-height:1.9;font-weight:700;background:rgba(232,197,90,.38);border-radius:8px;padding:0 6px}
+#mushafView.night #mNow{background:rgba(30,26,12,.96);color:#f3e6bd}
+#mushafView.night #mNow small{color:#e8c55a}
+</style>
+<script id="v49js">
+// ===== تظليل اللي بيتقري دلوقتي: الحديث في رياض الصالحين، والآية في المصحف =====
+(function(){
+var a=document.getElementById('au');if(!a)return;
+function el(i){return document.getElementById(i)}
+var T=null,RD=null,curX=0,userT=0,lastRun=0;
+function getT(){if(T||getT.p)return;getT.p=fetch('riyad-t.json?v='+(window.LQ_V||1)).then(function(r){return r.ok?r.json():null}).then(function(d){T=d}).catch(function(){getT.p=null})}
+function getRD(){if(RD||!window.riLoad||getRD.p)return;getRD.p=riLoad().then(function(d){RD=d}).catch(function(){getRD.p=null})}
+function seqR(){try{return (typeof curSeq!=='undefined'&&curSeq&&curSeq.r)?curSeq:null}catch(e){return null}}
+function nowX(){var q=seqR();if(!q)return 0;if(!RD){getRD();return 0}if(!T){getT();return 0}
+ var b=RD.b[q.n-1];if(!b||!b[2])return 0;var t=a.currentTime||0,best=b[1];
+ for(var x=b[1];x<b[1]+b[2];x++){var s=T.s?T.s[x-1]:null;if(s!=null&&s<=t+0.4)best=x}
+ return best}
+var rv=el('riyadView');
+if(rv){['touchstart','wheel','pointerdown'].forEach(function(e){rv.addEventListener(e,function(){userT=Date.now()},{passive:true})})}
+function riMark(force){
+ var x=nowX();
+ if(x!==curX){var o=curX?el('riH'+curX):null;if(o&&o.classList.contains('rnow'))o.classList.remove('rnow');curX=x;force=true}
+ if(!x)return;
+ var c=el('riH'+x);if(!c)return;
+ if(!c.classList.contains('rnow'))c.classList.add('rnow');
+ if(force&&rv&&rv.classList.contains('open')&&Date.now()-userT>6000){try{c.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){c.scrollIntoView()}}}
+function riClear(){if(curX){var o=el('riH'+curX);if(o&&o.classList.contains('rnow'))o.classList.remove('rnow');curX=0}}
+// المصحف: الآية اللي شغالة
+var mv=el('mushafView'),box=null,curK='';
+function ayNow(){try{if(typeof mAud!=='undefined'&&mAud&&mAud.list&&mAud.list[mAud.i]&&(a.currentSrc||a.src)===mAud.url)return mAud.list[mAud.i]}catch(e){}return null}
+function nameOf(s){try{return SURAH_NAMES[s-1]}catch(e){return ''}}
+function mBox(){if(box||!mv)return box;box=document.createElement('div');box.id='mNow';box.innerHTML='<small></small><b></b>';box.onclick=function(){try{vOpen()}catch(e){}};mv.appendChild(box);return box}
+function mMark(){
+ var k=ayNow();if(!k){if(box&&box.classList.contains('show'))box.classList.remove('show');curK='';return}
+ var key=k[0]+':'+k[1];
+ var c=document.querySelector('.vc[data-s="'+k[0]+'"][data-a="'+k[1]+'"]');
+ if(c&&!c.classList.contains('on')){document.querySelectorAll('.vc.on').forEach(function(z){z.classList.remove('on')});c.classList.add('on');var vs=el('vSheet');if(vs&&vs.classList.contains('show')){try{c.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}
+ if(key===curK)return;curK=key;
+ var b=mBox();if(!b)return;
+ b.firstChild.textContent='🔊 بيتقري دلوقتي • سورة '+nameOf(k[0])+' • آية '+k[1]+' (اضغط للتفسير)';
+ b.lastChild.textContent='';b.classList.add('show');
+ var p=(typeof mAud!=='undefined'&&mAud)?mAud.n:0;
+ if(p&&window.vLoadPage)vLoadPage(p).then(function(vs){if(curK!==key)return;var v=(vs||[]).find(function(z){return z.verse_key===key});if(v)b.lastChild.textContent=v.text_uthmani||''}).catch(function(){})}
+function tick(){var n=Date.now();if(n-lastRun<450)return;lastRun=n;riMark(false);mMark()}
+a.addEventListener('timeupdate',tick);
+['playing','loadedmetadata'].forEach(function(e){a.addEventListener(e,function(){lastRun=0;riMark(true);mMark()})});
+a.addEventListener('emptied',function(){if(!seqR())riClear();mMark()});
+// لما الباب يتفتح أو يتعاد رسمه، رجّع التظليل
+if(window.openRiyad){var _o=window.openRiyad;window.openRiyad=function(){var r=_o.apply(this,arguments);setTimeout(function(){curX=0;riMark(true)},700);return r}}
+if(window.riBab){var _b=window.riBab;window.riBab=function(){var r=_b.apply(this,arguments);setTimeout(function(){curX=0;riMark(true)},500);return r}}
+if(window.vRender){var _v=window.vRender;window.vRender=function(){var r=_v.apply(this,arguments);Promise.resolve(r).then(function(){curK='';mMark()});return r}}
+getT();
+})();
+</script>
 </body>
 </html>
