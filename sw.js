@@ -1,4 +1,4 @@
-const V='lq-v23',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l3-192.png','icon-l3-512.png','icon-l3-mask-192.png','icon-l3-mask-512.png','apple-touch-l3.png','favicon-l3.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
+const V='lq-v24',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l3-192.png','icon-l3-512.png','icon-l3-mask-192.png','icon-l3-mask-512.png','apple-touch-l3.png','favicon-l3.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
 // ملفات البيانات الكبيرة (رياض الصالحين والبخاري) بتتحفظ في lq-data عشان ما تتمسحش مع كل تحديث
 const DATA=/\/(riyad|riyad-t|bukhari|sharh)\.json$/;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
@@ -46,6 +46,8 @@ if(u.origin===location.origin){
 // فحص الإصدار يروح للنت مباشرة من غير أي نسخة محفوظة
 if(/version\.json$/.test(u.pathname)||u.searchParams.has('_'))return;
 const html=r.mode==='navigate'||/\/$|\.html$/.test(u.pathname),dat=DATA.test(u.pathname);
+// الملفات الكبيرة: من المحفوظ على طول، وما نحمّلهاش تاني إلا لو مش موجودة
+if(dat){e.respondWith(caches.open(DT).then(c=>c.match(key(u)).then(m=>m||fetch(r,{cache:'no-store'}).then(res=>{if(res&&res.ok)c.put(key(u),res.clone());return res}).catch(()=>c.match(key(u),{ignoreSearch:true}).then(x=>x||Response.error())))));return}
 e.respondWith(caches.open(dat?DT:V).then(c=>{
 const net=fetch(r,{cache:'no-store'}).then(res=>{if(res&&res.ok)c.put(key(u),res.clone());return res});
 const cached=()=>c.match(key(u),{ignoreSearch:true}).then(m=>m||caches.match(key(u),{ignoreSearch:true})).then(m=>m||(dat?null:c.match('index.html')));

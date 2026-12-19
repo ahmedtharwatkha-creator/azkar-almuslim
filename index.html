@@ -1618,12 +1618,12 @@ try{var r=await fetch(mSrc[k](n),{mode:'cors'});if(r.ok&&r.type!=='opaque'){awai
 }
 return false}
 function vis(){return new Promise(function(r){if(!document.hidden)return r();var f=function(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)})}
-async function w(){while(i<todo.length&&!stop&&navigator.onLine){if(document.hidden)await vis();var n=todo[i++];var ok=await one(n);if(ok){dn++;fails=0;tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%'}else{fails++;if(fails>=6){stop=true;break}}}}
-await Promise.all([w(),w(),w()]);
+async function w(){while(i<todo.length&&!stop&&navigator.onLine){if(document.hidden)await vis();await new Promise(function(r){var au=document.getElementById('au');setTimeout(r,au&&!au.paused?700:150)});var n=todo[i++];var ok=await one(n);if(ok){dn++;fails=0;tx.textContent='⬇️ تجهيز المصحف للأوفلاين '+Math.round(dn/tot*100)+'%'}else{fails++;if(fails>=6){stop=true;break}}}}
+await Promise.all([w(),w()]);
 if(dn>=tot){tx.textContent='✅ المصحف جاهز بدون إنترنت';setTimeout(function(){chip.classList.remove('show')},5000)}else chip.classList.remove('show');
 }catch(e){chip.classList.remove('show')}
 run=false}
-function go(){setTimeout(pfRun,6000)}
+function go(){setTimeout(pfRun,30000)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go);
 window.addEventListener('online',function(){stop=false;pfRun()});
 })();
@@ -1811,7 +1811,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 46 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 47 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1842,14 +1842,14 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=46;window.LQ_V=V;
+var V=47;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
  var go=function(){location.replace(location.pathname+'?_v='+n+'&t='+Date.now())};
  var t=setTimeout(go,4000);
  var a=(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}):Promise.resolve();
- var b=window.caches?caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}):Promise.resolve();
+ var b=window.caches?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return /^lq-v\d/.test(k)}).map(function(k){return caches.delete(k)}))}):Promise.resolve();
  Promise.all([a,b]).then(function(){clearTimeout(t);go()},function(){clearTimeout(t);go()});
 }
 window.lqHardUpdate=hard;
@@ -2372,11 +2372,11 @@ function inside(){return IN.some(function(i){var e=document.getElementById(i);re
 function pos(){try{return JSON.parse(localStorage.getItem('lq_mini'))||{}}catch(e){return {}}}
 function sp(k,v){pb.style.setProperty(k,v,'important')}
 function place(){var p=pos(),H=innerHeight,h=pb.offsetHeight||56,ms=document.getElementById('mushafView'),bh=document.body.classList.contains('bnhide')?16:98,y=p.y!=null?p.y*H:(ms&&ms.classList.contains('open')?H*0.62:H-h-bh);if(inside())y=H-h-(document.body.classList.contains('bnhide')?16:98);y=Math.max(70,Math.min(H-h-14,y));
- sp('top',y+'px');sp('bottom','auto');var g=p.t?'0px':'10px';pb.classList.toggle('tk',!!p.t);pb.classList.toggle('tl',p.s==='l');if(p.s==='l'){sp('left',g);sp('right','auto')}else{sp('right',g);sp('left','auto')}}
+ sp('top',y+'px');sp('bottom','auto');var g=p.t?'0px':'10px';if(pb.classList.contains('tk')!==!!p.t)pb.classList.toggle('tk',!!p.t);if(pb.classList.contains('tl')!==(p.s==='l'))pb.classList.toggle('tl',p.s==='l');if(p.s==='l'){sp('left',g);sp('right','auto')}else{sp('right',g);sp('left','auto')}}
 function setT(v,side){var p=pos();p.t=v?1:0;if(side)p.s=side;try{localStorage.setItem('lq_mini',JSON.stringify(p))}catch(_){}place()}
 window.pTuck=function(){setT(1)};window.pUntuck=function(){setT(0)};
 (function(){var t=document.createElement('button');t.className='ptk';t.type='button';t.setAttribute('aria-label','دخّل المشغّل على جنب');t.onclick=function(e){e.stopPropagation();pTuck()};pb.querySelector('.pt').appendChild(t);var g=document.createElement('button');g.className='ptg';g.type='button';g.setAttribute('aria-label','طلّع المشغّل');g.onclick=function(e){e.stopPropagation();pUntuck()};pb.querySelector('.pt').appendChild(g)})();
-function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)});pb.classList.remove('tk','tl')}
+function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)});if(pb.classList.contains('tk'))pb.classList.remove('tk');if(pb.classList.contains('tl'))pb.classList.remove('tl')}
 function upd(){var on=pb.classList.contains('show'),ins=inside(),m=on&&!exp,cm=on&&exp;
  if(m!==pb.classList.contains('mini'))pb.classList.toggle('mini',m);
  if(cm!==pb.classList.contains('canmin'))pb.classList.toggle('canmin',cm);
@@ -2609,7 +2609,7 @@ function deco(){
   if(isR(x))c.classList.add('rd');if(open[x]){open[x]=0;riSharh(x)}});
  var nav=bab.querySelector('.ri-nav');if(nav&&!bab.querySelector('.rr-pad'))nav.insertAdjacentHTML('afterend','<div class="rr-pad"></div>');
  paintPos();paintPlay();watch();
- loadS().catch(function(){})}
+ setTimeout(function(){loadS().catch(function(){})},1200)}
 function paintRead(x){var c=el('riH'+x),v=isR(x);if(c){c.classList.toggle('rd',v);var b=c.querySelector('.rhr');if(b){b.classList.toggle('on',v);b.textContent=v?'✓ قريته':'☐ قريته'}}
  var ch=document.querySelector('#rrIx .rr-chips button[data-x="'+x+'"]');if(ch)ch.classList.toggle('rd',v);
  var n=babN(),r=rng(n);if(r&&el('rrC')){var k=cnt(r[0],r[1]);el('rrC').textContent=ar(k);el('rrB').style.width=(k/(r[1]-r[0]+1)*100)+'%'}}
@@ -3000,12 +3000,13 @@ async function go(){
   upd();
   function vis(){return new Promise(function(r){if(!document.hidden)return r();var f=function(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)})}
   async function one(j){try{var r=await fetch(j.u,{mode:'cors',cache:'no-store'});if(r&&r.ok&&r.type!=='opaque'){await j.c.put(j.k,r);return true}}catch(e){}return false}
-  async function w(){while(i<jobs.length&&!stop&&navigator.onLine){if(document.hidden)await vis();var j=jobs[i++];if(await one(j)){dn++;streak=0}else{bad++;if(++streak>=12)break}upd()}}
-  await Promise.all([w(),w(),w(),w()]);
+  function nap(){var au=document.getElementById('au');return new Promise(function(r){setTimeout(r,au&&!au.paused?600:120)})}
+  async function w(){while(i<jobs.length&&!stop&&navigator.onLine){if(document.hidden)await vis();var j=jobs[i++];if(await one(j)){dn++;streak=0}else{bad++;if(++streak>=12)break}upd();await nap()}}
+  await Promise.all([w(),w()]);
   if(show){if(dn>=tot){chip('✅ البرنامج جاهز يشتغل من غير نت');setTimeout(function(){chip(null)},5000)}else{chip(stop?null:'⏸ اتجهّز '+Math.round(dn/tot*100)+'%، وهيكمّل المرة الجاية');setTimeout(function(){chip(null)},6000)}}
  }catch(e){chip(null)}
  run=false}
-function later(){setTimeout(go,9000)}
+function later(){setTimeout(go,20000)}
 if(document.readyState==='complete')later();else window.addEventListener('load',later);
 window.addEventListener('online',function(){stop=false;setTimeout(go,3000)});
 window.lqOfflineGo=function(){stop=false;go()};
