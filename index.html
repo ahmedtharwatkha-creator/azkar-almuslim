@@ -890,7 +890,7 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 <button onclick="closeShare()" style="display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:12px;font-weight:800;font-family:inherit;background:#eee;cursor:pointer">إغلاق</button>
 <div id="shSt"></div>
 </div></div>
-<div id="playerBar"><div class="pt"><button id="pPP" class="ppb" onclick="pToggle()" aria-label="تشغيل/إيقاف">⏸</button><div class="ptx"><b id="pTitle"></b><small id="pSub"></small></div><button class="ps nv" onclick="qStep(-1)" aria-label="السابقة">⏮</button><button class="ps nv" onclick="qStep(1)" aria-label="التالية">⏭</button><button class="ps pmin" onclick="pMin()" aria-label="تصغير المشغّل">⌄</button><button class="ps" onclick="stopPlay()" aria-label="إيقاف">✕</button><button class="pexp" onclick="pExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="pPg"><i id="pPgi"></i></div><div class="pctl"><button onclick="qSeek(-15)">⏪ 15</button><span id="pTm">0:00 / 0:00</span><button onclick="qSeek(15)">15 ⏩</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تلقائي</button></div><audio id="au" preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
+<div id="playerBar"><div class="pt"><button id="pPP" class="ppb" onclick="pToggle()" aria-label="تشغيل/إيقاف">▶</button><div class="ptx"><b id="pTitle"></b><small id="pSub"></small></div><button class="ps nv" onclick="qStep(-1)" aria-label="السابقة">⏮</button><button class="ps nv" onclick="qStep(1)" aria-label="التالية">⏭</button><button class="ps pmin" onclick="pMin()" aria-label="تصغير المشغّل">⌄</button><button class="ps" onclick="stopPlay()" aria-label="إيقاف">✕</button><button class="pexp" onclick="pExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="pPg"><i id="pPgi"></i></div><div class="pctl"><button onclick="qSeek(-15)">⏪ 15</button><span id="pTm">0:00 / 0:00</span><button onclick="qSeek(15)">15 ⏩</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تلقائي</button></div><audio id="au" preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
 const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
 const IKHLAS="قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ";
@@ -1811,7 +1811,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 47 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 48 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1835,6 +1835,7 @@ var a=el('au');
 function fmt(t){if(!isFinite(t))return'0:00';var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
 window.pToggle=function(){if(a.paused)a.play();else a.pause()};
 a.addEventListener('play',function(){el('pPP').textContent='⏸'});a.addEventListener('pause',function(){el('pPP').textContent='▶'});
+['playing','loadedmetadata','emptied','canplay','ended'].forEach(function(e){a.addEventListener(e,function(){var b=el('pPP');if(b)b.textContent=a.paused?'▶':'⏸'})});
 a.addEventListener('timeupdate',function(){var d=a.duration;el('pPgi').style.width=(isFinite(d)&&d?a.currentTime/d*100:0)+'%';el('pTm').textContent=fmt(a.currentTime)+' / '+fmt(d)});
 el('pPg').addEventListener('click',function(e){var r=this.getBoundingClientRect(),x=(document.dir==='rtl'||getComputedStyle(this).direction==='rtl')?(r.right-e.clientX):(e.clientX-r.left);var f=Math.max(0,Math.min(1,x/r.width));if(isFinite(a.duration))a.currentTime=f*a.duration});
 if(window.fixTop)fixTop();
@@ -1842,7 +1843,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=47;window.LQ_V=V;
+var V=48;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
