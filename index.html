@@ -1816,7 +1816,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 54 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 55 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1848,7 +1848,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=54;window.LQ_V=V;
+var V=55;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3352,6 +3352,11 @@ html body:has(#playerBar.show) header#header #pVis{display:grid}
 html body.phid header#header #pVis{background:var(--gd)!important;color:#2b2108!important}
 body.phid.pplay #pVis::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff;animation:pvb 1.4s ease-in-out infinite}
 @keyframes pvb{50%{opacity:.35}}
+#pTab{display:none;position:fixed;left:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:72;width:44px;height:44px;border:0;border-radius:0 22px 22px 0;background:var(--isl,var(--pr,#0f5132));color:#fff;font-size:19px;box-shadow:4px 6px 16px rgba(0,0,0,.3);cursor:pointer;padding:0;opacity:.92}
+body.bnhide #pTab{bottom:calc(20px + env(safe-area-inset-bottom))}
+body.phid:has(#playerBar.show) #pTab{display:block}
+body.phid.pplay #pTab::after{content:"";position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#e53935;animation:pvb 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.phid.pplay #pTab::after{animation:none}}
 @media (prefers-reduced-motion:reduce){body.phid.pplay #pVis::after{animation:none}}
 </style>
 <script id="v54js">
@@ -3397,11 +3402,12 @@ if(a){a.addEventListener('ended',function(){if(cur<0||!L||!L[cur]||(a.currentSrc
 // ===== إظهار وإخفاء المشغّل =====
 var K='lq_phid';
 function setHid(on,quiet){document.body.classList.toggle('phid',on);try{localStorage.setItem(K,on?'1':'0')}catch(e){}
- if(!quiet)toast(on?'المشغّل اتخفى والصوت بيكمل. اضغط 🎧 فوق عشان يظهر':'المشغّل ظاهر')}
+ if(!quiet)toast(on?'المشغّل اتخفى والصوت بيكمل. اضغط 🎧 على جنب الشاشة عشان يظهر':'المشغّل ظاهر')}
 try{if(localStorage.getItem(K)==='1')document.body.classList.add('phid')}catch(e){}
 var hic=document.querySelector('#header .hic');
 if(hic){var hb=document.createElement('button');hb.className='ib';hb.id='pVis';hb.type='button';hb.setAttribute('aria-label','إظهار أو إخفاء المشغّل');hb.title='إظهار / إخفاء المشغّل';hb.textContent='🎧';
  hb.onclick=function(){setHid(!document.body.classList.contains('phid'))};hic.appendChild(hb)}
+var tb=document.createElement('button');tb.id='pTab';tb.type='button';tb.textContent='🎧';tb.setAttribute('aria-label','إظهار المشغّل');tb.onclick=function(){setHid(false,true)};document.body.appendChild(tb);
 var pt=document.querySelector('#playerBar .pt');
 if(pt){var x=pt.querySelector('button[onclick^="stopPlay"]'),b=document.createElement('button');b.className='phd';b.type='button';b.textContent='إخفاء';b.setAttribute('aria-label','إخفاء المشغّل والصوت بيكمل');
  b.onclick=function(e){e.stopPropagation();setHid(true)};if(x)pt.insertBefore(b,x);else pt.appendChild(b)}
