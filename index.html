@@ -1816,7 +1816,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 53 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 54 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1848,7 +1848,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=53;window.LQ_V=V;
+var V=54;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2078,7 +2078,7 @@ function build(){
  var ni=nowIdx(),d=DATA[ni],h='';
  h+='<div class="hm-arch"><div class="hm-g">'+greet()+'</div><div class="hm-v">﴿وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾</div><small>سورة طه · ١٣٠</small></div>';
  h+='<button class="hm-card hm-now" onclick="goCat('+ni+')"><span class="ic">'+ic(d.cat)+'</span><span class="tx"><small>وقتها دلوقتي</small><b>'+nm(d.cat)+'</b><small>'+d.items.length+' '+un(d)+'</small></span><span class="go">ابدأ ◀</span></button>';
- h+='<a class="hm-card hm-tg" href="https://t.me/telawat_ahmed_tharwat" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><small>قناة تليجرام</small><b>🎙️ تلاوات أحمد ثروت</b><small>تلاوات قرآن بصوته • تابع القناة واسمع</small></span><span class="go">افتح ◀</span></a>';
+ h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><small>قناة التلاوات</small><b>🎙️ تلاوات أحمد ثروت</b><small>اسمعها هنا أو تابع القناة على تليجرام</small></span><span class="bt"><span class="go">🎧 اسمع</span><a class="tgl" href="https://t.me/telawat_ahmed_tharwat" target="_blank" rel="noopener" onclick="event.stopPropagation()">تليجرام ↗</a></span></div>';
  h+='<div class="hm-card hm-day"><div class="hd"><span>✨ ذكر اليوم</span><button onclick="hmNext()">ذكر تاني ↻</button></div><div class="zx" id="hmZx"></div><div class="zf" id="hmZf"></div><div class="za"><button onclick="hmShare()">📤 شارك</button><button onclick="hmCopy()">📋 انسخ</button><button onclick="openNoor()">📿 سبّح</button></div></div>';
  h+='<div class="hm-h">الأقسام</div><div class="hm-tiles">';
  [0,1,2,3,4,5,6,7,8].forEach(function(i){var c=DATA[i];if(!c)return;h+='<button class="hm-t'+(i===ni?' now':'')+'" onclick="goCat('+i+')"><i>'+ic(c.cat)+'</i><b>'+nm(c.cat)+'</b><small>'+c.items.length+' '+un(c)+'</small></button>'});
@@ -3323,6 +3323,91 @@ window.pGo=function(){
   if(q&&q.k&&window.openQuran){try{closeRiyad()}catch(e){}try{closeMushaf()}catch(e){}openQuran();setTimeout(function(){var r=document.querySelectorAll('#quranList .srow')[q.n-1];if(r)r.scrollIntoView({block:'center'})},120);return true}
  }catch(e){}
  return false};
+</script>
+<style id="v54css">
+.hm-tg{cursor:pointer}
+.hm-tg .bt{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
+.hm-tg .tgl{font-size:12px;font-weight:800;color:#1b7fb3;text-decoration:none;text-align:center;padding:4px 10px;border-radius:999px;border:1px solid #8fd0f0;background:rgba(255,255,255,.6)}
+html[data-th=night] .hm-tg .tgl{color:#8cc8e6;background:transparent;border-color:#1f5f82}
+#twView{position:fixed;inset:0;z-index:61;display:none;overflow:auto;padding:12px 12px 200px;background:var(--bg,#f6f1e7);color:var(--tx)}
+#twView.open{display:block}
+html[data-th=fajr] #twView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)}
+html.dk[data-th=fajr] #twView{background:linear-gradient(160deg,#0f2f33,#18203f 55%,#2c2140)!important}
+#twView .rin{max-width:760px;margin:0 auto}
+#twView .rtop{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-12px;z-index:3;padding:10px 0;background:inherit}
+#twView .rtop b{font-size:17px}
+#twView .rx{background:var(--card,#eee);color:var(--tx);border:1px solid var(--bd,#ddd);padding:8px 14px;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap}
+#twView .rbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#twView .tw-tg{display:inline-flex;align-items:center;gap:6px;background:#229ed9;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px}
+#twView .tw-list{background:var(--card,#fff);border:1px solid var(--bd,#eee);border-radius:20px;padding:2px 10px;box-shadow:var(--sh)}
+#twView .tw-list .ri-row:first-child{border-top:0}
+#twView .nm{flex:1;min-width:0;cursor:pointer;line-height:1.5}
+#twView .nm b{display:block}
+#twView .nm small{display:block;opacity:.65;font-size:12px}
+#playerBar .phd{flex:none;height:34px;padding:0 11px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:800;font-family:inherit}
+#playerBar.mini.tk .phd{display:none!important}
+body.phid #playerBar{display:none!important}
+html body header#header #pVis{display:none;position:relative}
+html body:has(#playerBar.show) header#header #pVis{display:grid}
+html body.phid header#header #pVis{background:var(--gd)!important;color:#2b2108!important}
+body.phid.pplay #pVis::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff;animation:pvb 1.4s ease-in-out infinite}
+@keyframes pvb{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){body.phid.pplay #pVis::after{animation:none}}
+</style>
+<script id="v54js">
+(function(){
+var CH='https://t.me/telawat_ahmed_tharwat',L=null,cur=-1;
+function el(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
+function dur(s){s=Math.round(+s||0);if(!s)return'';var m=Math.floor(s/60),x=s%60;return ar(m)+':'+ar((x<10?'0':'')+x)}
+var MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dt(d){var p=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return p?ar(+p[3])+' '+MO[+p[2]-1]+' '+ar(p[1]):''}
+function toast(t){try{if(window.riToast){riToast(t);return}}catch(e){}}
+// ===== قسم تلاوات أحمد ثروت =====
+var v=document.createElement('div');v.id='twView';
+v.innerHTML='<div class="rin"><div class="rtop"><span></span><b>🎙️ تلاوات أحمد ثروت</b><button class="rx" onclick="twClose()">✕ اقفل</button></div><div id="twBody"></div></div>';
+document.body.appendChild(v);
+function load(){
+ return fetch('telawat/list.json?_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+ .catch(function(){return fetch('telawat/list.json').then(function(r){if(!r.ok)throw 0;return r.json()})})
+ .then(function(j){L=(j&&Array.isArray(j.items))?j.items.filter(function(x){return x&&x.f}):[];return L},function(){L=L||[];return L})}
+function url(it){return new URL(it.f,location.href).href}
+function playing(){var a=el('au');if(!a||!L)return -1;var s=a.currentSrc||a.src;for(var i=0;i<L.length;i++)if(s===url(L[i]))return i;return -1}
+function render(){
+ var h='<div class="ri-hero"><h3 style="margin:0 0 4px">تلاوات أحمد ثروت</h3><p style="margin:0 0 10px">تلاوات من القرآن الكريم بصوته، من قناته على تليجرام. أي تلاوة جديدة بتنزل في القناة بتظهر هنا لوحدها.</p><div class="rbtns">';
+ if(L.length)h+='<button class="ri-b" onclick="twPlay(0)">▶ اسمع الأحدث</button>';
+ h+='<a class="tw-tg" href="'+CH+'" target="_blank" rel="noopener">تابع القناة على تليجرام ↗</a></div></div>';
+ if(!L.length)h+='<div class="ri-empty">التلاوات لسه بتتجهّز هنا. لحد ما تظهر، تقدر تسمعها على القناة في تليجرام.</div>';
+ else{h+='<div class="tw-list">';L.forEach(function(it,i){var m=[dt(it.d),dur(it.s)].filter(Boolean).join(' • ');
+  h+='<div class="ri-row" data-i="'+i+'"><div class="num">'+ar(L.length-i)+'</div><div class="nm" onclick="twPlay('+i+')"><b>'+esc(it.t||'تلاوة')+'</b>'+(m?'<small>'+m+'</small>':'')+'</div><button class="ri-pl" onclick="twPlay('+i+')">▶ استمع</button></div>'});h+='</div>'}
+ el('twBody').innerHTML=h;mark()}
+function mark(){var p=playing(),a=el('au'),on=a&&!a.paused;document.querySelectorAll('#twView .ri-row').forEach(function(r){var me=+r.dataset.i===p;r.classList.toggle('cur',me);var b=r.querySelector('.ri-pl');if(b)b.textContent=me&&on?'🔊 شغّال':'▶ استمع'})}
+window.twOpen=function(){v.classList.add('open');v.scrollTop=0;if(!L)el('twBody').innerHTML='<div class="ri-load">⏳ جاري تحميل التلاوات…</div>';load().then(render)};
+window.twClose=function(){v.classList.remove('open')};
+window.twPlay=function(i){if(!L||!L[i])return;cur=i;window.startPlay(url(L[i]),(L[i].t||'تلاوة')+' - أحمد ثروت',CH,null);
+ try{var ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:L[i].t||'تلاوة',artist:'أحمد ثروت',album:'لعلّك ترضى'});
+  ms.setActionHandler('nexttrack',i+1<L.length?function(){twPlay(i+1)}:null);ms.setActionHandler('previoustrack',i>0?function(){twPlay(i-1)}:null)}catch(e){}
+ mark()};
+var a=el('au');
+if(a){a.addEventListener('ended',function(){if(cur<0||!L||!L[cur]||(a.currentSrc||a.src)!==url(L[cur]))return;try{if(typeof qAutoOn==='function'&&!qAutoOn())return}catch(e){}if(cur+1<L.length)twPlay(cur+1)});
+ ['play','playing','pause','emptied','ended'].forEach(function(e){a.addEventListener(e,function(){document.body.classList.toggle('pplay',!a.paused&&!!a.getAttribute('src'));mark()})})}
+// أي شاشة تانية تتفتح تقفل قسم التلاوات
+['closeRiyad','openRiyad','openBukhari','openQuran','openMushaf','openMore','hdOpen','openNoor'].forEach(function(n){var f=window[n];if(typeof f==='function')window[n]=function(){twClose();return f.apply(this,arguments)}});
+// ===== إظهار وإخفاء المشغّل =====
+var K='lq_phid';
+function setHid(on,quiet){document.body.classList.toggle('phid',on);try{localStorage.setItem(K,on?'1':'0')}catch(e){}
+ if(!quiet)toast(on?'المشغّل اتخفى والصوت بيكمل. اضغط 🎧 فوق عشان يظهر':'المشغّل ظاهر')}
+try{if(localStorage.getItem(K)==='1')document.body.classList.add('phid')}catch(e){}
+var hic=document.querySelector('#header .hic');
+if(hic){var hb=document.createElement('button');hb.className='ib';hb.id='pVis';hb.type='button';hb.setAttribute('aria-label','إظهار أو إخفاء المشغّل');hb.title='إظهار / إخفاء المشغّل';hb.textContent='🎧';
+ hb.onclick=function(){setHid(!document.body.classList.contains('phid'))};hic.appendChild(hb)}
+var pt=document.querySelector('#playerBar .pt');
+if(pt){var x=pt.querySelector('button[onclick^="stopPlay"]'),b=document.createElement('button');b.className='phd';b.type='button';b.textContent='إخفاء';b.setAttribute('aria-label','إخفاء المشغّل والصوت بيكمل');
+ b.onclick=function(e){e.stopPropagation();setHid(true)};if(x)pt.insertBefore(b,x);else pt.appendChild(b)}
+var _sp=window.startPlay;
+if(typeof _sp==='function')window.startPlay=function(){var r=_sp.apply(this,arguments);try{if(document.body.classList.contains('phid')&&navigator.userActivation&&navigator.userActivation.isActive)setHid(false,true)}catch(e){}return r};
+})();
 </script>
 </body>
 </html>
