@@ -826,18 +826,20 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 </div>
 </div>
 
+<div id="radioView"><div class="rvh"><b>📻 إذاعة القرآن الكريم</b><button onclick="closeRadio()">✕ اقفل</button></div>
+<div class="rvw"><p>بث مباشر ٢٤ ساعة. شغّل وقفل الشاشة والصوت هيكمل.</p>
+<button class="rst" id="radEG" onclick="radPlay('eg')"><span class="fl">🇪🇬</span><span class="tx"><b>إذاعة القرآن الكريم</b><small>من القاهرة · مصر</small></span><span class="pl">▶</span></button>
+<button class="rst" id="radSA" onclick="radPlay('sa')"><span class="fl">🇸🇦</span><span class="tx"><b>إذاعة القرآن الكريم</b><small>من السعودية · الحرمين</small></span><span class="pl">▶</span></button>
+<small id="radSt">اختار إذاعة وهتشتغل على طول.</small><audio id="rad" preload="none"></audio></div></div>
 <div id="quranView">
 <div style="display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto"><b>🎧 استماع القرآن الكريم</b><button onclick="closeQuran()" style="border:0;background:#eee;padding:8px 14px;border-radius:999px;font-weight:800">✕ اقفل</button></div>
 <div style="max-width:760px;margin:0 auto">
-<p style="color:#555">اختار الشيخ، وبعدين اضغط استمع: الصوت بيشتغل على طول، وبعد ما تخلص السورة بتكمل اللي بعدها تلقائي.</p>
+<p style="color:#555">اختار الشيخ واضغط «▶ استمع»، والسور بتكمل لوحدها.</p>
 <a class="trtl" href="https://play.google.com/store/apps/details?id=com.mmmoussa.iqra" target="_blank" rel="noopener">
 <span class="trtl-ic">🎙️</span>
 <span class="trtl-tx"><b>راجع حفظك بصوتك</b><small>تطبيق «ترتيل» بيسمعك وانت بتقرأ ويصحّحلك الأخطاء. تطبيق مستقل على Google Play.</small></span>
 <span class="trtl-go">حمّل ↗</span></a>
 <button id="resBtn" class="rcb" onclick="resToggle()" style="margin:4px 0 10px"></button>
-<div class="rcbox" id="radBox"><h4>📻 إذاعة القرآن الكريم · بث مباشر</h4>
-<div class="radrow"><button id="radEG" onclick="radPlay('eg')">🇪🇬 من القاهرة</button><button id="radSA" onclick="radPlay('sa')">🇸🇦 من السعودية</button></div>
-<small id="radSt">اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.</small><audio id="rad" preload="none"></audio></div>
 <div class="rcbox" id="favBox"></div>
 <div class="rcbox"><h4>🔎 ابحث عن أي شيخ تاني وشغّل ختمته المرتلة</h4>
 <input id="rcSearch" type="search" placeholder="اكتب اسم الشيخ… مثلاً: المنشاوي، ماهر، الحذيفي" oninput="rcSearch()" autocomplete="off">
@@ -1819,7 +1821,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 56 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 57 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1851,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=56;window.LQ_V=V;
+var V=57;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2097,17 +2099,17 @@ var sp=el('stylePanel');if(sp&&pr)pr.insertAdjacentElement('afterend',sp);
 build();
 // شريط التنقل السفلي
 var bn=document.createElement('nav');bn.id='bnav';
-bn.innerHTML='<button data-t="home" onclick="goTab(\'home\')"><i>🏠</i>الرئيسية</button><button data-t="adhkar" onclick="goTab(\'adhkar\')"><i>🌿</i>الأذكار</button><button data-t="mushaf" onclick="goTab(\'mushaf\')"><i>📖</i>المصحف</button><button data-t="listen" onclick="goTab(\'listen\')"><i>🎧</i>استماع القرآن</button><button data-t="hadith" onclick="goTab(\'hadith\')"><i>📜</i>الحديث</button><button data-t="more" onclick="goTab(\'more\')"><i>✨</i>المزيد</button>';
+bn.innerHTML='<button data-t="home" onclick="goTab(\'home\')"><i>🏠</i>الرئيسية</button><button data-t="adhkar" onclick="goTab(\'adhkar\')"><i>🌿</i>الأذكار</button><button data-t="mushaf" onclick="goTab(\'mushaf\')"><i>📖</i>المصحف</button><button data-t="listen" onclick="goTab(\'listen\')"><i>🎧</i>استماع</button><button data-t="hadith" onclick="goTab(\'hadith\')"><i>📜</i>الحديث</button><button data-t="radio" onclick="goTab(\'radio\')"><i>📻</i>الإذاعة</button><button data-t="more" onclick="goTab(\'more\')"><i>✨</i>المزيد</button>';
 document.body.appendChild(bn);
 function isOn(id,c){var e=el(id);return !!e&&e.classList.contains(c)}
 function sync(){
  var q=isOn('quranView','open'),m=isOn('mushafView','open'),mo=isOn('moreSheet','show'),n=isOn('noorModal','show'),dr=isOn('drawer','show');
  document.body.classList.toggle('bnhide',m||n||dr);
  var hd=isOn('riyadView','open')||isOn('buView','open')||isOn('hdSheet','show');
- var a=mo?'more':hd?'hadith':q?'listen':m?'mushaf':(document.body.classList.contains('vhome')?'home':'adhkar');
+ var a=isOn('radioView','open')?'radio':mo?'more':hd?'hadith':q?'listen':m?'mushaf':(document.body.classList.contains('vhome')?'home':'adhkar');
  bn.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===a)});
 }
-function closeAll(){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}try{closeNoor()}catch(e){}}
+function closeAll(){try{closeRadio()}catch(e){}try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}try{closeNoor()}catch(e){}}
 window.goTab=function(t){
  if(t==='home'||t==='adhkar'){closeAll();document.body.classList.toggle('vhome',t==='home');if(t==='home')build();window.scrollTo(0,0)}
  else if(t==='mushaf'){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMore()}catch(e){}openMushaf()}
@@ -2118,7 +2120,7 @@ window.goTab=function(t){
 };
 window.bnSync=sync;
 window.goCat=function(i){setCat(i);goTab('adhkar')};
-['quranView','mushafView','moreSheet','noorModal','drawer'].forEach(function(id){var e=el(id);if(e)new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['class','style']})});
+['quranView','mushafView','moreSheet','noorModal','drawer','radioView'].forEach(function(id){var e=el(id);if(e)new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:['class','style']})});
 // البداية: الرئيسية، إلا لو الرابط بيفتح قسم معيّن
 var c=new URLSearchParams(location.search).get('c');
 var CAT={morning:1,evening:1,sleep:1,wake:1,salah:1};
@@ -3419,18 +3421,40 @@ if(typeof _sp==='function')window.startPlay=function(){var r=_sp.apply(this,argu
 })();
 </script>
 <style id="v31css">
-.radrow{display:flex;gap:8px;margin:6px 0}
-.radrow button{flex:1;padding:12px 6px;border-radius:14px;border:1px solid var(--bd);background:#fff;color:#14532d!important;font:inherit;font-weight:700;cursor:pointer}
-.radrow button.on{background:var(--pr);color:#fff!important;border-color:var(--pr)}
-#radBox h4{color:#14532d!important}
-#radSt{display:block;color:#14532d!important;opacity:.9;margin-top:4px}
+#radioView{position:fixed;inset:0;background:#f6f1e7;color:#14532d;z-index:60;display:none;overflow:auto;padding:12px 12px 190px}
+#radioView.open{display:block}
+#radioView .rvh{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto}
+#radioView .rvh button{border:0;background:#eee;color:#222;padding:8px 14px;border-radius:999px;font:800 14px Cairo,sans-serif}
+#radioView .rvw{max-width:760px;margin:0 auto}
+#radioView p{color:#555;margin:12px 0}
+#radioView .rst{display:flex;align-items:center;gap:14px;width:100%;text-align:right;border:1px solid #d9d2c1;background:#fff;color:#14532d!important;border-radius:20px;padding:16px;margin-bottom:12px;font-family:inherit;cursor:pointer}
+#radioView .rst .fl{font-size:34px}
+#radioView .rst .tx{flex:1;min-width:0}
+#radioView .rst b{display:block;font-size:17px;color:inherit}
+#radioView .rst small{display:block;font-size:13px;opacity:.75;color:inherit}
+#radioView .rst .pl{width:46px;height:46px;border-radius:50%;background:#14532d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+#radioView .rst.on{background:var(--pr);border-color:var(--pr);color:#fff!important}
+#radioView .rst.on .pl{background:#fff;color:var(--pr)}
+#radSt{display:block;color:#14532d!important;margin-top:8px;font-size:13.5px}
+html[data-th=fajr] #radioView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)}
+/* تاب الاستماع: ترتيب أهدى */
+#quranView>div:nth-of-type(2){display:flex;flex-direction:column}
+#qSheikhRow{order:1;display:grid!important;grid-template-columns:1fr 1fr;overflow:visible!important;margin:8px 0 6px!important;padding:0!important;gap:6px}
+#qSheikhRow button{padding:7px 8px!important;font-size:12.5px!important;white-space:normal!important;line-height:1.35;min-height:40px}
+#quranView .qhint{display:none!important}
+#quranView #favBox{order:0}
+#quranView .qhint,#quranView>div:nth-of-type(2)>p{order:0}
+#qTools{order:2}#qFull{order:3}#quranView .trtl{order:4}#qSearch{order:5}#quranList{order:6}
+#bnav{grid-template-columns:repeat(7,1fr)!important}
+#bnav button{font-size:9px!important;letter-spacing:-.3px}
+#bnav button i{font-size:17px!important}
 </style>
 <script id="v31js">
 (function(){
 var R={eg:{n:'إذاعة القرآن الكريم من القاهرة',u:'https://stream.radiojar.com/8s5u5tpdtwzuv'},sa:{n:'إذاعة القرآن الكريم من السعودية',u:'https://stream.radiojar.com/0tpy1h0kxtzuv'}};
 var r=document.getElementById('rad'),au=document.getElementById('au'),cur=null,tm=null,tries=0,ms=('mediaSession' in navigator)?navigator.mediaSession:null;
 function st(t){var e=document.getElementById('radSt');if(e)e.textContent=t}
-function ui(){['eg','sa'].forEach(function(k){var b=document.getElementById(k==='eg'?'radEG':'radSA');if(b)b.classList.toggle('on',cur===k&&!r.paused)})}
+function ui(){['eg','sa'].forEach(function(k){var b=document.getElementById(k==='eg'?'radEG':'radSA');if(b){var on=cur===k&&!r.paused;b.classList.toggle('on',on);var pl=b.querySelector('.pl');if(pl)pl.textContent=on?'⏹':'▶'}})}
 function meta(){if(!ms||!window.MediaMetadata||!cur)return;try{ms.metadata=new MediaMetadata({title:R[cur].n,artist:'بث مباشر · لعلّك ترضى',artwork:[{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 function handlers(){if(!ms)return;
  try{ms.setActionHandler('play',function(){radGo()})}catch(e){}
@@ -3438,7 +3462,7 @@ function handlers(){if(!ms)return;
  try{ms.setActionHandler('stop',function(){radStop()})}catch(e){}
  ['seekto','seekbackward','seekforward','previoustrack','nexttrack'].forEach(function(x){try{ms.setActionHandler(x,null)}catch(e){}})}
 function radGo(){if(!cur)return;tries=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.')})}
-function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.')}
+function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.')}
 window.radPlay=function(k){
  if(cur===k&&!r.paused){radStop();return}
  try{if(au&&!au.paused)au.pause()}catch(e){}
@@ -3452,9 +3476,16 @@ window.addEventListener('online',function(){if(cur&&!r.paused&&r.readyState<3)re
 function recover(){if(!cur)return;if(++tries>4){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.');return}
  r.src=R[cur].u;r.load();var p=r.play();if(p&&p.catch)p.catch(function(){})}
 // لو اتشغّلت تلاوة عادية، وقّف الإذاعة وارجّع أزرار قفل الشاشة للتلاوة
-if(au)au.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.');
+if(au)au.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.');
  if(ms){try{ms.setActionHandler('play',window.robustPlay||function(){au.play()})}catch(e){}try{ms.setActionHandler('pause',function(){au.pause()})}catch(e){}try{ms.setActionHandler('stop',function(){au.pause()})}catch(e){}try{ms.setActionHandler('seekto',function(d){if(d&&typeof d.seekTime==='number')au.currentTime=d.seekTime})}catch(e){}}}});
 })();
+</script>
+<script id="v32js">
+window.closeRadio=function(){var e=document.getElementById('radioView');if(e)e.classList.remove('open')};
+window.openRadio=function(){var e=document.getElementById('radioView');if(e){e.classList.add('open');window.scrollTo(0,0)}};
+(function(){var o=window.goTab;if(!o)return;window.goTab=function(t){
+ if(t==='radio'){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}openRadio();if(window.bnSync)bnSync();return}
+ closeRadio();o(t)}})();
 </script>
 </body>
 </html>
