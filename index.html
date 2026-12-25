@@ -835,6 +835,9 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 <span class="trtl-tx"><b>راجع حفظك بصوتك</b><small>تطبيق «ترتيل» بيسمعك وانت بتقرأ ويصحّحلك الأخطاء. تطبيق مستقل على Google Play.</small></span>
 <span class="trtl-go">حمّل ↗</span></a>
 <button id="resBtn" class="rcb" onclick="resToggle()" style="margin:4px 0 10px"></button>
+<div class="rcbox" id="radBox"><h4>📻 إذاعة القرآن الكريم · بث مباشر</h4>
+<div class="radrow"><button id="radEG" onclick="radPlay('eg')">🇪🇬 من القاهرة</button><button id="radSA" onclick="radPlay('sa')">🇸🇦 من السعودية</button></div>
+<small id="radSt">اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.</small><audio id="rad" preload="none"></audio></div>
 <div class="rcbox" id="favBox"></div>
 <div class="rcbox"><h4>🔎 ابحث عن أي شيخ تاني وشغّل ختمته المرتلة</h4>
 <input id="rcSearch" type="search" placeholder="اكتب اسم الشيخ… مثلاً: المنشاوي، ماهر، الحذيفي" oninput="rcSearch()" autocomplete="off">
@@ -1816,7 +1819,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 55 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 56 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1848,7 +1851,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=55;window.LQ_V=V;
+var V=56;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3413,6 +3416,44 @@ if(pt){var x=pt.querySelector('button[onclick^="stopPlay"]'),b=document.createEl
  b.onclick=function(e){e.stopPropagation();setHid(true)};if(x)pt.insertBefore(b,x);else pt.appendChild(b)}
 var _sp=window.startPlay;
 if(typeof _sp==='function')window.startPlay=function(){var r=_sp.apply(this,arguments);try{if(document.body.classList.contains('phid')&&navigator.userActivation&&navigator.userActivation.isActive)setHid(false,true)}catch(e){}return r};
+})();
+</script>
+<style id="v31css">
+.radrow{display:flex;gap:8px;margin:6px 0}
+.radrow button{flex:1;padding:12px 6px;border-radius:14px;border:1px solid var(--bd);background:#fff;color:#14532d!important;font:inherit;font-weight:700;cursor:pointer}
+.radrow button.on{background:var(--pr);color:#fff!important;border-color:var(--pr)}
+#radBox h4{color:#14532d!important}
+#radSt{display:block;color:#14532d!important;opacity:.9;margin-top:4px}
+</style>
+<script id="v31js">
+(function(){
+var R={eg:{n:'إذاعة القرآن الكريم من القاهرة',u:'https://stream.radiojar.com/8s5u5tpdtwzuv'},sa:{n:'إذاعة القرآن الكريم من السعودية',u:'https://stream.radiojar.com/0tpy1h0kxtzuv'}};
+var r=document.getElementById('rad'),au=document.getElementById('au'),cur=null,tm=null,tries=0,ms=('mediaSession' in navigator)?navigator.mediaSession:null;
+function st(t){var e=document.getElementById('radSt');if(e)e.textContent=t}
+function ui(){['eg','sa'].forEach(function(k){var b=document.getElementById(k==='eg'?'radEG':'radSA');if(b)b.classList.toggle('on',cur===k&&!r.paused)})}
+function meta(){if(!ms||!window.MediaMetadata||!cur)return;try{ms.metadata=new MediaMetadata({title:R[cur].n,artist:'بث مباشر · لعلّك ترضى',artwork:[{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+function handlers(){if(!ms)return;
+ try{ms.setActionHandler('play',function(){radGo()})}catch(e){}
+ try{ms.setActionHandler('pause',function(){r.pause()})}catch(e){}
+ try{ms.setActionHandler('stop',function(){radStop()})}catch(e){}
+ ['seekto','seekbackward','seekforward','previoustrack','nexttrack'].forEach(function(x){try{ms.setActionHandler(x,null)}catch(e){}})}
+function radGo(){if(!cur)return;tries=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.')})}
+function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.')}
+window.radPlay=function(k){
+ if(cur===k&&!r.paused){radStop();return}
+ try{if(au&&!au.paused)au.pause()}catch(e){}
+ try{var pb=document.getElementById('playerBar');if(pb)pb.classList.remove('show')}catch(e){}
+ cur=k;r.src=R[k].u;st('⏳ جاري الاتصال بـ '+R[k].n+'…');meta();handlers();ui();radGo()};
+r.addEventListener('playing',function(){if(tm){clearTimeout(tm);tm=null}tries=0;st('🔴 بث مباشر · '+(cur?R[cur].n:''));meta();handlers();if(ms)try{ms.playbackState='playing'}catch(e){}ui()});
+r.addEventListener('pause',function(){if(cur)st('⏸ متوقف مؤقتًا');if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
+['waiting','stalled'].forEach(function(e){r.addEventListener(e,function(){if(!cur||tm)return;st('⏳ جاري تحميل البث…');tm=setTimeout(function(){tm=null;if(cur&&!r.paused&&r.readyState<3)recover()},8000)})});
+r.addEventListener('error',function(){if(cur)setTimeout(recover,1500)});
+window.addEventListener('online',function(){if(cur&&!r.paused&&r.readyState<3)recover()});
+function recover(){if(!cur)return;if(++tries>4){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.');return}
+ r.src=R[cur].u;r.load();var p=r.play();if(p&&p.catch)p.catch(function(){})}
+// لو اتشغّلت تلاوة عادية، وقّف الإذاعة وارجّع أزرار قفل الشاشة للتلاوة
+if(au)au.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول، ٢٤ ساعة.');
+ if(ms){try{ms.setActionHandler('play',window.robustPlay||function(){au.play()})}catch(e){}try{ms.setActionHandler('pause',function(){au.pause()})}catch(e){}try{ms.setActionHandler('stop',function(){au.pause()})}catch(e){}try{ms.setActionHandler('seekto',function(d){if(d&&typeof d.seekTime==='number')au.currentTime=d.seekTime})}catch(e){}}}});
 })();
 </script>
 </body>
