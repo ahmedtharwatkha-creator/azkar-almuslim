@@ -1,4 +1,4 @@
-const V='lq-v24',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l3-192.png','icon-l3-512.png','icon-l3-mask-192.png','icon-l3-mask-512.png','apple-touch-l3.png','favicon-l3.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
+const V='lq-v25',PG='lq-pages',DT='lq-data',MD='lq-media',SHELL=['./','index.html','manifest.json','icon-l3-192.png','icon-l3-512.png','icon-l3-mask-192.png','icon-l3-mask-512.png','apple-touch-l3.png','favicon-l3.png','og-lq4.jpg','fonts/amiri-arabic-700-normal.woff2','fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2'];
 // ملفات البيانات الكبيرة (رياض الصالحين والبخاري) بتتحفظ في lq-data عشان ما تتمسحش مع كل تحديث
 const DATA=/\/(riyad|riyad-t|bukhari|sharh)\.json$/;
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting())));
@@ -66,4 +66,18 @@ e.respondWith((async()=>{
  catch(err){const f=await tafsirFromSurah(r.url);if(f)return f;throw err}
 })());
 }});
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
+// حديث كل يوم: كروم بيصحّي الملف ده من وقت للتاني للصفحة المتثبّتة، ولو ميعاد الحديث جه بيظهر الإشعار
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+async function hday(){
+ const c=await caches.open(DT),k=new URL('hday-state.json',self.registration.scope).href,m=await c.match(k);if(!m)return;
+ const s=await m.json(),now=new Date();if(!s.on)return;
+ const p=s.t.split(':'),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1]);if(d>now)d.setDate(d.getDate()-1);
+ const o=d.getTime();if(o<s.since||s.nd>=o||s.done===dk(d)||s.done===dk(now))return;
+ const quiet=now.getHours()<6||now.getHours()>=23,op={body:s.bo||'',icon:'icon-l3-192.png',badge:'icon-l3-192.png',tag:'lq-hday',lang:'ar',dir:'rtl',silent:quiet,actions:[{action:'play',title:'🎧 اسمع الحديث'}]};
+ if(!quiet)op.vibrate=[200,100,200];
+ await self.registration.showNotification(s.ti||'📜 حديث اليوم',op);
+ s.nd=o;await c.put(k,new Response(JSON.stringify(s),{headers:{'Content-Type':'application/json'}}));
+}
+self.addEventListener('periodicsync',e=>{if(e.tag==='lq-hday')e.waitUntil(hday())});
+self.addEventListener('notificationclick',e=>{const h=e.notification.tag==='lq-hday';e.notification.close();
+ e.waitUntil(clients.matchAll({type:'window'}).then(async l=>{if(!l.length)return clients.openWindow(h?'./?hd=1':'./');const w=await l[0].focus();if(h)(w||l[0]).postMessage({t:'hday'})}))});

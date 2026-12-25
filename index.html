@@ -122,13 +122,13 @@ header .audio-top{background:#e8c55a;color:#111}
 .srow .nm{flex:1;font-weight:800;font-size:17px}
 .srow .listen{margin:0;padding:8px 14px}
 
-#playerBar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0f5132;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
-#playerBar.show{display:block}
-#playerBar .pt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
-#playerBar .pt button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
-#playerBar audio{width:100%}
-#pErr{display:none;margin-top:6px;background:#fff3cd;color:#111;border-radius:10px;padding:8px;font-weight:700;font-size:14px;text-align:center}
-#pErr a{color:#0f5132}
+#playerBar,#hdBar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0f5132;color:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+#playerBar.show,#hdBar.show{display:block}
+#playerBar .pt,#hdBar .pt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
+#playerBar .pt button,#hdBar .pt button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+#playerBar audio,#hdBar audio{width:100%}
+#pErr,#hErr{display:none;margin-top:6px;background:#fff3cd;color:#111;border-radius:10px;padding:8px;font-weight:700;font-size:14px;text-align:center}
+#pErr a,#hErr a{color:#0f5132}
 #audioView,#quranView{padding-bottom:160px}
 button.listen{border:0;cursor:pointer;font-family:inherit}
 #mushafView{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:#f6f1e7;color:#111;--mbar:#0f5132}
@@ -366,10 +366,10 @@ body .card.ac.done p{background:linear-gradient(180deg,#f4fbf6,#e6f4ea);border-c
 .fsz b{min-width:46px;text-align:center}
 .arst{display:block;width:100%;margin-top:8px;border:1.5px dashed #1f8a5b;background:transparent;color:#0f5132;border-radius:14px;height:42px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .acnt.ok.flash{background:#fff3cd;color:#6b5400}
-#playerBar .pctl{display:none;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
-#playerBar.seq .pctl{display:flex}
-#playerBar .pctl button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;min-width:44px;height:36px;padding:0 10px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
-#playerBar .pctl button.auto.on{background:#e8c55a;color:#111}
+#playerBar .pctl,#hdBar .pctl{display:none;align-items:center;justify-content:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+#playerBar.seq .pctl,#hdBar.seq .pctl{display:flex}
+#playerBar .pctl button,#hdBar .pctl button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;min-width:44px;height:36px;padding:0 10px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+#playerBar .pctl button.auto.on,#hdBar .pctl button.auto.on{background:#e8c55a;color:#111}
 .srow.cur{border-color:#e8c55a;background:#fff8dc}
 #pfChip{position:fixed;left:10px;bottom:10px;z-index:65;background:#0f5132;color:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800;display:none;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 #pfChip.show{display:flex}
@@ -399,7 +399,7 @@ html[data-th=blue]{--pr:#14456e;--prl:#2f7ab8;--prd:#0b2a45;--gd:#f0c75e;--bg:#e
 html[data-th=violet]{--pr:#5b2c6f;--prl:#8a4aa3;--prd:#3a1a49;--gd:#e8c55a;--bg:#f3ecf7;--card:#fdfaff;--bd:#d9c5e4;--b1:#fcf8ff;--b2:#eadcf3;--tx:#1d0f26;--ok:#eadcf3;--dn:#f4eaf9;--sf:#fff}
 html[data-th=rose]{--pr:#9b2f4a;--prl:#c9506b;--prd:#661b30;--gd:#f0c75e;--bg:#fbeef1;--card:#fffafb;--bd:#ecc7d1;--b1:#fffafb;--b2:#f8dde4;--tx:#2a0d16;--ok:#f8dde4;--dn:#fdecf0;--sf:#fff}
 body{background:var(--bg)!important;color:var(--tx)!important}
-header,#playerBar,#pfChip,.vpg,#rcAll,.mstabs button.on,.mtabs button.on,.mset button.on,.rcb.on,.sheikh-row button.on,.btn-count,#mErr button,.vb button.p,.listen{background:var(--pr)!important}
+header,#playerBar,#pfChip,.vpg,#rcAll,.mstabs button.on,.mtabs button.on,.mset button.on,.rcb.on,.sheikh-row button.on,.btn-count,#mErr button,.vb button.p,.listen,#hdBar{background:var(--pr)!important}
 header{border-bottom:3px solid var(--gd)}
 #header .hn.on,#header .hmini.gold{background:var(--gd)!important;color:#111!important}
 #header .hn .hbi{color:var(--gd)}
@@ -583,7 +583,7 @@ body .card.ac .acnt:not(.ok) .cn,html.dk body .card.ac .acnt:not(.ok) .cn{font-s
 body .card.ac .acnt:not(.ok) .cn,html.dk body .card.ac .acnt:not(.ok) .cn{font-size:27px!important;font-weight:900;line-height:1.1;letter-spacing:0!important;white-space:nowrap;background:none!important;box-shadow:none!important;color:#fff!important;width:auto!important;height:auto!important}
 body .card.ac .acnt:not(.ok) .cn,html.dk body .card.ac .acnt:not(.ok) .cn{font-size:27px!important;font-weight:900;line-height:1.1;letter-spacing:0!important;white-space:nowrap;background:none!important;box-shadow:none!important;color:#fff!important;width:auto!important;height:auto!important}
 body .card.ac .acnt:not(.ok) .ct{height:auto!important;min-height:0!important;flex:none!important;width:auto!important;display:block!important;font-size:12px!important;font-weight:700;opacity:.92;margin-top:3px!important}
-#playerBar{left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:24px!important;background:var(--isl)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 28px rgba(0,0,0,.3)!important}
+#playerBar,#hdBar{left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:24px!important;background:var(--isl)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 28px rgba(0,0,0,.3)!important}
 html.dk body .card.ac .shimg,html.dk body .card.ac .arst{color:var(--gd)!important;background:var(--ok)!important;border-color:var(--bd)!important}
 html.dk body .card.ac .shimg,html.dk body .card.ac .arst{color:var(--gd)!important;background:var(--ok)!important;border-color:var(--bd)!important}
 html.dk body .card.ac .shimg,html.dk body .card.ac .arst{color:var(--gd)!important;background:var(--ok)!important;border-color:var(--bd)!important}
@@ -658,21 +658,21 @@ body .card.ac .acnt:not(.ok) .cn,html.dk body .card.ac .acnt:not(.ok) .cn{font-s
 body .card.ac .acnt:not(.ok) .ct{font-size:10.5px!important;margin-top:2px!important}
 .afin{margin-top:14px}
 /* المشغّل العائم */
-#playerBar{padding:11px 13px 10px!important}
-#playerBar .pt{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px}
-#playerBar .ppb{width:44px;height:44px;border-radius:50%;background:var(--gd)!important;color:#2b2108!important;font-size:18px;padding:0;flex:none}
-#playerBar .ptx{flex:1;min-width:0;line-height:1.35}
-#playerBar .ptx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
-#playerBar .ptx small{display:block;opacity:.7;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#playerBar .ps{width:38px;height:38px;padding:0;border-radius:50%;font-size:15px;flex:none}
-#playerBar:not(.seq) .ps.nv{display:none}
-#pPg{height:5px;border-radius:5px;background:rgba(255,255,255,.2);cursor:pointer;margin:2px 4px 8px;position:relative}
-#pPg i{display:block;height:100%;width:0;border-radius:5px;background:var(--gd)}
-#playerBar .pctl{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0;flex-wrap:nowrap}
-#playerBar .pctl button{height:30px!important;min-width:0!important;padding:0 11px!important;font-size:12px!important}
-#playerBar:not(.seq) .pctl .auto{display:none}
-#pTm{font-size:11.5px;opacity:.75;direction:ltr}
-#playerBar audio{display:none}
+#playerBar,#hdBar{padding:11px 13px 10px!important}
+#playerBar .pt,#hdBar .pt{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:14px}
+#playerBar .ppb,#hdBar .ppb{width:44px;height:44px;border-radius:50%;background:var(--gd)!important;color:#2b2108!important;font-size:18px;padding:0;flex:none}
+#playerBar .ptx,#hdBar .ptx{flex:1;min-width:0;line-height:1.35}
+#playerBar .ptx b,#hdBar .ptx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}
+#playerBar .ptx small,#hdBar .ptx small{display:block;opacity:.7;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playerBar .ps,#hdBar .ps{width:38px;height:38px;padding:0;border-radius:50%;font-size:15px;flex:none}
+#playerBar:not(.seq) .ps.nv,#hdBar:not(.seq) .ps.nv{display:none}
+#pPg,#hPg{height:5px;border-radius:5px;background:rgba(255,255,255,.2);cursor:pointer;margin:2px 4px 8px;position:relative}
+#pPg i,#hPg i{display:block;height:100%;width:0;border-radius:5px;background:var(--gd)}
+#playerBar .pctl,#hdBar .pctl{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0;flex-wrap:nowrap}
+#playerBar .pctl button,#hdBar .pctl button{height:30px!important;min-width:0!important;padding:0 11px!important;font-size:12px!important}
+#playerBar:not(.seq) .pctl .auto,#hdBar:not(.seq) .pctl .auto{display:none}
+#pTm,#hTm{font-size:11.5px;opacity:.75;direction:ltr}
+#playerBar audio,#hdBar audio{display:none}
 .amini{justify-content:center!important;margin:4px 0 4px}
 .aact{justify-content:center!important;margin-top:2px}
 .amini .mi{width:50px;height:50px}
@@ -761,7 +761,7 @@ html[data-th=night] .hm-tg{background:linear-gradient(135deg,#10283a,#0d2232)!im
 #bnav button i{font-style:normal;font-size:20px;line-height:1.2}
 #bnav button.on{opacity:1;background:rgba(255,255,255,.14);color:var(--gd)}
 body.bnhide #bnav{display:none}
-body:not(.bnhide) #playerBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+body:not(.bnhide) #playerBar,body:not(.bnhide) #hdBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #quranView{padding-bottom:190px!important}
 #hmToast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:9px 16px;border-radius:999px;font:700 13px Cairo,sans-serif;z-index:9000;display:none}
 </style>
@@ -900,6 +900,7 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 <button onclick="closeShare()" style="display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:12px;font-weight:800;font-family:inherit;background:#eee;cursor:pointer">إغلاق</button>
 <div id="shSt"></div>
 </div></div>
+<div id="hdBar" class="seq"><div class="pt"><button id="hPP" class="ppb" onclick="hToggle()" aria-label="تشغيل/إيقاف الحديث">▶</button><div class="ptx"><b id="hTitle"></b><small id="hSub"></small></div><button class="ps nv" onclick="hStep(-1)" aria-label="السابق">⏮</button><button class="ps nv" onclick="hStep(1)" aria-label="التالي">⏭</button><button class="ps pmin" onclick="hMin()" aria-label="تصغير المشغّل">⌄</button><button class="phd" type="button" onclick="event.stopPropagation();lqHid(true)" aria-label="إخفاء المشغّل والصوت بيكمل">إخفاء</button><button class="ps" onclick="hStop()" aria-label="إيقاف">✕</button><button class="pexp" onclick="hExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="hPg"><i id="hPgi"></i></div><div class="pctl"><button onclick="hSeek(-15)">⏪ 15</button><span id="hTm">0:00 / 0:00</span><button onclick="hSeek(15)">15 ⏩</button><button class="auto on" id="hAuto" onclick="hToggleAuto()">🔁 تلقائي</button></div><audio id="auh" preload="none"></audio><div id="hErr">الصوت ما اتحملش هنا. <a id="hFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <div id="playerBar"><div class="pt"><button id="pPP" class="ppb" onclick="pToggle()" aria-label="تشغيل/إيقاف">▶</button><div class="ptx"><b id="pTitle"></b><small id="pSub"></small></div><button class="ps nv" onclick="qStep(-1)" aria-label="السابقة">⏮</button><button class="ps nv" onclick="qStep(1)" aria-label="التالية">⏭</button><button class="ps pmin" onclick="pMin()" aria-label="تصغير المشغّل">⌄</button><button class="ps" onclick="stopPlay()" aria-label="إيقاف">✕</button><button class="pexp" onclick="pExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="pPg"><i id="pPgi"></i></div><div class="pctl"><button onclick="qSeek(-15)">⏪ 15</button><span id="pTm">0:00 / 0:00</span><button onclick="qSeek(15)">15 ⏩</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تلقائي</button></div><audio id="au" preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
 const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
@@ -1492,7 +1493,6 @@ function qToggleAuto(){try{localStorage.setItem('lq_auto',qAutoOn()?'0':'1')}cat
 function qSeek(d){const a=document.getElementById('au');if(!a.src)return;a.currentTime=Math.max(0,Math.min(isFinite(a.duration)?a.duration:1e9,a.currentTime+d))}
 function qStep(d){
 if(!curSeq)return;
-if(curSeq.r){riPlay(curSeq.n+d);return}
 if(curSeq.c){const c=curSeq.c,av=c.av;let t=d>0?av.find(x=>x>curSeq.n):[...av].reverse().find(x=>x<curSeq.n);if(t)rcPlay(c,t);return}
 const n=curSeq.n+d;if(n>=1&&n<=114)playSurah(curSeq.k,n,true)}
 function qMeta(t){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم'});
@@ -1519,22 +1519,22 @@ if(n) playSurah(k,n,false);
 function stopPlay(){const a=document.getElementById('au'); a.pause(); a.removeAttribute('src'); a.load(); curSeq=null; document.getElementById('playerBar').classList.remove('show','seq');if(document.getElementById('quranList'))renderQuranList()}
 (function(){
 const a=document.getElementById('au');
-a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.r){if(curSeq.n<373)riPlay(curSeq.n+1)} else if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
+a.addEventListener('ended',()=>{ if(!qAutoOn())return; if(curSeq&&curSeq.c)rcNext(); else if(curSeq && curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) });
 a.addEventListener('error',()=>{ if(a.getAttribute('src')) document.getElementById('pErr').style.display='block' });
 // تشغيل في الخلفية: حالة الجلسة + أزرار الإشعار + استكمال لو الانتقال اتأخر وأنا خارج
 const ms=()=>('mediaSession' in navigator)?navigator.mediaSession:null;
 a.preload='auto';
-['play','playing'].forEach(e=>a.addEventListener(e,()=>{const m=ms();if(m)m.playbackState='playing'}));
-a.addEventListener('pause',()=>{const m=ms();if(m&&!a.ended)m.playbackState='paused'});
+['play','playing'].forEach(e=>a.addEventListener(e,()=>{const m=ms();if(m&&window.lqCh!=='h')m.playbackState='playing'}));
+a.addEventListener('pause',()=>{const m=ms();if(m&&!a.ended&&window.lqCh!=='h')m.playbackState='paused'});
 try{const m=ms();if(m){m.setActionHandler('play',()=>a.play());m.setActionHandler('pause',()=>a.pause());m.setActionHandler('stop',()=>a.pause())}}catch(e){}
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState!=='visible'||!curSeq||!qAutoOn())return;
- if(a.ended){ if(curSeq.r){if(curSeq.n<373)riPlay(curSeq.n+1)} else if(curSeq.c)rcNext(); else if(curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) }
+ if(a.ended){ if(curSeq.c)rcNext(); else if(curSeq.n<114) playSurah(curSeq.k,curSeq.n+1,true) }
 });
 // بعد ما السورة تقرب تخلص حمّل اللي بعدها مسبقاً عشان الانتقال يبقى فوري حتى والشاشة مقفولة
 let pre=null,preFor='';
 a.addEventListener('timeupdate',()=>{
- if(!curSeq||curSeq.c||curSeq.r||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
+ if(!curSeq||curSeq.c||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=114)return;
  const u=directSurah(curSeq.k,curSeq.n+1);if(preFor===u)return;preFor=u;
  try{if(pre){pre.removeAttribute('src');pre.load()}pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u;pre.load()}catch(e){}
 });
@@ -1821,7 +1821,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 57 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 58 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1853,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=57;window.LQ_V=V;
+var V=58;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -1866,7 +1866,7 @@ function hard(n){
 window.lqHardUpdate=hard;
 function chk(){
  if(!navigator.onLine)return;
- var au=document.getElementById('au');if(au&&!au.paused)return;
+ var au=document.getElementById('au'),ah=document.getElementById('auh');if((au&&!au.paused)||(ah&&!ah.paused)||window.lqHdOpen)return;
  fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!(j.v>V))return;
   // منع التكرار: محاولة واحدة لنفس الإصدار كل دقيقة ونص
@@ -1926,7 +1926,7 @@ favUi();
 var a=document.getElementById('au'),K='lq_np',busy=false,lastW=0;
 function on(){try{return localStorage.getItem('lq_resume')!=='0'}catch(e){return true}}
 function save(t){if(busy||!curSeq||!a.getAttribute('src'))return;
- try{var o={n:curSeq.n,t:t!=null?t:(a.currentTime||0)};if(curSeq.r)o.r=1;else if(curSeq.c)o.c={srv:curSeq.c.srv,av:curSeq.c.av,nm:curSeq.c.nm};else o.k=curSeq.k;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ try{var o={n:curSeq.n,t:t!=null?t:(a.currentTime||0)};if(curSeq.c)o.c={srv:curSeq.c.srv,av:curSeq.c.av,nm:curSeq.c.nm};else o.k=curSeq.k;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 var _sp=window.startPlay;window.startPlay=function(){_sp.apply(this,arguments);save(0)};
 var _st=window.stopPlay;window.stopPlay=function(){try{localStorage.removeItem(K)}catch(e){}_st.apply(this,arguments)};
 a.addEventListener('timeupdate',function(){var n=Date.now();if(n-lastW>2500){lastW=n;save()}});
@@ -1937,16 +1937,17 @@ window.resUi=function(){var b=document.getElementById('resBtn');if(b){b.classLis
 window.resToggle=function(){try{localStorage.setItem('lq_resume',on()?'0':'1')}catch(e){}resUi()};
 function restore(){
  if(!on())return;var o;try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){o=null}
- if(!o||!o.n||o.stopped)return;
- busy=true;var t=o.t||0,done=false;
+ if(!o||!o.n||o.stopped||o.r||window.lqHdOpen)return;
+ var _h=document.getElementById('auh');if(_h&&!_h.paused)return;
+ window.lqRst=1;busy=true;var t=o.t||0,done=false;
  var f=function(){a.removeEventListener('loadedmetadata',f);try{if(t>1)a.currentTime=Math.max(0,t-2)}catch(e){}busy=false;save()};
  a.addEventListener('loadedmetadata',f);
  setTimeout(function(){busy=false},6000);
- if(o.r&&window.riPlay)riPlay(o.n);else if(o.c)rcPlay(o.c,o.n);else if(o.k&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true);else{busy=false;return}
+ if(o.c)rcPlay(o.c,o.n);else if(o.k&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true);else{busy=false;window.lqRst=0;return}
  // v52: يرجع واقف مؤقتًا عند نفس المكان، ومايشتغلش إلا لما يضغط تشغيل
  var hold=function(){a.pause()};a.addEventListener('play',hold);a.addEventListener('playing',hold);
  try{a.pause()}catch(e){}
- setTimeout(function(){a.removeEventListener('play',hold);a.removeEventListener('playing',hold);try{a.pause()}catch(e){};var b=document.getElementById('pPP');if(b)b.textContent='▶'},2500);
+ setTimeout(function(){window.lqRst=0;a.removeEventListener('play',hold);a.removeEventListener('playing',hold);try{a.pause()}catch(e){};var b=document.getElementById('pPP');if(b)b.textContent='▶'},2500);
 }
 resUi();
 setTimeout(restore,400);
@@ -1959,11 +1960,11 @@ var a=document.getElementById('au'),ms=('mediaSession' in navigator)?navigator.m
 var lastT=0,lastU='',tries=0,loading=false,tm=null,eTm=null,pend=null;
 var art=[{src:'icon-l3-192.png',sizes:'192x192',type:'image/png'},{src:'icon-l3-512.png',sizes:'512x512',type:'image/png'}];
 function cur(){return a.getAttribute('src')?(a.currentSrc||a.src):''}
-function stt(s){try{if(ms)ms.playbackState=s}catch(e){}}
+function stt(s){if(window.lqCh==='h')return;try{if(ms)ms.playbackState=s}catch(e){}}
 function sh(n,f){try{if(ms)ms.setActionHandler(n,f)}catch(e){}}
 function clr(){if(tm){clearTimeout(tm);tm=null}}
 function drop(){if(pend){a.removeEventListener('loadedmetadata',pend);pend=null}}
-function pos(){try{if(ms&&ms.setPositionState&&isFinite(a.duration)&&a.duration>0)ms.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.max(0,Math.min(a.currentTime||0,a.duration))})}catch(e){}}
+function pos(){if(window.lqCh==='h')return;try{if(ms&&ms.setPositionState&&isFinite(a.duration)&&a.duration>0)ms.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.max(0,Math.min(a.currentTime||0,a.duration))})}catch(e){}}
 a.addEventListener('timeupdate',function(){if(a.currentTime>0&&!loading&&!a.seeking){lastT=a.currentTime;lastU=cur()||lastU}});
 ['loadedmetadata','durationchange','play','pause','seeked','ratechange'].forEach(function(e){a.addEventListener(e,pos)});
 a.addEventListener('timeupdate',(function(){var n=0;return function(){var t=Date.now();if(t-n>4000){n=t;pos()}}})());
@@ -2008,7 +2009,7 @@ sh('seekto',function(d){if(d&&typeof d.seekTime==='number'){if(d.fastSeek&&a.fas
 // بيانات شاشة القفل + أزرار السابق/التالي (بتتظبط مع كل سورة)
 window.qMeta=function(t){
  if(!ms)return;
- try{ms.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:curSeq&&curSeq.r?'رياض الصالحين':'القرآن الكريم',artwork:art})}catch(e){}
+ try{ms.metadata=new MediaMetadata({title:t,artist:'لعلّك ترضى',album:'القرآن الكريم',artwork:art})}catch(e){}
  sh('nexttrack',curSeq?function(){qStep(1)}:null);
  sh('previoustrack',curSeq?function(){qStep(-1)}:null);
  sh('seekforward',function(){qSeek(15)});
@@ -2181,6 +2182,131 @@ html[data-th=fajr] #riyadView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)
 <div class="rtop"><button class="rx" id="riBack" onclick="riHome()" style="visibility:hidden">→ الفهرس</button><b>📜 رياض الصالحين</b><button class="rx" onclick="closeRiyad()">✕ اقفل</button></div>
 <div id="riBody"><div class="ri-load">⏳ جاري تحميل الكتاب…</div></div>
 </div></div>
+<style id="v58css">
+body.hbar #playerBar{display:none!important}
+body:not(.hbar) #hdBar{display:none!important}
+#hdOpenAsk{position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px}
+#hdOpenAsk.show{display:flex}
+#hdOpenAsk .bx{background:var(--card,#fffdf8);color:var(--tx,#14110a);border-radius:24px;padding:20px;max-width:380px;width:100%;text-align:center;line-height:1.7}
+#hdOpenAsk .bx b{display:block;font-size:18px}
+#hdOpenAsk .bx small{display:block;opacity:.75;font-size:13px;margin-bottom:12px}
+#hdOpenAsk button{display:block;width:100%;border:0;border-radius:16px;padding:14px;font:800 16px Cairo,sans-serif;background:var(--pr,#0f5132);color:#fff;cursor:pointer}
+#hdOpenAsk button.x{background:transparent;color:inherit;font-size:13.5px;padding:10px;margin-top:4px;opacity:.75}
+#hdDay .dr{display:flex;gap:8px;margin-top:10px}
+#hdDay .dr label{flex:1;min-width:0;font-size:12px;font-weight:700;opacity:.9}
+#hdDay .dr input{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid var(--bd,#ddd);background:var(--card,#fff);color:var(--tx,#222);border-radius:12px;padding:9px 10px;font:700 16px Cairo,sans-serif;color-scheme:light}
+html.dk #hdDay .dr input,html[data-th=night] #hdDay .dr input{color-scheme:dark}
+#hdDay .st{font-size:12.5px;line-height:1.7;margin-top:9px;opacity:.85}
+#hdDay .cal{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:800;color:inherit;border:1px solid var(--bd,#ddd);border-radius:14px;padding:9px 6px;text-decoration:none}
+</style>
+<script id="v58js">
+// ===== v58: مشغّل الحديث مستقل تمامًا عن مشغّل القرآن: عنصر صوت وشريط ومكان وقوف وتلقائي لوحده =====
+(function(){
+function el(i){return document.getElementById(i)}
+var q=el('au'),h=el('auh'),pb=el('playerBar'),hb=el('hdBar'),ms=('mediaSession' in navigator)?navigator.mediaSession:null;
+var KP='lq_hpos',KN='lq_hnp',KH=373,skip=false,lastW=0,tries=0,tm=null,eTm=null,busy=false,lastT=0,qMd=null,rel=null;
+var art=[{src:'icon-l3-192.png',sizes:'192x192',type:'image/png'},{src:'icon-l3-512.png',sizes:'512x512',type:'image/png'}];
+function J(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function W(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function sh(n,f){try{if(ms)ms.setActionHandler(n,f)}catch(e){}}
+function fm(t){if(!isFinite(t))return'0:00';t=Math.floor(t||0);var x=t%60;return Math.floor(t/60)+':'+(x<10?'0':'')+x}
+window.curH=null;
+window.lqCh=(function(){try{return localStorage.getItem('lq_ch')==='h'?'h':'q'}catch(e){return'q'}})();
+function setCh(c){window.lqCh=c;try{localStorage.setItem('lq_ch',c)}catch(e){}}
+// نقل أماكن الوقوف القديمة: اللي كان محفوظ للحديث مع القرآن يروح لمكانه الجديد
+(function(){var o=J('lq_np'),T=J('lq_npt');if(o&&o.r){if(!J(KN))W(KN,{n:o.n,ti:(T&&T.ti)||'رياض الصالحين',su:(T&&T.su)||''});W('lq_np',null);W('lq_npt',null);setCh('h')}
+ var P=J('lq_pos'),H=J(KP)||{},ch=false;if(P){Object.keys(P).forEach(function(k){if(/^r\d+$/.test(k)){H[k.slice(1)]=P[k];delete P[k];ch=true}});if(ch){W('lq_pos',P);W(KP,H)}}})();
+// ---- أنهي شريط يظهر: اللي شغّال، ولو الاتنين واقفين يبقى بتاع القسم المفتوح ----
+function op(i,c){var e=el(i);return !!e&&e.classList.contains(c||'open')}
+function vis(){var qs=pb.classList.contains('show'),hs=hb.classList.contains('show'),H;
+ if(!qs||!hs)H=hs;else if(!q.paused)H=false;else if(!h.paused)H=true;
+ else if(op('riyadView')||op('buView'))H=true;else if(op('quranView')||op('mushafView')||op('audioView')||op('twView')||op('fSheet','show'))H=false;else H=window.lqCh==='h';
+ document.body.classList.toggle('pplay',(!q.paused&&!!q.getAttribute('src'))||(!h.paused&&!!h.getAttribute('src')));
+ if(document.body.classList.contains('hbar')===H)return;document.body.classList.toggle('hbar',H);
+ if(window.pUpd)pUpd();if(window.hUpd)hUpd();if(window.resCard)resCard()}
+window.lqVis=vis;
+new MutationObserver(vis).observe(pb,{attributes:true,attributeFilter:['class']});
+new MutationObserver(vis).observe(hb,{attributes:true,attributeFilter:['class']});
+window.addEventListener('load',function(){['riyadView','buView','quranView','mushafView','audioView','twView'].forEach(function(i){var e=el(i);if(e)new MutationObserver(vis).observe(e,{attributes:true,attributeFilter:['class']})});vis()});
+// ---- شاشة القفل ----
+function meta(){if(!ms)return;try{ms.metadata=new MediaMetadata({title:el('hTitle').textContent,artist:el('hSub').textContent||'رياض الصالحين',album:'رياض الصالحين',artwork:art})}catch(e){}
+ ['play','pause','stop'].forEach(function(n){sh(n,null)});
+ sh('nexttrack',function(){hStep(1)});sh('previoustrack',function(){hStep(-1)});sh('seekforward',function(){hSeek(15)});sh('seekbackward',function(){hSeek(-15)});
+ sh('seekto',function(d){if(d&&typeof d.seekTime==='number')h.currentTime=d.seekTime})}
+window.hMeta=meta;
+function pos(){if(window.lqCh!=='h')return;try{if(ms&&ms.setPositionState&&isFinite(h.duration)&&h.duration>0)ms.setPositionState({duration:h.duration,playbackRate:1,position:Math.max(0,Math.min(h.currentTime||0,h.duration))})}catch(e){}}
+function takeH(){if(window.lqCh!=='h'&&ms)qMd=ms.metadata;if(!q.paused)q.pause();setCh('h')}
+function takeQ(){if(!h.paused)h.pause();setCh('q')}
+q.addEventListener('play',function(){if(window.lqRst)return;var was=window.lqCh;takeQ();
+ if(was==='h'&&ms){['play','pause','stop'].forEach(function(n){sh(n,null)});try{if(window.qMeta)qMeta(el('pTitle').textContent);if(qMd)ms.metadata=qMd}catch(e){}
+  sh('seekto',function(d){if(d&&typeof d.seekTime==='number')q.currentTime=d.seekTime})}
+ vis()});
+['pause','emptied','playing'].forEach(function(e){q.addEventListener(e,vis)});
+var _sp=window.startPlay;window.startPlay=function(){if(!window.lqRst){takeQ();qMd=null}return _sp.apply(this,arguments)};
+// ---- المكان المحفوظ لكل باب ----
+function inSeg(){return !!(window.riSegX&&riSegX())}
+function savePos(){if(!window.curH||skip||inSeg()||!h.getAttribute('src'))return;var t=h.currentTime||0,d=isFinite(h.duration)?h.duration:0,P=J(KP)||{},k=curH.n;
+ if(t<15||(d&&d-t<20))delete P[k];else P[k]={t:Math.round(t),ts:Date.now()};
+ var ks=Object.keys(P);if(ks.length>60){ks.sort(function(x,y){return P[x].ts-P[y].ts});ks.slice(0,ks.length-60).forEach(function(z){delete P[z]})}W(KP,P)}
+function saveNp(){if(!window.curH)return;var o={n:curH.n,ti:el('hTitle').textContent,su:el('hSub').textContent};if(inSeg())o.x=riSegX();W(KN,o)}
+window.hSaveNp=saveNp;
+function tip(t,btn,fn){var x=el('resTip');if(!x){x=document.createElement('div');x.id='resTip';document.body.appendChild(x)}
+ x.innerHTML='<span></span><button></button>';x.firstChild.textContent=t;x.lastChild.textContent=btn;x.lastChild.onclick=function(){fn();x.style.display='none'};
+ x.style.display='flex';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},6000)}
+function tryPlay(){var p;try{p=h.play()}catch(e){}if(p&&p.catch)p.catch(function(e){var n=e&&e.name;if(n==='NotAllowedError'){if(window.hBlocked)hBlocked();return}if(n==='AbortError')return;recover()})}
+// ---- التشغيل ----
+window.hStart=function(url,title,fb,n){
+ savePos();var again=window.curH&&curH.n===n&&!!h.getAttribute('src')&&hb.classList.contains('show');
+ takeH();tries=0;busy=false;lastT=0;clearTimeout(tm);clearTimeout(eTm);eTm=null;skip=true;window.curH={n:n};
+ var p=title.split(' - ');el('hTitle').textContent=p[0];el('hSub').textContent=p.slice(1).join(' - ');el('hErr').style.display='none';el('hFb').href=fb;
+ hb.classList.add('show');autoUi();h.preload='auto';h.src=url;meta();tryPlay();
+ var P=J(KP)||{},s=P[n];if(again&&s&&!window.lqNoRes){delete P[n];W(KP,P);s=null}
+ if(s&&s.t>=15&&!window.lqNoRes){var go=function(){h.removeEventListener('loadedmetadata',go);skip=false;if(!window.curH||curH.n!==n)return;var t=Math.max(0,s.t-3);if(isFinite(h.duration)&&t>h.duration-10)return;try{h.currentTime=t}catch(e){}
+   tip('📍 كمّلتلك من حيث وقفت عند '+fm(s.t),'من الأول',function(){try{h.currentTime=0}catch(e){}})};h.addEventListener('loadedmetadata',go);setTimeout(function(){skip=false},8000)}
+ else skip=false;
+ saveNp();vis();
+ try{if(document.body.classList.contains('phid')&&navigator.userActivation&&navigator.userActivation.isActive&&window.lqHid)lqHid(false,true)}catch(e){}};
+window.hStop=function(){savePos();W(KN,null);h.pause();h.removeAttribute('src');h.load();window.curH=null;hb.classList.remove('show');vis()};
+window.hToggle=function(){if(!h.getAttribute('src')){var o=J(KN);if(!o||!window.riPlay)return;if(o.x)riHad(o.x);else riLoad().then(function(){riPlay(o.n)}).catch(function(){});return}
+ if(!h.paused){h.pause();return}if(h.error||h.networkState===3){tries=0;recover();return}tryPlay()};
+window.hSeek=function(d){if(h.getAttribute('src'))h.currentTime=Math.max(0,Math.min(isFinite(h.duration)?h.duration:1e9,h.currentTime+d))};
+window.hStep=function(d){var x=window.riSegX?riSegX():0;if(x){x+=d;if(x>=1&&x<=1896)riHad(x);return}
+ var o=window.curH||J(KN);if(!o)return;var n=o.n+d;if(n>=1&&n<=KH)riLoad().then(function(){riPlay(n)}).catch(function(){})};
+window.hAutoOn=function(){try{return localStorage.getItem('lq_hauto')!=='0'}catch(e){return true}};
+function autoUi(){var b=el('hAuto'),o=hAutoOn();b.classList.toggle('on',o);b.textContent=o?'🔁 تلقائي':'⏸ تلقائي'}
+window.hToggleAuto=function(){try{localStorage.setItem('lq_hauto',hAutoOn()?'0':'1')}catch(e){}autoUi()};
+function next(){if(window.curH&&hAutoOn()&&!inSeg()&&curH.n<KH)riPlay(curH.n+1)}
+h.addEventListener('ended',function(){if(window.curH&&!inSeg()){var P=J(KP)||{};delete P[curH.n];W(KP,P)}next()});
+// ---- شكل الشريط ----
+function btn(){el('hPP').textContent=h.paused?'▶':'⏸'}
+['play','pause','playing','emptied','ended','loadedmetadata'].forEach(function(e){h.addEventListener(e,function(){btn();vis()})});
+h.addEventListener('play',function(){takeH();meta();hold();vis()});
+h.addEventListener('playing',function(){tries=0;clearTimeout(tm);el('hErr').style.display='none';if(ms)try{ms.playbackState='playing'}catch(e){}pos()});
+h.addEventListener('pause',function(){clearTimeout(tm);savePos();if(ms&&window.lqCh==='h'&&!h.ended&&!busy)try{ms.playbackState='paused'}catch(e){}});
+['durationchange','seeked'].forEach(function(e){h.addEventListener(e,pos)});
+h.addEventListener('timeupdate',function(){var d=h.duration,g=window.riSegInfo?riSegInfo():null,s=0,c=h.currentTime;if(c>0&&!busy&&!h.seeking)lastT=c;
+ if(g&&g.e<1e8&&c>=g.s-1){s=g.s;d=g.e-g.s;c=Math.max(0,c-s)}
+ el('hPgi').style.width=(isFinite(d)&&d?Math.min(1,c/d)*100:0)+'%';el('hTm').textContent=fm(c)+' / '+fm(d);
+ var n=Date.now();if(n-lastW>3000){lastW=n;savePos();pos()}});
+el('hPg').addEventListener('click',function(e){var r=this.getBoundingClientRect(),x=getComputedStyle(this).direction==='rtl'?r.right-e.clientX:e.clientX-r.left,f=Math.max(0,Math.min(1,x/r.width)),g=window.riSegInfo?riSegInfo():null;
+ if(g&&g.e<1e8)h.currentTime=g.s+f*(g.e-g.s-1);else if(isFinite(h.duration))h.currentTime=f*h.duration});
+// ---- استرجاع الصوت لو النت قطع ----
+function recover(){if(!h.getAttribute('src')||busy||h.ended)return;if(++tries>6){el('hErr').style.display='block';if(window.hExp)hExp();return}
+ var t=lastT,u=h.currentSrc||h.src;busy=true;var go=function(){h.removeEventListener('loadedmetadata',go);busy=false;if(t>1)try{h.currentTime=t}catch(e){}};
+ h.addEventListener('loadedmetadata',go);h.src=u;h.load();tryPlay()}
+h.addEventListener('error',function(){if(!h.getAttribute('src'))return;busy=false;if(navigator.onLine===false){el('hErr').style.display='block';return}if(eTm)return;eTm=setTimeout(function(){eTm=null;recover()},tries?1500:50)});
+h.addEventListener('waiting',function(){clearTimeout(tm);tm=setTimeout(function(){if(!h.paused&&h.readyState<3)recover()},10000)});
+h.addEventListener('stalled',function(){if(!h.paused&&h.readyState<3&&h.currentTime>0)recover()});
+window.addEventListener('online',function(){if(h.getAttribute('src')&&(h.error||(!h.paused&&h.readyState<3))){tries=0;recover()}});
+function hold(){if(rel||!navigator.locks||!navigator.locks.request)return;try{navigator.locks.request('lq-audio-h',{mode:'shared'},function(){return new Promise(function(r){rel=r})}).catch(function(){rel=null})}catch(e){}}
+h.addEventListener('emptied',function(){if(rel&&!h.getAttribute('src')){var r=rel;rel=null;r()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)savePos();else if(h.ended)next()});
+addEventListener('pagehide',savePos);
+// ---- عند الفتح: شريط الحديث يرجع واقف عند آخر حاجة، من غير ما يحمّل صوت ----
+(function(){var o=J(KN),on=true;try{on=localStorage.getItem('lq_resume')!=='0'}catch(e){}if(!o||!o.n||!on)return;el('hTitle').textContent=o.ti||'رياض الصالحين';el('hSub').textContent=o.su||'';hb.classList.add('show');autoUi()})();
+vis();
+})();
+</script>
 <script id="v33js">
 (function(){
 var RD=null,ld=null,view='home',curB=0,openK={},q='';
@@ -2199,12 +2325,12 @@ function load(){
  if(!ld)ld=fetch('riyad.json?v='+(window.LQ_V||1)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){RD=d;return d}).catch(function(e){ld=null;throw e});
  return ld}
 function last(){try{return parseInt(localStorage.getItem('lq_ri'))||0}catch(e){return 0}}
-function playing(){return curSeq&&curSeq.r?curSeq.n:0}
+function playing(){return window.curH?curH.n:0}
 // ===== التشغيل =====
 window.riPlay=function(n){
  if(n<1||n>KH)return;
  try{localStorage.setItem('lq_ri',n)}catch(e){}
- startPlay(url(n),(n===KH?'خاتمة رياض الصالحين':'رياض الصالحين '+n+': '+bt(n).replace(/^باب\s*/,'باب '))+' - '+READER,AU2+p4(n)+'.mp3',{r:1,n:n});
+ hStart(url(n),(n===KH?'خاتمة رياض الصالحين':'رياض الصالحين '+n+': '+bt(n).replace(/^باب\s*/,'باب '))+' - '+READER,AU2+p4(n)+'.mp3',n);
  mark()};
 function mark(){var p=playing();document.querySelectorAll('#riyadView .ri-row').forEach(function(r){r.classList.toggle('cur',+r.dataset.n===p)});var b=el('riPB');if(b)b.textContent=p===curB?'🔊 شغّال دلوقتي… اضغط تاني من الأول':'▶ استمع للباب بصوت '+READER}
 // ===== الشاشات =====
@@ -2318,12 +2444,12 @@ window.openRiyad=function(n,hx){
  if(!RD)el('riBody').innerHTML='<div class="ri-load">⏳ جاري تحميل الكتاب…</div>';
  load().then(function(){if(n)riBab(n,hx);else if(view==='bab'&&curB)riBab(curB);else home()}).catch(fail)};
 window.closeRiyad=function(){el('riyadView').classList.remove('open');document.body.classList.remove('rionly')};
-var a=el('au');['play','pause','emptied','playing'].forEach(function(e){a.addEventListener(e,function(){if(el('riyadView').classList.contains('open'))mark()})});
+var a=el('auh');['play','pause','emptied','playing'].forEach(function(e){a.addEventListener(e,function(){if(el('riyadView').classList.contains('open'))mark()})});
 // سماع متتابع: بعد ما الباب يخلص يبدأ اللي بعده، وتحميل مسبق للباب الجاي عشان الانتقال يبقى فوري والشاشة مقفولة
 var pre=null,preFor='';
 a.addEventListener('timeupdate',function(){
- if(!curSeq||!curSeq.r||!qAutoOn()||!isFinite(a.duration)||a.duration-a.currentTime>25||curSeq.n>=KH)return;
- var u=url(curSeq.n+1);if(preFor===u)return;preFor=u;
+ if(!window.curH||!hAutoOn()||(window.riSegX&&riSegX())||!isFinite(a.duration)||a.duration-a.currentTime>25||curH.n>=KH)return;
+ var u=url(curH.n+1);if(preFor===u)return;preFor=u;
  try{if(pre){pre.removeAttribute('src');pre.load()}pre=new Audio();pre.preload='auto';pre.muted=true;pre.src=u;pre.load()}catch(e){}});
 a.addEventListener('playing',function(){if(pre&&preFor===(a.currentSrc||a.src)){try{pre.removeAttribute('src');pre.load()}catch(e){}pre=null}});
 // مداخل القسم: الدرج، قائمة المزيد، الرئيسية
@@ -2350,16 +2476,16 @@ var sp=new URLSearchParams(location.search);if(sp.has('riyad')){var bn=parseInt(
 #riCv .rcv-n button:disabled{opacity:.4}
 #riCv .rcv-note{font-size:12.5px;opacity:.7;line-height:1.8;margin-top:8px}
 /* المشغّل العائم */
-#playerBar .pmin,#playerBar .pexp{display:none}
-#playerBar.canmin .pmin{display:inline-block}
-#playerBar.mini{width:auto!important;max-width:calc(100vw - 20px);padding:6px 6px 6px 8px!important;border-radius:999px!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:left .22s ease,right .22s ease,top .22s ease;box-shadow:0 10px 26px rgba(0,0,0,.38)!important}
-#playerBar.mini.drg{transition:none;cursor:grabbing;opacity:.93}
-#playerBar.mini .pt{margin:0!important;gap:8px}
-#playerBar.mini .ptx{flex:none;max-width:118px;cursor:pointer}
-#playerBar.mini .ptx b{font-size:13px}
-#playerBar.mini .ptx small{font-size:10.5px}
-#playerBar.mini .ps,#playerBar.mini #pPg,#playerBar.mini .pctl,#playerBar.mini #pErr{display:none!important}
-#playerBar.mini .pexp{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;cursor:pointer;padding:0}
+#playerBar .pmin,#playerBar .pexp,#hdBar .pmin,#hdBar .pexp{display:none}
+#playerBar.canmin .pmin,#hdBar.canmin .pmin{display:inline-block}
+#playerBar.mini,#hdBar.mini{width:auto!important;max-width:calc(100vw - 20px);padding:6px 6px 6px 8px!important;border-radius:999px!important;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:left .22s ease,right .22s ease,top .22s ease;box-shadow:0 10px 26px rgba(0,0,0,.38)!important}
+#playerBar.mini.drg,#hdBar.mini.drg{transition:none;cursor:grabbing;opacity:.93}
+#playerBar.mini .pt,#hdBar.mini .pt{margin:0!important;gap:8px}
+#playerBar.mini .ptx,#hdBar.mini .ptx{flex:none;max-width:118px;cursor:pointer}
+#playerBar.mini .ptx b,#hdBar.mini .ptx b{font-size:13px}
+#playerBar.mini .ptx small,#hdBar.mini .ptx small{font-size:10.5px}
+#playerBar.mini .ps,#playerBar.mini #pPg,#playerBar.mini .pctl,#playerBar.mini #pErr,#hdBar.mini .ps,#hdBar.mini #hPg,#hdBar.mini .pctl,#hdBar.mini #hErr{display:none!important}
+#playerBar.mini .pexp,#hdBar.mini .pexp{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;cursor:pointer;padding:0}
 /* المصحف بألوان الصفحة */
 #mushafView:not(.night){--mbar:var(--pr);background:var(--bgi,var(--bg))}
 .mrow .num,.mjuz{background:var(--ok);color:var(--pr)}
@@ -2376,25 +2502,25 @@ html.dk .mrow .pg,html.dk .mnote{color:inherit;opacity:.65}
 </style>
 <script id="v34js">
 // ===== المشغّل العائم: برّه أقسام السماع بيبقى فقاعة صغيرة تتسحب يمين أو شمال =====
-(function(){
-var pb=document.getElementById('playerBar');if(!pb)return;
-var IN=['audioView','quranView','riyadView'],exp=false,drag=null,moved=false;
+function lqMini(id,IN,KY,G){
+var pb=document.getElementById(id);if(!pb)return;
+var exp=false,drag=null,moved=false;
 function inside(){return IN.some(function(i){var e=document.getElementById(i);return e&&e.classList.contains('open')})}
-function pos(){try{return JSON.parse(localStorage.getItem('lq_mini'))||{}}catch(e){return {}}}
+function pos(){try{return JSON.parse(localStorage.getItem(KY))||{}}catch(e){return {}}}
 function sp(k,v){pb.style.setProperty(k,v,'important')}
 function place(){var p=pos(),H=innerHeight,h=pb.offsetHeight||56,ms=document.getElementById('mushafView'),bh=document.body.classList.contains('bnhide')?16:98,y=p.y!=null?p.y*H:(ms&&ms.classList.contains('open')?H*0.62:H-h-bh);if(inside())y=H-h-(document.body.classList.contains('bnhide')?16:98);y=Math.max(70,Math.min(H-h-14,y));
  sp('top',y+'px');sp('bottom','auto');var g=p.t?'0px':'10px';if(pb.classList.contains('tk')!==!!p.t)pb.classList.toggle('tk',!!p.t);if(pb.classList.contains('tl')!==(p.s==='l'))pb.classList.toggle('tl',p.s==='l');if(p.s==='l'){sp('left',g);sp('right','auto')}else{sp('right',g);sp('left','auto')}}
-function setT(v,side){var p=pos();p.t=v?1:0;if(side)p.s=side;try{localStorage.setItem('lq_mini',JSON.stringify(p))}catch(_){}place()}
-window.pTuck=function(){setT(1)};window.pUntuck=function(){setT(0)};
-(function(){var t=document.createElement('button');t.className='ptk';t.type='button';t.setAttribute('aria-label','دخّل المشغّل على جنب');t.onclick=function(e){e.stopPropagation();pTuck()};pb.querySelector('.pt').appendChild(t);var g=document.createElement('button');g.className='ptg';g.type='button';g.setAttribute('aria-label','طلّع المشغّل');g.onclick=function(e){e.stopPropagation();pUntuck()};pb.querySelector('.pt').appendChild(g)})();
+function setT(v,side){var p=pos();p.t=v?1:0;if(side)p.s=side;try{localStorage.setItem(KY,JSON.stringify(p))}catch(_){}place()}
+window[G+'Tuck']=function(){setT(1)};window[G+'Untuck']=function(){setT(0)};
+(function(){var t=document.createElement('button');t.className='ptk';t.type='button';t.setAttribute('aria-label','دخّل المشغّل على جنب');t.onclick=function(e){e.stopPropagation();setT(1)};pb.querySelector('.pt').appendChild(t);var g=document.createElement('button');g.className='ptg';g.type='button';g.setAttribute('aria-label','طلّع المشغّل');g.onclick=function(e){e.stopPropagation();setT(0)};pb.querySelector('.pt').appendChild(g)})();
 function clear(){['top','bottom','left','right'].forEach(function(k){pb.style.removeProperty(k)});if(pb.classList.contains('tk'))pb.classList.remove('tk');if(pb.classList.contains('tl'))pb.classList.remove('tl')}
 function upd(){var on=pb.classList.contains('show'),ins=inside(),m=on&&!exp,cm=on&&exp;
  if(m!==pb.classList.contains('mini'))pb.classList.toggle('mini',m);
  if(cm!==pb.classList.contains('canmin'))pb.classList.toggle('canmin',cm);
  if(!on)exp=false;
  if(m){if(!drag)place()}else clear()}
-window.pMin=function(){exp=false;upd()};
-window.pExp=function(){exp=true;upd()};
+window[G+'Min']=function(){exp=false;upd()};
+window[G+'Exp']=function(){exp=true;upd()};
 new MutationObserver(upd).observe(pb,{attributes:true,attributeFilter:['class']});
 IN.forEach(function(i){var e=document.getElementById(i);if(e)new MutationObserver(function(){upd()}).observe(e,{attributes:true,attributeFilter:['class']})});
 addEventListener('resize',function(){if(pb.classList.contains('mini'))place()});
@@ -2406,13 +2532,15 @@ pb.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)re
 function end(e){if(!drag||(e&&e.pointerId!==drag.id))return;var d=drag;drag=null;pb.classList.remove('drg');
  if(!moved)return;var r=pb.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'l':'r',o=pos(),tk=o.t?1:0,dx=d.dx||0,rx=d.l+dx;
  if(!tk&&(rx<-28||rx+d.w>innerWidth+28)){tk=1;side=rx<0?'l':'r'}else if(tk){if(Math.abs(dx)>36&&((o.s!=='l'&&dx<0)||(o.s==='l'&&dx>0)))tk=0;else side=o.s==='l'?'l':'r'}
- try{localStorage.setItem('lq_mini',JSON.stringify({s:side,y:r.top/innerHeight,t:tk}))}catch(_){}
+ try{localStorage.setItem(KY,JSON.stringify({s:side,y:r.top/innerHeight,t:tk}))}catch(_){}
  place();setTimeout(function(){moved=false},60)}
 pb.addEventListener('pointerup',end);pb.addEventListener('pointercancel',end);
 pb.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false;return}
- if(pb.classList.contains('mini')&&e.target.closest('.ptx')){if(window.pGo&&pGo())return;pExp()}},true);
-upd();
-})();
+ if(pb.classList.contains('mini')&&e.target.closest('.ptx')){if(window[G+'Go']&&window[G+'Go']())return;window[G+'Exp']()}},true);
+window[G+'Upd']=upd;upd();
+}
+lqMini('playerBar',['audioView','quranView'],'lq_mini','p');
+lqMini('hdBar',['riyadView'],'lq_minih','h');
 // ===== مشاركة الصفحة: صورة بألوان الثيم وفيها رياض الصالحين =====
 (function(){
 var URLP='https://ahmedtharwatkha-creator.github.io/azkar-almuslim/',F="'Noto Naskh Arabic','Amiri','Traditional Arabic','Segoe UI',Tahoma,serif";
@@ -2468,7 +2596,7 @@ window.shNative=function(){
 <script id="v36js">
 // ===== سماع حديث واحد: توقيت بداية كل حديث داخل تسجيل الباب =====
 (function(){
-var a=document.getElementById('au');if(!a)return;
+var a=document.getElementById('auh');if(!a)return;
 var T=null,tl=null,seg=null,setting=false;
 function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
 function loadT(){if(T)return Promise.resolve(T);if(!tl)tl=fetch('riyad-t.json?v='+(window.LQ_V||1)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){T=d;return d}).catch(function(e){tl=null;return null});return tl}
@@ -2486,14 +2614,15 @@ window.riHad=function(x){
   setting=true;window.lqNoRes=1;
   try{riPlay(n)}finally{setting=false;window.lqNoRes=0}
   seg={x:x,n:n,s:s,e:e};
-  var pt=document.getElementById('pTitle');if(pt)pt.textContent='رياض الصالحين • الحديث '+ar(x);
+  var pt=document.getElementById('hTitle');if(pt)pt.textContent='الحديث '+ar(x)+' • رياض الصالحين';
+  if(window.hSaveNp){hSaveNp();hMeta()}
   var go=function(){a.removeEventListener('loadedmetadata',go);if(!seg||seg.x!==x)return;try{a.currentTime=s}catch(er){}};
   if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go);
   marks()}).catch(function(){riToast('ما قدرتش أحمّل الحديث، جرّب تاني')})};
-var _sp=window.startPlay;
-window.startPlay=function(){if(!setting&&seg){seg=null;marks()}return _sp.apply(this,arguments)};
-var _st=window.stopPlay;
-window.stopPlay=function(){if(seg){seg=null;marks()}return _st.apply(this,arguments)};
+var _sp=window.hStart;
+window.hStart=function(){if(!setting&&seg){seg=null;marks()}return _sp.apply(this,arguments)};
+var _st=window.hStop;
+window.hStop=function(){if(seg){seg=null;marks()}return _st.apply(this,arguments)};
 a.addEventListener('timeupdate',function(){if(!seg||a.seeking)return;var t=a.currentTime;
  if(t>seg.e-0.15){var g=seg;seg=null;a.pause();marks();
   var nx=g.x+1;if(nx<=1896)tip('✓ خلص الحديث '+ar(g.x),'الحديث التالي ▶',function(){riHad(nx)});else tip('✓ خلص الحديث '+ar(g.x))}
@@ -2552,7 +2681,7 @@ html[dir=rtl] .rhb .rhp i,.rhb .rhp i{right:0;left:auto}
 <script id="v42js">
 // ===== رياض الصالحين: سماع تحت كل حديث + فهرس القراءة (وصلت لحد فين) + شرح الحديث =====
 (function(){
-var a=document.getElementById('au');if(!a)return;
+var a=document.getElementById('auh');if(!a)return;
 var NH=1896,KR='lq_rr',KL='lq_rl',RD=null,S=null,sl=null,open={};
 function el(i){return document.getElementById(i)}
 function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
@@ -2661,7 +2790,7 @@ var a=document.getElementById('au');if(!a)return;
 var KP='lq_pos',KN='lq_np',KT='lq_npt',cur=null,last=0,skip=false;
 function J(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 function W(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function key(){if(!curSeq)return '';if(curSeq.r)return 'r'+curSeq.n;if(curSeq.c)return 'c'+curSeq.c.srv+'|'+curSeq.n;return 'k'+curSeq.k+'|'+curSeq.n}
+function key(){if(!curSeq)return '';if(curSeq.c)return 'c'+curSeq.c.srv+'|'+curSeq.n;return 'k'+curSeq.k+'|'+curSeq.n}
 function fm(t){t=Math.floor(t||0);var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s}
 function savePos(){var k=key();if(!k||!a.getAttribute('src')||skip)return;var t=a.currentTime||0,d=isFinite(a.duration)?a.duration:0;
  var P=J(KP)||{};if(t<15||(d&&d-t<20))delete P[k];else P[k]={t:Math.round(t),d:Math.round(d),ts:Date.now()};
@@ -2688,19 +2817,20 @@ window.startPlay=function(){var kb=key(),wo=!!a.getAttribute('src');skip=true;_s
 var _st=window.stopPlay;
 window.stopPlay=function(){savePos();var o=J(KN),t=a.currentTime||0;_st.apply(this,arguments);
  if(o&&o.n){o.t=t;o.stopped=1;W(KN,o)}resCard()};
-function info(){var o=J(KN),T=J(KT);if(!o||!o.n||!T||!T.ti)return null;var k=o.r?'r'+o.n:o.c?'c'+o.c.srv+'|'+o.n:'k'+o.k+'|'+o.n,P=J(KP)||{},t=(P[k]&&P[k].t)||o.t||0;return {o:o,T:T,t:t}}
-window.resGo=function(){var i=info();if(!i)return;var o=i.o;
- if(o.r&&window.riPlay)riPlay(o.n);else if(o.c&&window.rcPlay)rcPlay(o.c,o.n);else if(o.k&&window.SHEIKH_NAMES&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true)};
+function info(){var o=J(KN),T=J(KT);if(!o||!o.n||!T||!T.ti)return null;if(o.r)return null;var k=o.c?'c'+o.c.srv+'|'+o.n:'k'+o.k+'|'+o.n,P=J(KP)||{},t=(P[k]&&P[k].t)||o.t||0;return {o:o,T:T,t:t}}
+window.resGo=function(){var i=info();if(!i)return;var o=i.o,kc=key();
+ if(kc&&a.getAttribute('src')&&kc===(o.c?'c'+o.c.srv+'|'+o.n:'k'+o.k+'|'+o.n)){pToggle();return}
+ if(o.c&&window.rcPlay)rcPlay(o.c,o.n);else if(o.k&&window.SHEIKH_NAMES&&SHEIKH_NAMES[o.k])playSurah(o.k,o.n,true)};
 window.resDrop=function(){W(KN,null);resCard()};
 function html(i){return '<div class="hm-card" id="resCard"><span class="ic">📍</span><span class="tx"><small>كنت واقف هنا</small><b></b><i></i></span><button class="go" onclick="resGo()">▶ كمّل</button><button class="x" onclick="resDrop()" aria-label="شيل">✕</button></div>'}
 function fill(c,i){c.querySelector('b').textContent=i.T.ti;c.querySelector('i').textContent=(i.T.su?i.T.su+' • ':'')+(i.t>5?'وقفت عند '+fm(i.t):'من الأول')}
-function resCard(){var i=info(),pb=document.getElementById('playerBar'),playing=pb&&pb.classList.contains('show');
+function resCard(){var i=info(),pb=document.getElementById('playerBar'),playing=pb&&pb.classList.contains('show')&&!document.body.classList.contains('hbar');
  document.querySelectorAll('#resCard').forEach(function(c){c.remove()});
  if(!i||playing)return;
  var hm=document.getElementById('home'),d=hm&&(hm.querySelector('.hm-day')||hm.firstElementChild);
  if(d){d.insertAdjacentHTML('afterend',html());fill(hm.querySelector('#resCard'),i)}
  var qv=document.querySelector('#quranView > div:nth-child(2)');
- if(qv&&!i.o.r){qv.insertAdjacentHTML('afterbegin',html());fill(qv.querySelector('#resCard'),i)}}
+ if(qv){qv.insertAdjacentHTML('afterbegin',html());fill(qv.querySelector('#resCard'),i)}}
 window.resCard=resCard;
 var pb=document.getElementById('playerBar');if(pb)new MutationObserver(function(){var on=pb.classList.contains('show');if(on!==resCard._on){resCard._on=on;resCard()}}).observe(pb,{attributes:true,attributeFilter:['class']});
 var hm=document.getElementById('home');if(hm)new MutationObserver(function(){if(!hm.querySelector('#resCard'))setTimeout(function(){if(!hm.querySelector('#resCard'))resCard()},50)}).observe(hm,{childList:true});
@@ -2820,11 +2950,11 @@ function stopPrev(){if(pa){try{pa.pause()}catch(e){}pa=null}}
 window.adhPrev=function(k){stopPrev();var f=k==='fj'?FJ:null;if(!f)for(var i=0;i<VO.length;i++)if(VO[i].k===k)f=VO[i].f;
  var me=pa=mk(f,function(){if(pa===me){pa=null;alert('ما قدرتش أشغّل صوت الأذان دلوقتي. جرّب تاني بعد شوية.')}});pa.play().catch(function(){});setTimeout(function(){if(pa===me)stopPrev()},20000)};
 var au=null,resume=false;
-function playWeb(i,title){stopWeb(true);var m=el('au');resume=!!(m&&!m.paused);if(resume)m.pause();
+function playWeb(i,title){stopWeb(true);var m=el('au');if(!m||m.paused)m=el('auh');resume=(m&&!m.paused)?m:null;if(resume)m.pause();
  au=mk(nm(i===0&&S.fj?FJ:vo().f));au.onended=function(){stopWeb()};au.play().catch(function(){});
  el('adhBanT').textContent=title;el('adhBan').style.display='flex';
  try{if(i>=0&&window.Notification&&Notification.permission==='granted')new Notification('🕌 حان الآن موعد أذان '+PN[i],{body:loc().n||'',tag:'lq-adhan'})}catch(e){}}
-function stopWeb(keep){if(au){try{au.pause()}catch(e){}au=null}el('adhBan').style.display='none';if(!keep&&resume){resume=false;var m=el('au');if(m)m.play().catch(function(){})}}
+function stopWeb(keep){if(au){try{au.pause()}catch(e){}au=null}el('adhBan').style.display='none';if(!keep&&resume){var m=resume;resume=null;m.play().catch(function(){})}}
 window.adhTest=function(){stopPrev();if(APP){var ti=new Date().getHours()<6?0:1;post({t:'adhanTest',url:urlFor(ti),url2:L0+nm(ti===0&&S.fj?FJ:vo().f)+'.mp3',st:S.st||'alarm'});return}playWeb(new Date().getHours()<6?0:1,'🕌 تجربة الأذان')};
 window.adhStop=function(){stopPrev();if(APP)post({t:'adhanStop'});stopWeb()};
 // ---- run ----
@@ -3011,7 +3141,7 @@ async function go(){
   upd();
   function vis(){return new Promise(function(r){if(!document.hidden)return r();var f=function(){if(!document.hidden){document.removeEventListener('visibilitychange',f);r()}};document.addEventListener('visibilitychange',f)})}
   async function one(j){try{var r=await fetch(j.u,{mode:'cors',cache:'no-store'});if(r&&r.ok&&r.type!=='opaque'){await j.c.put(j.k,r);return true}}catch(e){}return false}
-  function nap(){var au=document.getElementById('au');return new Promise(function(r){setTimeout(r,au&&!au.paused?600:120)})}
+  function nap(){var au=document.getElementById('au'),ah=document.getElementById('auh');return new Promise(function(r){setTimeout(r,(au&&!au.paused)||(ah&&!ah.paused)?600:120)})}
   async function w(){while(i<jobs.length&&!stop&&navigator.onLine){if(document.hidden)await vis();var j=jobs[i++];if(await one(j)){dn++;streak=0}else{bad++;if(++streak>=12)break}upd();await nap()}}
   await Promise.all([w(),w()]);
   if(show){if(dn>=tot){chip('✅ البرنامج جاهز يشتغل من غير نت');setTimeout(function(){chip(null)},5000)}else{chip(stop?null:'⏸ اتجهّز '+Math.round(dn/tot*100)+'%، وهيكمّل المرة الجاية');setTimeout(function(){chip(null)},6000)}}
@@ -3160,20 +3290,83 @@ if(qv){var hp=qv.querySelector('p'),tr=qv.querySelector('.trtl'),rb=el('resBtn')
  tidy();try{resUi()}catch(e){}}
 })();
 </script>
+<script id="v58djs">
+// ===== حديث كل يوم: إشعار بحديث واحد بالترتيب، والضغط عليه يشغّله. الترتيب ما بيتحركش غير لما الحديث يتسمع =====
+(function(){
+var K='lq_hday',TAG='lq-hday',NH=1896,h=document.getElementById('auh'),BASE=location.origin+location.pathname;
+function el(i){return document.getElementById(i)}
+function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
+function day(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function get(){var d={on:false,t:'20:00',n:1,since:0,nd:0,done:'',dx:0};try{var x=JSON.parse(localStorage.getItem(K)||'null');if(x)for(var k in x)d[k]=x[k]}catch(e){}return d}
+var S=get(),skey=new URL('hday-state.json',location.href.split(/[?#]/)[0]).href;
+function put(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}return mirror()}
+// نسخة من الإعدادات لملف الخلفية (sw.js) عشان يقدر يطلّع الإشعار والبرنامج مقفول
+function msg(x){return riLoad().then(function(R){var t=R.h[x-1].replace(/\s+/g,' ').trim();if(t.length>170)t=t.slice(0,170).replace(/\s\S*$/,'')+'…';return t}).catch(function(){return 'اضغط واسمع حديث النهارده من رياض الصالحين'})}
+function mirror(){if(!window.caches)return Promise.resolve();return msg(S.n).then(function(b){S.ti='📜 حديث اليوم • رقم '+ar(S.n);S.bo=b;return caches.open('lq-data')}).then(function(c){return c.put(skey,new Response(JSON.stringify(S),{headers:{'Content-Type':'application/json'}}))}).catch(function(){})}
+function pull(){if(!window.caches)return Promise.resolve();return caches.open('lq-data').then(function(c){return c.match(skey)}).then(function(m){return m?m.json():null}).then(function(o){if(o&&o.nd>S.nd){S.nd=o.nd;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}}).catch(function(){})}
+function due(s,now){if(!s.on)return 0;var p=s.t.split(':'),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+p[0],+p[1]);if(d>now)d.setDate(d.getDate()-1);var o=d.getTime();
+ return (o<s.since||s.nd>=o||s.done===day(d)||s.done===day(now))?0:o}
+function reg(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration():Promise.resolve(null)}
+function show(){return Promise.all([reg(),msg(S.n)]).then(function(r){if(!r[0])return;return r[0].showNotification('📜 حديث اليوم • رقم '+ar(S.n),{body:r[1],icon:'icon-l3-192.png',badge:'icon-l3-192.png',tag:TAG,lang:'ar',dir:'rtl',vibrate:[200,100,200],actions:[{action:'play',title:'🎧 اسمع الحديث'}]})}).catch(function(){})}
+function okN(){return 'Notification' in window&&Notification.permission==='granted'}
+var ticking=false;
+function tick(){if(ticking||!S.on||!okN()||!due(S,new Date()))return;ticking=true;pull().then(function(){var o=due(S,new Date());if(!o)return;S.nd=o;return put().then(show)}).then(function(){ticking=false},function(){ticking=false})}
+// الإشعار والبرنامج مقفول: كروم بيسمح بيه للصفحة المتثبّتة على الشاشة بس
+var bg=false;
+function sync(on){return Promise.resolve(navigator.serviceWorker?navigator.serviceWorker.ready:null).then(function(r){if(!r||!r.periodicSync)return false;if(!on)return r.periodicSync.unregister(TAG).then(function(){return false});
+  return navigator.permissions.query({name:'periodic-background-sync'}).then(function(p){if(p.state!=='granted')return false;return r.periodicSync.register(TAG,{minInterval:3*3600e3}).then(function(){return true})})}).catch(function(){return false}).then(function(v){bg=v;return v})}
+// ---- التشغيل ----
+function clr(){window.lqHdOpen=0;try{var u=new URL(location.href);if(u.searchParams.has('hd')){u.searchParams.delete('hd');history.replaceState(null,'',u.pathname+u.search)}}catch(e){}}
+window.hdayPlay=function(){var x=S.done===day()&&S.dx?S.dx:S.n;['hdClose','closeQuran','closeMushaf','closeMore','closeNoor','closeRadio','twClose','fClose'].forEach(function(f){try{window[f]()}catch(e){}});
+ return riLoad().then(function(){openRiyad(riBabOf(x),x);riHad(x)}).catch(function(){clr();openRiyad()})};
+document.body.insertAdjacentHTML('beforeend','<div id="hdOpenAsk"><div class="bx"><b></b><small>المتصفح محتاج ضغطة منك عشان يشغّل الصوت</small><button onclick="hdAskGo()">▶ اسمع الحديث</button><button class="x" onclick="hdAskX()">مش دلوقتي</button></div></div>');
+var ask=false;
+window.hBlocked=function(){if(!ask&&!window.lqHdOpen)return;var x=window.riSegX?riSegX():0;el('hdOpenAsk').querySelector('b').textContent='📜 حديث اليوم • رقم '+ar(x||S.n);el('hdOpenAsk').classList.add('show')};
+window.hdAskGo=function(){el('hdOpenAsk').classList.remove('show');h.play().catch(function(){});};
+window.hdAskX=function(){el('hdOpenAsk').classList.remove('show');ask=false;clr()};
+h.addEventListener('playing',function(){el('hdOpenAsk').classList.remove('show');ask=false;clr()});
+// الحديث اتسمع: الترتيب يتحرك للي بعده
+h.addEventListener('timeupdate',function(){var g=window.riSegInfo?riSegInfo():null;if(!g||g.x!==S.n||h.currentTime<g.s)return;if((h.currentTime-g.s)/Math.max(1,g.e-g.s)<.85)return;
+ S.dx=S.n;S.done=day();S.n=S.n>=NH?1:S.n+1;put();draw()});
+// ---- الإعدادات في شاشة «الحديث» ----
+function cal(){var p=S.t.split(':'),d=new Date(),z=function(n){return String(n).padStart(2,'0')},f=function(x){return ''+x.getFullYear()+z(x.getMonth()+1)+z(x.getDate())+'T'+z(x.getHours())+z(x.getMinutes())+'00'};d.setHours(+p[0],+p[1],0,0);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('📜 حديث اليوم')+'&details='+encodeURIComponent('اضغط واسمع حديث النهارده: '+BASE+'?hd=1')+'&dates='+f(d)+'/'+f(new Date(d.getTime()+300000))+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')}
+function stat(){if(!S.on)return 'الإشعار مقفول.';if(!('Notification' in window))return '';if(Notification.permission!=='granted')return '⚠️ الإشعارات مقفولة من إعدادات المتصفح. اسمح بيها للموقع الأول.';
+ return bg?'✅ شغّال حتى والبرنامج مقفول. كروم هو اللي بيحدد اللحظة بالظبط، فممكن يتأخر عن الميعاد كام ساعة. لو عايزه في الدقيقة ضيفه للتقويم.':'✅ شغّال طول ما البرنامج مفتوح. عشان يوصلك وهو مقفول، ثبّت الصفحة على الشاشة من كروم، أو ضيفه للتقويم.'}
+function html(){var has='Notification' in window,dn=S.done===day()&&S.dx;
+ return '<div class="tt"><span class="ic">🔔</span><span class="tx"><b>حديث كل يوم</b><small>إشعار يومي بحديث من رياض الصالحين بالترتيب، تضغط عليه تسمعه</small></span></div>'+
+ '<div class="ct">'+(dn?'✓ سمعت حديث النهارده رقم '+ar(S.dx)+' • بكرة رقم '+ar(S.n):'🎧 حديث النهارده رقم '+ar(S.n))+'</div>'+
+ '<div class="dr"><label>ميعاد الإشعار<input type="time" id="hdT" value="'+S.t+'" onchange="hdaySet()"></label><label>الحديث اللي عليه الدور<input type="number" id="hdN" inputmode="numeric" min="1" max="'+NH+'" value="'+S.n+'" onchange="hdaySet()"></label></div>'+
+ '<div class="bt'+(has?'':' one')+'"><button onclick="hdayPlay()">'+(dn?'▶ اسمعه تاني':'▶ اسمع حديث النهارده')+'</button>'+(has?'<button class="alt" onclick="hdayTog()">'+(S.on?'🔕 إيقاف الإشعار':'🔔 فعّل الإشعار')+'</button>':'')+'</div>'+
+ '<a class="cal" target="_blank" rel="noopener" href="'+cal().replace(/&/g,'&amp;')+'">📅 ضيفه لتقويم جوجل (في الميعاد بالظبط)</a><div class="st" id="hdSt">'+(has?stat():'التطبيق ده مش بيدعم إشعارات الصفحة، استخدم التقويم وهيفتح لك الحديث.')+'</div>'}
+function draw(){var b=el('hdDay');if(b)b.innerHTML=html()}
+window.hdaySet=function(){var t=el('hdT').value,n=parseInt(el('hdN').value)||S.n;if(/^\d\d:\d\d$/.test(t)&&t!==S.t){S.t=t;S.since=Date.now()}
+ n=Math.max(1,Math.min(NH,n));if(n!==S.n){S.n=n;S.done='';S.dx=0}put();draw()};
+window.hdayTog=function(){if(S.on){S.on=false;put();sync(false);draw();return}
+ Notification.requestPermission().then(function(p){if(p!=='granted'){el('hdSt').textContent='⚠️ لازم تسمح بالإشعارات للموقع من إعدادات المتصفح الأول.';return}
+  S.on=true;S.since=Date.now();return put().then(function(){return sync(true)}).then(function(){draw();return show()})})};
+var _o=window.hdOpen;window.hdOpen=function(){_o.apply(this,arguments);var f=document.querySelector('#hdBody .hdb');if(f&&!el('hdDay')){f.insertAdjacentHTML('afterend','<div class="hdb" id="hdDay"></div>');draw()}};
+// ---- البداية ----
+setTimeout(function(){pull().then(function(){if(S.on){put();sync(true).then(draw)}tick()})},1500);
+setInterval(tick,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.t==='hday'){ask=true;hdayPlay()}});
+if(new URLSearchParams(location.search).has('hd')){window.lqHdOpen=1;setTimeout(hdayPlay,300)}
+})();
+</script>
 <style id="v45css">
-#playerBar .ptk,#playerBar .ptg{display:none}
-#playerBar.mini:not(.tk) .ptk{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:34px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.75);font-size:20px;line-height:1;cursor:pointer;padding:0;margin-inline-start:-2px}
-#playerBar.mini:not(.tk) .ptk::before{content:"›"}
-#playerBar.mini.tl:not(.tk) .ptk::before{content:"‹"}
-#playerBar.mini.tk{padding:5px 5px 5px 4px!important;border-radius:22px 0 0 22px!important;box-shadow:-4px 6px 18px rgba(0,0,0,.33)!important;opacity:.94}
-#playerBar.mini.tk.tl{border-radius:0 22px 22px 0!important;padding:5px 4px 5px 5px!important;box-shadow:4px 6px 18px rgba(0,0,0,.33)!important}
-#playerBar.mini.tk .ptx,#playerBar.mini.tk .pexp{display:none!important}
-#playerBar.mini.tk .pt{gap:2px}
-#playerBar.mini.tk.tl .pt{flex-direction:row-reverse}
-#playerBar.mini.tk .ppb{width:34px!important;height:34px!important;min-width:34px!important;font-size:14px!important}
-#playerBar.mini.tk .ptg{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:34px;border:0;background:transparent;color:rgba(255,255,255,.85);font-size:20px;cursor:pointer;padding:0}
-#playerBar.mini.tk .ptg::before{content:"‹"}
-#playerBar.mini.tk.tl .ptg::before{content:"›"}
+#playerBar .ptk,#playerBar .ptg,#hdBar .ptk,#hdBar .ptg{display:none}
+#playerBar.mini:not(.tk) .ptk,#hdBar.mini:not(.tk) .ptk{display:flex;align-items:center;justify-content:center;flex:none;width:26px;height:34px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.75);font-size:20px;line-height:1;cursor:pointer;padding:0;margin-inline-start:-2px}
+#playerBar.mini:not(.tk) .ptk::before,#hdBar.mini:not(.tk) .ptk::before{content:"›"}
+#playerBar.mini.tl:not(.tk) .ptk::before,#hdBar.mini.tl:not(.tk) .ptk::before{content:"‹"}
+#playerBar.mini.tk,#hdBar.mini.tk{padding:5px 5px 5px 4px!important;border-radius:22px 0 0 22px!important;box-shadow:-4px 6px 18px rgba(0,0,0,.33)!important;opacity:.94}
+#playerBar.mini.tk.tl,#hdBar.mini.tk.tl{border-radius:0 22px 22px 0!important;padding:5px 4px 5px 5px!important;box-shadow:4px 6px 18px rgba(0,0,0,.33)!important}
+#playerBar.mini.tk .ptx,#playerBar.mini.tk .pexp,#hdBar.mini.tk .ptx,#hdBar.mini.tk .pexp{display:none!important}
+#playerBar.mini.tk .pt,#hdBar.mini.tk .pt{gap:2px}
+#playerBar.mini.tk.tl .pt,#hdBar.mini.tk.tl .pt{flex-direction:row-reverse}
+#playerBar.mini.tk .ppb,#hdBar.mini.tk .ppb{width:34px!important;height:34px!important;min-width:34px!important;font-size:14px!important}
+#playerBar.mini.tk .ptg,#hdBar.mini.tk .ptg{display:flex;align-items:center;justify-content:center;flex:none;width:20px;height:34px;border:0;background:transparent;color:rgba(255,255,255,.85);font-size:20px;cursor:pointer;padding:0}
+#playerBar.mini.tk .ptg::before,#hdBar.mini.tk .ptg::before{content:"‹"}
+#playerBar.mini.tk.tl .ptg::before,#hdBar.mini.tk.tl .ptg::before{content:"›"}
 </style>
 <style id="v49css">
 .ri-h.rnow{border-color:var(--gd,#c9a227)!important;box-shadow:0 0 0 3px rgba(201,162,39,.55),0 8px 22px rgba(201,162,39,.25)!important;background:linear-gradient(180deg,rgba(232,197,90,.20),rgba(232,197,90,.06)) !important;transition:background .3s,box-shadow .3s}
@@ -3190,14 +3383,14 @@ body:has(#mushafView.open) #ofChip,body:has(#mushafView.open) #pfChip,body:has(#
 <script id="v49js">
 // ===== تظليل اللي بيتقري دلوقتي: الحديث في رياض الصالحين، والآية في المصحف =====
 (function(){
-var a=document.getElementById('au');if(!a)return;
+var a=document.getElementById('au'),h=document.getElementById('auh');if(!a||!h)return;
 function el(i){return document.getElementById(i)}
 var T=null,RD=null,curX=0,userT=0,lastRun=0;
 function getT(){if(T||getT.p)return;getT.p=fetch('riyad-t.json?v='+(window.LQ_V||1)).then(function(r){return r.ok?r.json():null}).then(function(d){T=d}).catch(function(){getT.p=null})}
 function getRD(){if(RD||!window.riLoad||getRD.p)return;getRD.p=riLoad().then(function(d){RD=d}).catch(function(){getRD.p=null})}
-function seqR(){try{return (typeof curSeq!=='undefined'&&curSeq&&curSeq.r)?curSeq:null}catch(e){return null}}
+function seqR(){return window.curH||null}
 function nowX(){var q=seqR();if(!q)return 0;if(!RD){getRD();return 0}if(!T){getT();return 0}
- var b=RD.b[q.n-1];if(!b||!b[2])return 0;var t=a.currentTime||0,best=b[1];
+ var b=RD.b[q.n-1];if(!b||!b[2])return 0;var t=h.currentTime||0,best=b[1];
  for(var x=b[1];x<b[1]+b[2];x++){var s=T.s?T.s[x-1]:null;if(s!=null&&s<=t+0.4)best=x}
  return best}
 var rv=el('riyadView');
@@ -3226,11 +3419,13 @@ function mMark(){
  b.lastChild.textContent='';b.classList.add('show');
  var p=(typeof mAud!=='undefined'&&mAud)?mAud.n:0;
  if(p&&window.vLoadPage)vLoadPage(p).then(function(vs){if(curK!==key)return;var v=(vs||[]).find(function(z){return z.verse_key===key});if(v)b.lastChild.textContent=v.text_uthmani||''}).catch(function(){})}
-function tick(){var n=Date.now();if(n-lastRun<450)return;lastRun=n;riMark(false);mMark()}
+var lastH=0;
+function tick(){var n=Date.now();if(n-lastRun<450)return;lastRun=n;mMark()}
+function tickH(){var n=Date.now();if(n-lastH<450)return;lastH=n;riMark(false)}
 window.riNowX=function(){return nowX()};
-a.addEventListener('timeupdate',tick);
-['playing','loadedmetadata'].forEach(function(e){a.addEventListener(e,function(){lastRun=0;riMark(true);mMark()})});
-a.addEventListener('emptied',function(){if(!seqR())riClear();mMark()});
+a.addEventListener('timeupdate',tick);h.addEventListener('timeupdate',tickH);
+['playing','loadedmetadata'].forEach(function(e){a.addEventListener(e,function(){lastRun=0;mMark()});h.addEventListener(e,function(){lastH=0;riMark(true)})});
+a.addEventListener('emptied',mMark);h.addEventListener('emptied',function(){if(!seqR())riClear()});
 // لما الباب يتفتح أو يتعاد رسمه، رجّع التظليل
 if(window.openRiyad){var _o=window.openRiyad;window.openRiyad=function(){var r=_o.apply(this,arguments);setTimeout(function(){curX=0;riMark(true)},700);return r}}
 if(window.riBab){var _b=window.riBab;window.riBab=function(){var r=_b.apply(this,arguments);setTimeout(function(){curX=0;riMark(true)},500);return r}}
@@ -3318,11 +3513,14 @@ if(_r){window.renderQuranList=function(){_r.apply(this,arguments);document.query
 </script>
 <script id="v52js">
 // ===== الضغط على المشغّل الصغير يوديك للي بيتسمع =====
+window.hGo=function(){
+ var n=window.curH?curH.n:0,x=window.riNowX?riNowX():0;if(!n||!window.openRiyad)return false;
+ ['closeQuran','closeMushaf','closeMore','fClose'].forEach(function(f){try{window[f]()}catch(e){}});
+ if(n<373){if(x)openRiyad(n,x);else openRiyad(n)}else openRiyad();return true};
 window.pGo=function(){
  try{
   var q=(typeof curSeq!=='undefined')?curSeq:null;
   var fs=document.getElementById('fSheet');
-  if(q&&q.r&&window.openRiyad){var x=window.riNowX?riNowX():0;try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}if(fs)fs.classList.remove('show');if(x)openRiyad(q.n,x);else openRiyad(q.n);return true}
   if(typeof mAud!=='undefined'&&mAud&&mAud.n){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{openMushaf()}catch(e){}setTimeout(function(){try{mGo(mAud.n)}catch(e){}},80);return true}
   if(fs&&document.querySelector('#fList .fa.on')){fs.classList.add('show');return true}
   if(q&&q.k&&window.openQuran){try{closeRiyad()}catch(e){}try{closeMushaf()}catch(e){}openQuran();setTimeout(function(){var r=document.querySelectorAll('#quranList .srow')[q.n-1];if(r)r.scrollIntoView({block:'center'})},120);return true}
@@ -3349,17 +3547,17 @@ html.dk[data-th=fajr] #twView{background:linear-gradient(160deg,#0f2f33,#18203f 
 #twView .nm{flex:1;min-width:0;cursor:pointer;line-height:1.5}
 #twView .nm b{display:block}
 #twView .nm small{display:block;opacity:.65;font-size:12px}
-#playerBar .phd{flex:none;height:34px;padding:0 11px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:800;font-family:inherit}
-#playerBar.mini.tk .phd{display:none!important}
-body.phid #playerBar{display:none!important}
+#playerBar .phd,#hdBar .phd{flex:none;height:34px;padding:0 11px!important;border-radius:999px!important;font-size:12.5px!important;font-weight:800;font-family:inherit}
+#playerBar.mini.tk .phd,#hdBar.mini.tk .phd{display:none!important}
+body.phid #playerBar,body.phid #hdBar{display:none!important}
 html body header#header #pVis{display:none;position:relative}
-html body:has(#playerBar.show) header#header #pVis{display:grid}
+html body:has(#playerBar.show) header#header #pVis,html body:has(#hdBar.show) header#header #pVis{display:grid}
 html body.phid header#header #pVis{background:var(--gd)!important;color:#2b2108!important}
 body.phid.pplay #pVis::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#e53935;box-shadow:0 0 0 2px #fff;animation:pvb 1.4s ease-in-out infinite}
 @keyframes pvb{50%{opacity:.35}}
 #pTab{display:none;position:fixed;left:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:72;width:44px;height:44px;border:0;border-radius:0 22px 22px 0;background:var(--isl,var(--pr,#0f5132));color:#fff;font-size:19px;box-shadow:4px 6px 16px rgba(0,0,0,.3);cursor:pointer;padding:0;opacity:.92}
 body.bnhide #pTab{bottom:calc(20px + env(safe-area-inset-bottom))}
-body.phid:has(#playerBar.show) #pTab{display:block}
+body.phid:has(#playerBar.show) #pTab,body.phid:has(#hdBar.show) #pTab{display:block}
 body.phid.pplay #pTab::after{content:"";position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#e53935;animation:pvb 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){body.phid.pplay #pTab::after{animation:none}}
 @media (prefers-reduced-motion:reduce){body.phid.pplay #pVis::after{animation:none}}
@@ -3401,13 +3599,14 @@ window.twPlay=function(i){if(!L||!L[i])return;cur=i;window.startPlay(url(L[i]),(
  mark()};
 var a=el('au');
 if(a){a.addEventListener('ended',function(){if(cur<0||!L||!L[cur]||(a.currentSrc||a.src)!==url(L[cur]))return;try{if(typeof qAutoOn==='function'&&!qAutoOn())return}catch(e){}if(cur+1<L.length)twPlay(cur+1)});
- ['play','playing','pause','emptied','ended'].forEach(function(e){a.addEventListener(e,function(){document.body.classList.toggle('pplay',!a.paused&&!!a.getAttribute('src'));mark()})})}
+ ['play','playing','pause','emptied','ended'].forEach(function(e){a.addEventListener(e,function(){mark()})})}
 // أي شاشة تانية تتفتح تقفل قسم التلاوات
 ['closeRiyad','openRiyad','openBukhari','openQuran','openMushaf','openMore','hdOpen','openNoor'].forEach(function(n){var f=window[n];if(typeof f==='function')window[n]=function(){twClose();return f.apply(this,arguments)}});
 // ===== إظهار وإخفاء المشغّل =====
 var K='lq_phid';
 function setHid(on,quiet){document.body.classList.toggle('phid',on);try{localStorage.setItem(K,on?'1':'0')}catch(e){}
  if(!quiet)toast(on?'المشغّل اتخفى والصوت بيكمل. اضغط 🎧 على جنب الشاشة عشان يظهر':'المشغّل ظاهر')}
+window.lqHid=setHid;
 try{if(localStorage.getItem(K)==='1')document.body.classList.add('phid')}catch(e){}
 var hic=document.querySelector('#header .hic');
 if(hic){var hb=document.createElement('button');hb.className='ib';hb.id='pVis';hb.type='button';hb.setAttribute('aria-label','إظهار أو إخفاء المشغّل');hb.title='إظهار / إخفاء المشغّل';hb.textContent='🎧';
@@ -3466,7 +3665,9 @@ function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st(
 window.radPlay=function(k){
  if(cur===k&&!r.paused){radStop();return}
  try{if(au&&!au.paused)au.pause()}catch(e){}
+ try{var ah=document.getElementById('auh');if(ah&&!ah.paused)ah.pause()}catch(e){}
  try{var pb=document.getElementById('playerBar');if(pb)pb.classList.remove('show')}catch(e){}
+ try{document.getElementById('hdBar').classList.remove('show')}catch(e){}
  cur=k;r.src=R[k].u;st('⏳ جاري الاتصال بـ '+R[k].n+'…');meta();handlers();ui();radGo()};
 r.addEventListener('playing',function(){if(tm){clearTimeout(tm);tm=null}tries=0;st('🔴 بث مباشر · '+(cur?R[cur].n:''));meta();handlers();if(ms)try{ms.playbackState='playing'}catch(e){}ui()});
 r.addEventListener('pause',function(){if(cur)st('⏸ متوقف مؤقتًا');if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
@@ -3475,6 +3676,7 @@ r.addEventListener('error',function(){if(cur)setTimeout(recover,1500)});
 window.addEventListener('online',function(){if(cur&&!r.paused&&r.readyState<3)recover()});
 function recover(){if(!cur)return;if(++tries>4){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.');return}
  r.src=R[cur].u;r.load();var p=r.play();if(p&&p.catch)p.catch(function(){})}
+var ahd=document.getElementById('auh');if(ahd)ahd.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.')}if(window.hMeta)hMeta()});
 // لو اتشغّلت تلاوة عادية، وقّف الإذاعة وارجّع أزرار قفل الشاشة للتلاوة
 if(au)au.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.');
  if(ms){try{ms.setActionHandler('play',window.robustPlay||function(){au.play()})}catch(e){}try{ms.setActionHandler('pause',function(){au.pause()})}catch(e){}try{ms.setActionHandler('stop',function(){au.pause()})}catch(e){}try{ms.setActionHandler('seekto',function(d){if(d&&typeof d.seekTime==='number')au.currentTime=d.seekTime})}catch(e){}}}});
