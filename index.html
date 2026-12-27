@@ -1853,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=59;window.LQ_V=V;
+var V=60;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2250,9 +2250,7 @@ function savePos(){if(!window.curH||skip||inSeg()||!h.getAttribute('src'))return
  var ks=Object.keys(P);if(ks.length>60){ks.sort(function(x,y){return P[x].ts-P[y].ts});ks.slice(0,ks.length-60).forEach(function(z){delete P[z]})}W(KP,P)}
 function saveNp(){if(!window.curH)return;var o={n:curH.n,ti:el('hTitle').textContent,su:el('hSub').textContent};if(inSeg())o.x=riSegX();W(KN,o)}
 window.hSaveNp=saveNp;
-function tip(t,btn,fn){var x=el('resTip');if(!x){x=document.createElement('div');x.id='resTip';document.body.appendChild(x)}
- x.innerHTML='<span></span><button></button>';x.firstChild.textContent=t;x.lastChild.textContent=btn;x.lastChild.onclick=function(){fn();x.style.display='none'};
- x.style.display='flex';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},6000)}
+function tip(t,btn,fn){window.lqTip(t,btn,fn,4000)}
 function tryPlay(){var p;try{p=h.play()}catch(e){}if(p&&p.catch)p.catch(function(e){var n=e&&e.name;if(n==='NotAllowedError'){if(window.hBlocked)hBlocked();return}if(n==='AbortError')return;recover()})}
 // ---- التشغيل ----
 window.hStart=function(url,title,fb,n){
@@ -2603,9 +2601,7 @@ function loadT(){if(T)return Promise.resolve(T);if(!tl)tl=fetch('riyad-t.json?v=
 function marks(){document.querySelectorAll('.ri-h.seg').forEach(function(e){e.classList.remove('seg')});if(seg){var e=document.getElementById('riH'+seg.x);if(e)e.classList.add('seg')}
  document.querySelectorAll('.ri-h .hl1').forEach(function(b){var x=+(b.getAttribute('onclick')||'').replace(/\D/g,'');b.textContent=seg&&seg.x===x?'🔊 شغّال':'🎧 اسمع'})}
 window.riSegX=function(){return seg?seg.x:0};window.riSegInfo=function(){return seg};
-function tip(t,btn,fn){var x=document.getElementById('resTip');if(!x){x=document.createElement('div');x.id='resTip';document.body.appendChild(x)}
- x.innerHTML='<span></span>'+(btn?'<button></button>':'');x.firstChild.textContent=t;if(btn){x.lastChild.textContent=btn;x.lastChild.onclick=function(){fn();x.style.display='none'}}
- x.style.display='flex';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},7000)}
+function tip(t,btn,fn){window.lqTip(t,btn,fn,7000)}
 window.riHad=function(x){
  Promise.all([riLoad(),loadT()]).then(function(r){var RD=r[0],t=r[1];if(x<1||x>RD.h.length)return;var n=riBabOf(x),s=t&&t.s?t.s[x-1]:null;
   if(s==null){seg=null;setting=true;riPlay(n);setting=false;marks();riToast('الحديث ده بيشتغل مع بابه كله');return}
@@ -2801,9 +2797,7 @@ a.addEventListener('pause',savePos);
 a.addEventListener('ended',function(){var k=key();if(k){var P=J(KP)||{};delete P[k];W(KP,P)}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)savePos()});
 addEventListener('pagehide',savePos);
-function tip(t,btn,fn){var x=document.getElementById('resTip');if(!x){x=document.createElement('div');x.id='resTip';document.body.appendChild(x)}
- x.innerHTML='<span></span>'+(btn?'<button></button>':'');x.firstChild.textContent=t;if(btn){x.lastChild.textContent=btn;x.lastChild.onclick=function(){fn();x.style.display='none'}}
- x.style.display='flex';clearTimeout(x._t);x._t=setTimeout(function(){x.style.display='none'},6000)}
+function tip(t,btn,fn){window.lqTip(t,btn,fn,4000)}
 var _sp=window.startPlay;
 window.startPlay=function(){var kb=key(),wo=!!a.getAttribute('src');skip=true;_sp.apply(this,arguments);skip=false;
  if(wo&&kb&&kb===key()){var P0=J(KP)||{};delete P0[kb];W(KP,P0)}
@@ -3708,6 +3702,46 @@ window.openRadio=function(){var e=document.getElementById('radioView');if(e){e.c
 (function(){var o=window.goTab;if(!o)return;window.goTab=function(t){
  if(t==='radio'){try{closeRiyad()}catch(e){}try{closeQuran()}catch(e){}try{closeMushaf()}catch(e){}try{closeMore()}catch(e){}openRadio();if(window.bnSync)bnSync();return}
  closeRadio();o(t)}})();
+</script>
+<style id="v60css">
+#resTip{bottom:calc(150px + env(safe-area-inset-bottom));width:max-content;max-width:94vw;box-sizing:border-box;line-height:1.5}
+#resTip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#resTip button{flex:none;white-space:nowrap}
+#resTip button.x{background:rgba(255,255,255,.18);color:#fff;width:28px;height:28px;padding:0}
+.pvol{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px;direction:ltr}
+.pvol input{flex:1;min-width:0;height:28px;margin:0;accent-color:var(--gd);cursor:pointer}
+.pvol small{font-size:11px;opacity:.75;min-width:34px;text-align:right}
+#playerBar.mini .pvol,#hdBar.mini .pvol{display:none}
+#radioView .pvol{max-width:760px;margin:10px auto;color:#14532d}
+</style>
+<script id="v60js">
+/* رسالة "كمّلتلك": صغيرة فوق المشغّل، ليها ✕ وبتختفي لوحدها */
+(function(){
+function hide(){var x=document.getElementById('resTip');if(x){clearTimeout(x._t);x.style.display='none'}}
+window.lqTip=function(t,btn,fn,ms){var x=document.getElementById('resTip');if(!x){x=document.createElement('div');x.id='resTip';document.body.appendChild(x)}
+ x.innerHTML='';var s=document.createElement('span');s.textContent=t;x.appendChild(s);
+ if(btn){var b=document.createElement('button');b.type='button';b.textContent=btn;b.onclick=function(){fn();hide()};x.appendChild(b)}
+ var c=document.createElement('button');c.type='button';c.className='x';c.textContent='✕';c.setAttribute('aria-label','إغلاق');c.onclick=hide;x.appendChild(c);
+ x.style.display='flex';x.style.bottom='';
+ var top=0;['playerBar','hdBar'].forEach(function(id){var p=document.getElementById(id);if(p&&p.offsetHeight&&!p.classList.contains('mini'))top=Math.max(top,innerHeight-p.getBoundingClientRect().top)});
+ if(top)x.style.bottom=(top+8)+'px';
+ clearTimeout(x._t);x._t=setTimeout(hide,ms||4000)};
+})();
+/* بار التحكم في الصوت */
+(function(){
+var K='lq_vol',v=1;try{var r=parseFloat(localStorage.getItem(K));if(r>=0&&r<=1)v=r}catch(e){}
+var probe=new Audio();probe.volume=.5;if(probe.volume!==.5)return; /* بعض الأجهزة (آيفون) ما بتسمحش */
+var auds=['au','auh','rad'].map(function(i){return document.getElementById(i)}).filter(Boolean),rows=[];
+function paint(){rows.forEach(function(w){w.children[0].textContent=v==0?'🔇':v<.5?'🔉':'🔊';w.children[1].value=Math.round(v*100);w.children[2].textContent=Math.round(v*100)+'%'})}
+function apply(){auds.forEach(function(a){a.volume=v});paint()}
+function row(){var w=document.createElement('div');w.className='pvol';w.innerHTML='<span></span><input type="range" min="0" max="100" step="1" aria-label="مستوى الصوت"><small></small>';
+ w.children[1].oninput=function(){v=this.value/100;apply();try{localStorage.setItem(K,v)}catch(e){}};
+ ['pointerdown','touchstart','click'].forEach(function(n){w.addEventListener(n,function(e){e.stopPropagation()},{passive:true})});
+ rows.push(w);return w}
+['playerBar','hdBar'].forEach(function(id){var p=document.getElementById(id),c=p&&p.querySelector('.pctl');if(c)c.parentNode.insertBefore(row(),c.nextSibling)});
+var rad=document.getElementById('rad');if(rad)rad.parentNode.insertBefore(row(),rad);
+apply();auds.forEach(function(a){a.addEventListener('play',function(){a.volume=v})});
+})();
 </script>
 </body>
 </html>
