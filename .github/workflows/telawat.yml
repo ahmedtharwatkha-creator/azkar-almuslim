@@ -8,6 +8,7 @@ on:
     paths: ['telawat/*.mp3']
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: telawat
   cancel-in-progress: false
@@ -23,6 +24,8 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
         run: python3 scripts/telawat_sync.py
       - name: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "telawat-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -31,3 +34,5 @@ jobs:
           git commit -m "تلاوات: تحديث القائمة"
           git pull --rebase origin main
           git push origin HEAD:main
+          # الدفع من الأكشن مش بيبني الصفحة لوحده
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "ماقدرتش أطلب بناء الصفحة"

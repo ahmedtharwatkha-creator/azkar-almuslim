@@ -3,6 +3,7 @@
 
 - بيقرا البوستات الجديدة في القناة عن طريق بوت تليجرام (لازم يكون أدمن في القناة)
   وينزّل أي تلاوة (صوت / فويس / فيديو) في فولدر telawat/ بصيغة mp3.
+- التلاوات القديمة: تتحوّل (Forward) من القناة للبوت في الشات الخاص فتتضاف. أي تحويل من غير القناة بيتساب.
 - أي ملف mp3 يترفع يدوي في telawat/ بيتضاف للقائمة باسم الملف.
 - أي ملف يتمسح من telawat/ بيختفي من القائمة.
 القائمة: telawat/list.json  •  حالة البوت: telawat/state.json
@@ -90,6 +91,15 @@ def media_of(post):
     return None
 
 
+def from_channel(msg):
+    """رسالة خاصة للبوت متحوّلة من القناة نفسها: يرجّعها كأنها البوست الأصلي، غير كده None"""
+    o = msg.get('forward_origin') or {}
+    chat = o.get('chat') or {}
+    if o.get('type') != 'channel' or (chat.get('username') or '').lower() != CHANNEL:
+        return None
+    return {**msg, 'chat': chat, 'message_id': o['message_id'], 'date': o.get('date') or msg.get('date')}
+
+
 def sync_bot(items, state):
     if not TOKEN:
         print('مفيش TG_BOT_TOKEN: هشتغل على الملفات المرفوعة يدوي بس')
@@ -97,10 +107,10 @@ def sync_bot(items, state):
     by_id = {it.get('id'): it for it in items}
     offset = state.get('offset', 0)
     ups = tg('getUpdates', offset=offset, timeout=0, limit=100,
-             allowed_updates=['channel_post', 'edited_channel_post'])
+             allowed_updates=['channel_post', 'edited_channel_post', 'message'])
     for u in ups:
         state['offset'] = u['update_id'] + 1
-        post = u.get('channel_post') or u.get('edited_channel_post')
+        post = u.get('channel_post') or u.get('edited_channel_post') or from_channel(u.get('message') or {})
         if not post:
             continue
         chat = post.get('chat', {})
