@@ -1853,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=58;window.LQ_V=V;
+var V=59;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3269,11 +3269,11 @@ var qv=document.querySelector('#quranView > div:nth-child(2)');
 if(qv){var hp=qv.querySelector('p'),tr=qv.querySelector('.trtl'),rb=el('resBtn'),fb=el('favBox'),si=el('rcSearch'),sb=si&&si.closest('.rcbox'),row=el('qSheikhRow');
  if(hp){hp.className='qhint';hp.removeAttribute('style');hp.textContent='اختار الشيخ واضغط «▶ استمع» قدام السورة، والسور بتكمل ورا بعض لوحدها.'}
  var tb=document.createElement('div');tb.id='qTools';
- tb.innerHTML='<button id="qFavT" onclick="favB(currentSheikh)"></button><button id="qFindT" onclick="qFind()">🔎 شيخ تاني</button>';
+ tb.innerHTML='<button id="qFavT" onclick="favB(currentSheikh)"></button><button id="qFindT" onclick="qFind()">🔎 دوّر على شيخ تاني</button>';
  if(rb){rb.removeAttribute('style');tb.appendChild(rb)}
  if(sb)sb.classList.add('qsb');
  [hp,row,tb,fb,sb,el('qFull'),el('qSearch'),el('quranList'),tr].forEach(function(n){if(n)qv.appendChild(n)});
- window.qFind=function(){if(!sb)return;var o=sb.classList.toggle('open');el('qFindT').classList.toggle('fv',o);if(o){si.focus();sb.scrollIntoView({block:'nearest',behavior:'smooth'})}};
+ window.qFind=function(){if(!sb)return;var o=sb.classList.toggle('open');el('qFindT').textContent=o?'✕ اقفل البحث':'🔎 دوّر على شيخ تاني';if(o){si.focus();sb.scrollIntoView({block:'nearest',behavior:'smooth'})}};
  function favs(){try{return JSON.parse(ls('lq_fav')||'[]')}catch(e){return[]}}
  function tidy(){var a=favs(),cur=typeof currentSheikh!=="undefined"?currentSheikh:"",on=a.some(function(f){return f.t==='b'&&f.k===cur}),b=el('qFavT');
   if(b){b.textContent=on?'⭐ في المفضلة':'☆ أضف للمفضلة';b.classList.toggle('fv',on)}
@@ -3284,7 +3284,7 @@ if(qv){var hp=qv.querySelector('p'),tr=qv.querySelector('.trtl'),rb=el('resBtn')
  function chip(){var o=row&&row.querySelector('button.on');if(o&&el('quranView').classList.contains('open'))try{o.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}
  var _fu=window.favUi;if(_fu)window.favUi=function(){_fu.apply(this,arguments);tidy()};
  var _ru=window.resUi;if(_ru)window.resUi=function(){_ru.apply(this,arguments);var b=el('resBtn');if(b){var on=b.classList.contains('on');b.textContent=on?'🔄 الاستكمال: شغّال':'⏹ الاستكمال: موقوف';b.title='لو قفلت وفتحت تاني، يكمّل التلاوة من حيث وقفت'}};
- var _fg=window.favGo;if(_fg)window.favGo=function(i){var f=favs()[i];if(f&&f.t!=='b'&&sb){sb.classList.add('open');el('qFindT').classList.add('fv')}return _fg.apply(this,arguments)};
+ var _fg=window.favGo;if(_fg)window.favGo=function(i){var f=favs()[i];if(f&&f.t!=='b'&&sb){sb.classList.add('open');el('qFindT').textContent='✕ اقفل البحث'}return _fg.apply(this,arguments)};
  var _bq=window.buildQuran;if(_bq)window.buildQuran=function(){_bq.apply(this,arguments);tidy();setTimeout(chip,60)};
  var _ss=window.setSheikh;if(_ss)window.setSheikh=function(){var r=_ss.apply(this,arguments);tidy();setTimeout(chip,60);return r};
  tidy();try{resUi()}catch(e){}}
@@ -3647,6 +3647,26 @@ html[data-th=fajr] #radioView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)
 #bnav{grid-template-columns:repeat(7,1fr)!important}
 #bnav button{font-size:9px!important;letter-spacing:-.3px}
 #bnav button i{font-size:17px!important}
+</style>
+<style id="v59css">
+/* v59: استماع القرآن أقل زحمة + البحث عن شيخ تاني واضح */
+#qSheikhRow{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px;margin:8px -12px 8px!important;padding:2px 12px 6px!important}
+#qSheikhRow button{flex:none!important;white-space:nowrap!important;font-size:13.5px!important;padding:9px 14px!important}
+#quranView #favBox{background:transparent!important;border:0!important;padding:0!important;margin:4px 0 8px!important}
+#quranView #favBox h5{color:inherit;opacity:1;font-size:13px}
+#quranView #favBox .favlist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px 4px}
+#quranView #favBox .favlist::-webkit-scrollbar{display:none}
+#quranView #favBox .favchip{flex:none}
+#quranView #favBox .favchip .rcb{white-space:nowrap;font-size:13.5px}
+#quranView #favBox .favchip small{display:none}
+#quranView #qTools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#quranView #qTools #qFindT{grid-column:1/-1;order:-1;font-size:17px;font-weight:800;padding:14px;background:#f0b95a!important;color:#2b2108!important;border-color:transparent!important}
+#quranView #qTools .fv:not(#qFindT){background:var(--card,#fff)!important;color:var(--tx,#222)!important;border-color:#f0b95a!important}
+#quranView .qsb{order:2;margin:0 0 12px}
+#quranView .qsb{background:var(--card,#fff8e1)!important;border-color:#f0b95a!important;color:var(--tx,#222)}
+#quranView .qsb h4{font-size:14px;color:var(--hc,#0f5132)!important}
+#quranView .qsb #rcSearch{width:100%;box-sizing:border-box;font-size:17px;padding:13px 16px;border-radius:999px;border:2px solid #c9932f;background:#fff;color:#14110a}
+#quranView #qFull{font-size:14px;padding:10px}
 </style>
 <script id="v31js">
 (function(){
