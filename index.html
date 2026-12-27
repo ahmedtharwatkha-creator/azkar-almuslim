@@ -1853,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=60;window.LQ_V=V;
+var V=61;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2084,7 +2084,7 @@ function build(){
  var ni=nowIdx(),d=DATA[ni],h='';
  h+='<div class="hm-arch"><div class="hm-g">'+greet()+'</div><div class="hm-v">﴿وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾</div><small>سورة طه · ١٣٠</small></div>';
  h+='<button class="hm-card hm-now" onclick="goCat('+ni+')"><span class="ic">'+ic(d.cat)+'</span><span class="tx"><small>وقتها دلوقتي</small><b>'+nm(d.cat)+'</b><small>'+d.items.length+' '+un(d)+'</small></span><span class="go">ابدأ ◀</span></button>';
- h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><small>قناة التلاوات</small><b>🎙️ تلاوات أحمد ثروت</b><small>اسمعها هنا أو تابع القناة على تليجرام</small></span><span class="bt"><span class="go">🎧 اسمع</span><a class="tgl" href="https://t.me/telawat_ahmed_tharwat" target="_blank" rel="noopener" onclick="event.stopPropagation()">تليجرام ↗</a></span></div>';
+ h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><small>قناة التلاوات</small><b>🎙️ تلاوات متنوعة</b><small>اسمعها هنا أو تابع القناة على تليجرام</small><small style="font-size:10px;opacity:.65">بصوت أحمد ثروت</small></span><span class="bt"><span class="go">🎧 اسمع</span><a class="tgl" href="https://t.me/telawat_ahmed_tharwat" target="_blank" rel="noopener" onclick="event.stopPropagation()">تليجرام ↗</a></span></div>';
  h+='<div class="hm-card hm-day"><div class="hd"><span>✨ ذكر اليوم</span><button onclick="hmNext()">ذكر تاني ↻</button></div><div class="zx" id="hmZx"></div><div class="zf" id="hmZf"></div><div class="za"><button onclick="hmShare()">📤 شارك</button><button onclick="hmCopy()">📋 انسخ</button><button onclick="openNoor()">📿 سبّح</button></div></div>';
  h+='<div class="hm-h">الأقسام</div><div class="hm-tiles">';
  [0,1,2,3,4,5,6,7,8].forEach(function(i){var c=DATA[i];if(!c)return;h+='<button class="hm-t'+(i===ni?' now':'')+'" onclick="goCat('+i+')"><i>'+ic(c.cat)+'</i><b>'+nm(c.cat)+'</b><small>'+c.items.length+' '+un(c)+'</small></button>'});
@@ -3566,9 +3566,9 @@ function dur(s){s=Math.round(+s||0);if(!s)return'';var m=Math.floor(s/60),x=s%60
 var MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function dt(d){var p=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return p?ar(+p[3])+' '+MO[+p[2]-1]+' '+ar(p[1]):''}
 function toast(t){try{if(window.riToast){riToast(t);return}}catch(e){}}
-// ===== قسم تلاوات أحمد ثروت =====
+// ===== قسم التلاوات =====
 var v=document.createElement('div');v.id='twView';
-v.innerHTML='<div class="rin"><div class="rtop"><span></span><b>🎙️ تلاوات أحمد ثروت</b><button class="rx" onclick="twClose()">✕ اقفل</button></div><div id="twBody"></div></div>';
+v.innerHTML='<div class="rin"><div class="rtop"><span></span><b>🎙️ تلاوات متنوعة</b><button class="rx" onclick="twClose()">✕ اقفل</button></div><div id="twBody"></div></div>';
 document.body.appendChild(v);
 function load(){
  return fetch('telawat/list.json?_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
@@ -3577,7 +3577,7 @@ function load(){
 function url(it){return new URL(it.f,location.href).href}
 function playing(){var a=el('au');if(!a||!L)return -1;var s=a.currentSrc||a.src;for(var i=0;i<L.length;i++)if(s===url(L[i]))return i;return -1}
 function render(){
- var h='<div class="ri-hero"><h3 style="margin:0 0 4px">تلاوات أحمد ثروت</h3><p style="margin:0 0 10px">تلاوات من القرآن الكريم بصوته، من قناته على تليجرام. أي تلاوة جديدة بتنزل في القناة بتظهر هنا لوحدها.</p><div class="rbtns">';
+ var h='<div class="ri-hero"><h3 style="margin:0 0 4px">تلاوات متنوعة</h3><small style="display:block;font-size:11px;opacity:.65;margin:0 0 4px">بصوت أحمد ثروت</small><p style="margin:0 0 10px">تلاوات من القرآن الكريم من قناة تليجرام. أي تلاوة جديدة بتنزل في القناة بتظهر هنا لوحدها.</p><div class="rbtns">';
  if(L.length)h+='<button class="ri-b" onclick="twPlay(0)">▶ اسمع الأحدث</button>';
  h+='<a class="tw-tg" href="'+CH+'" target="_blank" rel="noopener">تابع القناة على تليجرام ↗</a></div></div>';
  if(!L.length)h+='<div class="ri-empty">التلاوات لسه بتتجهّز هنا. لحد ما تظهر، تقدر تسمعها على القناة في تليجرام.</div>';
@@ -3587,8 +3587,8 @@ function render(){
 function mark(){var p=playing(),a=el('au'),on=a&&!a.paused;document.querySelectorAll('#twView .ri-row').forEach(function(r){var me=+r.dataset.i===p;r.classList.toggle('cur',me);var b=r.querySelector('.ri-pl');if(b)b.textContent=me&&on?'🔊 شغّال':'▶ استمع'})}
 window.twOpen=function(){v.classList.add('open');v.scrollTop=0;if(!L)el('twBody').innerHTML='<div class="ri-load">⏳ جاري تحميل التلاوات…</div>';load().then(render)};
 window.twClose=function(){v.classList.remove('open')};
-window.twPlay=function(i){if(!L||!L[i])return;cur=i;window.startPlay(url(L[i]),(L[i].t||'تلاوة')+' - أحمد ثروت',CH,null);
- try{var ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:L[i].t||'تلاوة',artist:'أحمد ثروت',album:'لعلّك ترضى'});
+window.twPlay=function(i){if(!L||!L[i])return;cur=i;window.startPlay(url(L[i]),(L[i].t||'تلاوة')+' - تلاوات متنوعة',CH,null);
+ try{var ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:L[i].t||'تلاوة',artist:'تلاوات متنوعة',album:'لعلّك ترضى'});
   ms.setActionHandler('nexttrack',i+1<L.length?function(){twPlay(i+1)}:null);ms.setActionHandler('previoustrack',i>0?function(){twPlay(i-1)}:null)}catch(e){}
  mark()};
 var a=el('au');
