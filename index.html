@@ -1821,7 +1821,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 58 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 62 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1853,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=61;window.LQ_V=V;
+var V=62;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2091,8 +2091,9 @@ function build(){
  h+='</div>';
  var sn=streak();
  h+='<div class="hm-st"><div><b>'+(sn?'🔥 '+sn:'🌱')+'</b><span>'+(sn?'يوم متواصل':'ابدأ سلسلتك')+'</span></div><div><b>'+DATA.length+'</b><span>قسم أذكار</span></div><div><b>١١٤</b><span>سورة بصوت ٩+ شيوخ</span></div></div>';
- h+='<div class="hm-card hm-dua"><div class="dt">🤲 ادعُ لوالديك</div><div class="dv">﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</div><button onclick="openShare()">📤 شارك الصفحة صدقة جارية</button></div>';
- el('home').innerHTML=h;dayUi();
+ h+='<div class="hm-card hm-dua" id="pushCard" style="display:none"></div>';
+h+='<div class="hm-card hm-dua"><div class="dt">🤲 ادعُ لوالديك</div><div class="dv">﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</div><button onclick="openShare()">📤 شارك الصفحة صدقة جارية</button></div>';
+ el('home').innerHTML=h;dayUi();try{window.pushUi&&pushUi()}catch(e){}
 }
 var home=document.createElement('section');home.id='home';
 if(pr)pr.insertAdjacentElement('afterend',home);else w.insertBefore(home,w.firstChild);
@@ -3741,6 +3742,31 @@ function row(){var w=document.createElement('div');w.className='pvol';w.innerHTM
 ['playerBar','hdBar'].forEach(function(id){var p=document.getElementById(id),c=p&&p.querySelector('.pctl');if(c)c.parentNode.insertBefore(row(),c.nextSibling)});
 var rad=document.getElementById('rad');if(rad)rad.parentNode.insertBefore(row(),rad);
 apply();auds.forEach(function(a){a.addEventListener('play',function(){a.volume=v})});
+})();
+</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer onerror="void 0"></script>
+<script id="v62js">
+(function(){
+var APP='5f6f1bcf-4de4-4ab2-b6ec-b6f8b97fc5f4',BASE=location.pathname.replace(/[^\/]*$/,''),os=null,busy=false;
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+function supported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function state(){if(!os)return 'wait';try{if(Notification.permission==='denied')return 'denied';return(os.User.PushSubscription.optedIn&&Notification.permission==='granted')?'on':'off'}catch(e){return 'off'}}
+window.pushUi=function(){var c=document.getElementById('pushCard');if(!c)return;if(!supported()){c.style.display='none';return}
+ var st=state(),t='',b='';
+ if(st==='on'){t='🔔 إشعارات الأذكار والآيات شغّالة ✅';b='<button onclick="pushToggle()">إيقاف الإشعارات</button>'}
+ else if(st==='denied'){t='🔕 الإشعارات مقفولة من إعدادات المتصفح للموقع ده. افتح إعدادات الموقع وفعّلها.';b=''}
+ else if(st==='wait'){t='🔔 إشعارات الأذكار والآيات الجديدة';b='<button onclick="pushToggle()">فعّل الإشعارات</button>'}
+ else{t='🔔 عايز يوصلك إشعار لما نضيف أذكار أو آيات جديدة؟';b='<button onclick="pushToggle()">فعّل الإشعارات</button>'}
+ c.style.display='';c.innerHTML='<div class="dt">'+t+'</div>'+(b?'<div style="margin-top:10px">'+b+'</div>':'')+'<div id="pushMsg" style="font-size:12px;opacity:.75;margin-top:8px"></div>'};
+function msg(m){var e=document.getElementById('pushMsg');if(e)e.textContent=m}
+window.pushToggle=function(){if(busy)return;busy=true;
+ if(!os){msg('جاري تجهيز الإشعارات… اتأكد من النت وجرّب بعد ثواني.');busy=false;return}
+ var on=state()==='on';
+ var p=on?os.User.PushSubscription.optOut():os.Notifications.requestPermission().then(function(){return Notification.permission==='granted'?os.User.PushSubscription.optIn():null});
+ Promise.resolve(p).then(function(){pushUi();if(!on&&Notification.permission==='granted')msg('تمام، هيوصلك إشعار لما نضيف جديد.');if(!on&&Notification.permission==='default')msg('لو ما ظهرتش نافذة الإذن، فعّلها من إعدادات الموقع.')}).catch(function(){msg('حصلت مشكلة، جرّب تاني.')}).then(function(){busy=false})};
+OneSignalDeferred.push(function(OneSignal){
+ return OneSignal.init({appId:APP,serviceWorkerPath:BASE+'push/OneSignalSDKWorker.js',serviceWorkerParam:{scope:BASE+'push/'},notifyButton:{enable:false},allowLocalhostAsSecureOrigin:true}).then(function(){os=OneSignal;pushUi();try{OneSignal.User.PushSubscription.addEventListener('change',function(){pushUi()})}catch(e){}}).catch(function(e){try{console.warn('push init',e)}catch(_){}})});
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){window.pushUi()},400)});
 })();
 </script>
 </body>
