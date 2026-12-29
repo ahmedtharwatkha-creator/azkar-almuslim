@@ -1446,6 +1446,7 @@ window.addEventListener('appinstalled',()=>{_dip=null;const b=document.getElemen
 if(_isStd()){const b=document.getElementById('instBtn');if(b)b.style.display='none'}
 function _inShow(h){document.getElementById('inBody').innerHTML=h;document.getElementById('inModal').style.display='flex'}
 async function installApp(){
+if(/Android/.test(navigator.userAgent)&&!/LQApp/.test(navigator.userAgent)){try{localStorage.setItem('lq_apk_got','1')}catch(e){}let v='1.5';try{v=(await(await fetch('version.json?_='+Date.now(),{cache:'no-store'})).json()).app||v}catch(e){}location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+v+'/la3allak-tarda.apk';return}
 if(_dip){try{_dip.prompt();const ch=await _dip.userChoice;_dip=null;if(ch&&ch.outcome==='accepted')return}catch(e){_dip=null}}
 const ua=navigator.userAgent;
 if(/Electron|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|TikTok|Snapchat|; wv\)/i.test(ua)){_inShow('<b>المتصفح ده (جوه تطبيق) مش بيدعم التثبيت.</b><br>افتح الرابط في <b>Chrome</b> أو <b>Edge</b> (أو <b>Safari</b> على الآيفون) وبعدين اضغط الزر تاني وهيتثبت بجد.<br><button onclick="navigator.clipboard&&navigator.clipboard.writeText(SH_URL);this.textContent=\'✅ اتنسخ الرابط\'" style="margin-top:8px;border:0;border-radius:10px;padding:8px 14px;background:#e8c55a;font-weight:800;font-family:inherit;cursor:pointer">🔗 نسخ الرابط</button>');return}
@@ -1852,7 +1853,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=65;window.LQ_V=V;
+var V=66;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2026,7 +2027,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)pos(
 (function(){
 if(/LQApp/.test(navigator.userAgent))return;
 var std=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-if(std)return;
+if(std&&!/Android/.test(navigator.userAgent))return;
 try{if(sessionStorage.getItem('lq_ix2')==='1')return}catch(e){}
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua),mob=ios||and||navigator.maxTouchPoints>1;
 var el=document.createElement('div');el.id='instTop';
@@ -2037,7 +2038,7 @@ function ibh(){document.documentElement.style.setProperty('--ibh',el.classList.c
 var got=false;try{got=localStorage.getItem('lq_apk_got')==='1'}catch(e){}
 if(and&&got)return;
 if(and){var ib=el.querySelector('.ib2');el.querySelector('.it').innerHTML='📲 ثبّت تطبيق «لعلّك ترضى»<small>بيأذّن حتى وهو مقفول</small>';
- ib.removeAttribute('onclick');ib.onclick=function(){try{localStorage.setItem('lq_apk_got','1')}catch(e){}fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(j){el.classList.remove('show');ibh();location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+(j.app||'1.5')+'/la3allak-tarda.apk'})}}
+ ib.addEventListener('click',function(){el.classList.remove('show');ibh()})}
 if(mob){el.classList.add('show');ibh()}
 window.addEventListener('beforeinstallprompt',function(){el.classList.add('show');ibh()});window.addEventListener('resize',ibh);setTimeout(ibh,300);
 window.instTopHide=function(){el.classList.remove('show');ibh();try{sessionStorage.setItem('lq_ix2','1')}catch(e){}};
