@@ -1852,7 +1852,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=64;window.LQ_V=V;
+var V=65;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2024,6 +2024,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)pos(
 </script>
 <script id="v24js">
 (function(){
+if(/LQApp/.test(navigator.userAgent))return;
 var std=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 if(std)return;
 try{if(sessionStorage.getItem('lq_ix2')==='1')return}catch(e){}
@@ -2032,6 +2033,11 @@ var el=document.createElement('div');el.id='instTop';
 el.innerHTML='<div class="it">📲 ثبّت «لعلّك ترضى» على شاشتك<small>تفتح بضغطة زي أي تطبيق، وتشتغل من غير نت</small></div><button class="ib2" onclick="installApp()">ثبّت</button><button class="ix2" aria-label="إخفاء" onclick="instTopHide()">✕</button>';
 document.body.insertBefore(el,document.body.firstChild);
 function ibh(){document.documentElement.style.setProperty('--ibh',el.classList.contains('show')?el.offsetHeight+'px':'0px')}
+// أندرويد: نعرض تطبيق الأندرويد (بيأذّن وهو مقفول) بدل تثبيت الصفحة
+var got=false;try{got=localStorage.getItem('lq_apk_got')==='1'}catch(e){}
+if(and&&got)return;
+if(and){var ib=el.querySelector('.ib2');el.querySelector('.it').innerHTML='📲 ثبّت تطبيق «لعلّك ترضى»<small>بيأذّن حتى وهو مقفول</small>';
+ ib.removeAttribute('onclick');ib.onclick=function(){try{localStorage.setItem('lq_apk_got','1')}catch(e){}fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(j){el.classList.remove('show');ibh();location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+(j.app||'1.5')+'/la3allak-tarda.apk'})}}
 if(mob){el.classList.add('show');ibh()}
 window.addEventListener('beforeinstallprompt',function(){el.classList.add('show');ibh()});window.addEventListener('resize',ibh);setTimeout(ibh,300);
 window.instTopHide=function(){el.classList.remove('show');ibh();try{sessionStorage.setItem('lq_ix2','1')}catch(e){}};
@@ -3787,6 +3793,22 @@ function tick(){
   document.body.appendChild(d);return true});
 }
 setTimeout(tick,2500);setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+})();
+</script>
+<script id="v65js">
+// جوه تطبيق الأندرويد: لو فيه APK أحدث (version.json -> app) يظهر تنبيه تحديث.
+// مهم: أي APK جديد لازم يبعت LQApp/<رقم إصداره> في الـ User-Agent. الإصدارات لحد 1.5 كلها بتبعت LQApp/1.0.
+(function(){
+var m=/LQApp\/([\d.]+)/.exec(navigator.userAgent);if(!m)return;
+var have=m[1]==='1.0'?'1.5':m[1];
+function newer(a,b){a=a.split('.');b=b.split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false}
+fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+ if(!j.app||!newer(j.app,have))return;
+ var d=document.createElement('div');d.id='apkUpd';d.className='hm-card';
+ d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:9998;display:flex;align-items:center;gap:10px;padding:12px';
+ d.innerHTML='<b style="flex:1">🆕 فيه تحديث للتطبيق ('+j.app+')، لازم تثبّته</b><button style="border:0;border-radius:999px;background:var(--pr);color:#fff;font:800 13px Cairo,sans-serif;padding:9px 15px">حدّث</button>';
+ d.querySelector('button').onclick=function(){location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+j.app+'/la3allak-tarda.apk'};
+ document.body.appendChild(d)}).catch(function(){});
 })();
 </script>
 </body>
