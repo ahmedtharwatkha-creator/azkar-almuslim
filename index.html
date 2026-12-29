@@ -730,11 +730,10 @@ body:not(.vhome) #home{display:none}
 .hm-now .ic{width:54px;height:54px;border-radius:17px;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
 .hm-now .tx{flex:1;min-width:0;line-height:1.5}.hm-now .tx small{display:block;opacity:.7;font-size:12px}.hm-now .tx b{display:block;font-size:16.5px}
 .hm-now .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px}
-.hm-tg{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:13px;text-decoration:none;background:linear-gradient(135deg,#e8f6fd,#d3edfa)!important;border:1.5px solid #8fd0f0!important;color:#0b3c55!important}
+.hm-tg{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:13px;text-decoration:none}
 .hm-tg .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#37aee2,#1e96c8);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(34,158,217,.35)}
-.hm-tg .tx{flex:1;min-width:0;line-height:1.5}.hm-tg .tx small{display:block;font-size:12px;color:#2a6f91}.hm-tg .tx b{display:block;font-size:16.5px;color:#0b3c55}
-.hm-tg .go{flex:none;background:#229ed9;color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px}
-html[data-th=night] .hm-tg{background:linear-gradient(135deg,#10283a,#0d2232)!important;border-color:#1f5f82!important}html[data-th=night] .hm-tg .tx b{color:#e6f5fd}html[data-th=night] .hm-tg .tx small{color:#8cc8e6}
+.hm-tg .tx{flex:1;min-width:0;line-height:1.5}.hm-tg .tx small{display:block;font-size:12px;opacity:.7}.hm-tg .tx b{display:block;font-size:16.5px}
+.hm-tg .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px}
 .hm-day{padding:15px 15px 12px}
 .hm-day .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--gd);font-size:14px}
 .hm-day .hd button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;opacity:.8;font-size:12.5px}
@@ -1853,7 +1852,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=62;window.LQ_V=V;
+var V=63;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3525,8 +3524,7 @@ window.pGo=function(){
 <style id="v54css">
 .hm-tg{cursor:pointer}
 .hm-tg .bt{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
-.hm-tg .tgl{font-size:12px;font-weight:800;color:#1b7fb3;text-decoration:none;text-align:center;padding:4px 10px;border-radius:999px;border:1px solid #8fd0f0;background:rgba(255,255,255,.6)}
-html[data-th=night] .hm-tg .tgl{color:#8cc8e6;background:transparent;border-color:#1f5f82}
+.hm-tg .tgl{font-size:12px;font-weight:800;color:var(--tx);text-decoration:none;text-align:center;padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--sf,transparent)}
 #twView{position:fixed;inset:0;z-index:61;display:none;overflow:auto;padding:12px 12px 200px;background:var(--bg,#f6f1e7);color:var(--tx)}
 #twView.open{display:block}
 html[data-th=fajr] #twView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)}
