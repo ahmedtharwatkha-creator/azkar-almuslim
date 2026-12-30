@@ -32,10 +32,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-l3.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-l3-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-l3-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-l3.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-web.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="لعلّك ترضى">
+<meta name="apple-mobile-web-app-title" content="ترضى (ويب)">
 <meta name="claude:search" content="An Arabic, right-to-left Islamic dhikr page with morning, evening, sleep, wake-up, prayer, wudu, travel and other daily supplications. Users tap counters and checkmarks to track progress, play recitations by several sheikhs, use a dhikr counter, and add daily reminders to their calendar. Mobile-friendly, styled as a green and gold prayer app." />
 <!-- 
   رسالة لكلود:
@@ -726,14 +726,14 @@ body:not(.vhome) #home{display:none}
 .hm-v{font-family:Amiri,serif;font-size:24px;line-height:1.95}
 .hm-arch small{display:block;font-size:12px;margin-top:6px;color:var(--gd);font-weight:700}
 .hm-card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad,22px);box-shadow:var(--sh);color:var(--tx);margin-bottom:12px}
-.hm-now{display:flex;align-items:center;gap:12px;width:100%;cursor:pointer;text-align:right;padding:13px;font-family:inherit}
-.hm-now .ic{width:54px;height:54px;border-radius:17px;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
-.hm-now .tx{flex:1;min-width:0;line-height:1.5}.hm-now .tx small{display:block;opacity:.7;font-size:12px}.hm-now .tx b{display:block;font-size:16.5px}
-.hm-now .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px}
+.hm-now{display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;text-align:right;padding:10px 12px;font-family:inherit}
+.hm-now .ic{width:40px;height:40px;border-radius:13px;background:var(--gd);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.hm-now .tx{flex:1;min-width:0;line-height:1.35}.hm-now .tx small{display:block;opacity:.7;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-now .tx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-now .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:12.5px}
 .hm-tg{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:13px;text-decoration:none}
-.hm-tg .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#37aee2,#1e96c8);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(34,158,217,.35)}
-.hm-tg .tx{flex:1;min-width:0;line-height:1.5}.hm-tg .tx small{display:block;font-size:12px;opacity:.7}.hm-tg .tx b{display:block;font-size:16.5px}
-.hm-tg .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:9px 15px;font-weight:800;font-size:13px}
+.hm-tg .ic{width:40px;height:40px;border-radius:50%;background:linear-gradient(160deg,#37aee2,#1e96c8);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(34,158,217,.35)}
+.hm-tg .tx{flex:1;min-width:0;line-height:1.3}.hm-tg .tx small{display:block;font-size:11px;opacity:.7}.hm-tg .tx b{display:block;font-size:14px}
+.hm-tg .go{flex:none;background:var(--pr);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px}
 .hm-day{padding:15px 15px 12px}
 .hm-day .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--gd);font-size:14px}
 .hm-day .hd button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;opacity:.8;font-size:12.5px}
@@ -1855,7 +1855,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=68;window.LQ_V=V;
+var V=71;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2060,10 +2060,10 @@ window.forceUpdate=function(){if(window.lqHardUpdate){return lqHardUpdate(LQ_V)}
 // مربع «برنامج لعلّك ترضى» الثابت في الرئيسية (في الصفحة وجوه التطبيق)
 window.apkBox=function(){
  var ua=navigator.userAgent,m=/LQApp\/([\d.]+)/.exec(ua),and=/Android/.test(ua),t,sub,btn,act;
- if(m){t='أنت فاتح برنامج «لعلّك ترضى» ✅';sub='ابعته لحد بتحبه وخليه صدقة جارية';btn='📤 ابعت البرنامج';act='apkShare()'}
- else if(and){t='لعلّك ترضى ليها برنامج';sub='أندرويد (APK) • بيأذّن حتى وهو مقفول';btn='⬇ حمّل البرنامج';act='installApp()'}
- else{t='لعلّك ترضى ليها برنامج';sub='للأندرويد (APK) • ابعت الرابط لموبايلك';btn='📤 ابعت الرابط';act='apkShare()'}
- return '<div class="hm-card hm-now hm-apk" style="border:2px solid var(--gd);cursor:default"><span class="ic">📱</span><span class="tx"><b>'+t+'</b><small>'+sub+'</small></span><button class="go" style="border:0;font-family:inherit;cursor:pointer" onclick="'+act+'">'+btn+'</button></div>'};
+ if(m){t='📱 أنت فاتح البرنامج ✅';sub='ابعته لحد بتحبه، صدقة جارية';btn='📤 ابعت';act='apkShare()'}
+ else if(and){t='ليها برنامج أندرويد 📱';sub='بيأذّن حتى وهو مقفول';btn='⬇ حمّل';act='installApp()'}
+ else{t='ليها برنامج أندرويد 📱';sub='ابعت الرابط لموبايلك';btn='📤 ابعت الرابط';act='apkShare()'}
+ return '<div class="hm-card hm-now hm-apk" style="border:1.5px solid var(--gd);cursor:default"><span class="ic" style="font-size:18px">📱</span><span class="tx"><b>'+t+'</b><small>'+sub+'</small></span><button class="go" style="border:0;font-family:inherit;cursor:pointer;white-space:nowrap" onclick="'+act+'">'+btn+'</button></div>'};
 window.apkShare=function(){
  var url='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/latest/download/la3allak-tarda.apk',txt='برنامج «لعلّك ترضى» للأندرويد: أذكار وقرآن ومؤذن';
  var copy=function(){var done=function(){alert('اتنسخ رابط البرنامج ✅')};if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt('رابط البرنامج',url)});else prompt('رابط البرنامج',url)};
@@ -2106,7 +2106,7 @@ function build(){
  h+='<div class="hm-arch"><div class="hm-g">'+greet()+'</div><div class="hm-v">﴿وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾</div><small>سورة طه · ١٣٠</small></div>';
  h+=apkBox();
  h+='<button class="hm-card hm-now" onclick="goCat('+ni+')"><span class="ic">'+ic(d.cat)+'</span><span class="tx"><small>وقتها دلوقتي</small><b>'+nm(d.cat)+'</b><small>'+d.items.length+' '+un(d)+'</small></span><span class="go">ابدأ ◀</span></button>';
- h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><small>قناة التلاوات</small><b>🎙️ تلاوات متنوعة</b><small>اسمعها هنا أو تابع القناة على تليجرام</small><small style="font-size:10px;opacity:.65">بصوت أحمد ثروت</small></span><span class="bt"><span class="go">🎧 اسمع</span><a class="tgl" href="https://t.me/telawat_ahmed_tharwat" target="_blank" rel="noopener" onclick="event.stopPropagation()">تليجرام ↗</a></span></div>';
+ h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><b>🎙️ تلاوات متنوعة</b><small>بصوت أحمد ثروت</small></span><span class="bt"><span class="go">🎧 اسمع</span></span></div>';
  h+='<div class="hm-card hm-day"><div class="hd"><span>✨ ذكر اليوم</span><button onclick="hmNext()">ذكر تاني ↻</button></div><div class="zx" id="hmZx"></div><div class="zf" id="hmZf"></div><div class="za"><button onclick="hmShare()">📤 شارك</button><button onclick="hmCopy()">📋 انسخ</button><button onclick="openNoor()">📿 سبّح</button></div></div>';
  h+='<div class="hm-h">الأقسام</div><div class="hm-tiles">';
  [0,1,2,3,4,5,6,7,8].forEach(function(i){var c=DATA[i];if(!c)return;h+='<button class="hm-t'+(i===ni?' now':'')+'" onclick="goCat('+i+')"><i>'+ic(c.cat)+'</i><b>'+nm(c.cat)+'</b><small>'+c.items.length+' '+un(c)+'</small></button>'});
@@ -3546,8 +3546,7 @@ window.pGo=function(){
 </script>
 <style id="v54css">
 .hm-tg{cursor:pointer}
-.hm-tg .bt{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none}
-.hm-tg .tgl{font-size:12px;font-weight:800;color:var(--tx);text-decoration:none;text-align:center;padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--sf,transparent)}
+.hm-tg .bt{display:flex;align-items:center;flex:none}
 #twView{position:fixed;inset:0;z-index:61;display:none;overflow:auto;padding:12px 12px 200px;background:var(--bg,#f6f1e7);color:var(--tx)}
 #twView.open{display:block}
 html[data-th=fajr] #twView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)}
