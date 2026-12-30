@@ -1855,7 +1855,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=71;window.LQ_V=V;
+var V=72;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3687,7 +3687,7 @@ html[data-th=fajr] #radioView{background:linear-gradient(160deg,#dfe9f3,#e9e3f1)
 (function(){
 var R={eg:{n:'إذاعة القرآن الكريم من القاهرة',u:'https://stream.radiojar.com/8s5u5tpdtwzuv'},sa:{n:'إذاعة القرآن الكريم من السعودية',u:'https://stream.radiojar.com/0tpy1h0kxtzuv'}};
 var r=document.getElementById('rad'),au=document.getElementById('au'),cur=null,tm=null,tries=0,ms=('mediaSession' in navigator)?navigator.mediaSession:null;
-function st(t){var e=document.getElementById('radSt');if(e)e.textContent=t}
+function st(t,retry){var e=document.getElementById('radSt');if(!e)return;e.textContent=t;if(retry){var b=document.createElement('button');b.type='button';b.textContent='🔁 إعادة المحاولة';b.style.cssText='margin-inline-start:8px;background:var(--pr,#14532d);color:#fff;border:0;border-radius:20px;padding:4px 12px;font-size:12.5px;cursor:pointer';b.onclick=function(){tries=0;st('⏳ جاري إعادة المحاولة…');recover()};e.appendChild(b)}}
 function ui(){['eg','sa'].forEach(function(k){var b=document.getElementById(k==='eg'?'radEG':'radSA');if(b){var on=cur===k&&!r.paused;b.classList.toggle('on',on);var pl=b.querySelector('.pl');if(pl)pl.textContent=on?'⏹':'▶'}})}
 function meta(){if(!ms||!window.MediaMetadata||!cur)return;try{ms.metadata=new MediaMetadata({title:R[cur].n,artist:'بث مباشر · لعلّك ترضى',artwork:[{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 function handlers(){if(!ms)return;
@@ -3695,7 +3695,7 @@ function handlers(){if(!ms)return;
  try{ms.setActionHandler('pause',function(){r.pause()})}catch(e){}
  try{ms.setActionHandler('stop',function(){radStop()})}catch(e){}
  ['seekto','seekbackward','seekforward','previoustrack','nexttrack'].forEach(function(x){try{ms.setActionHandler(x,null)}catch(e){}})}
-function radGo(){if(!cur)return;tries=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.')})}
+function radGo(){if(!cur)return;tries=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.',true)})}
 function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.')}
 window.radPlay=function(k){
  if(cur===k&&!r.paused){radStop();return}
@@ -3705,12 +3705,15 @@ window.radPlay=function(k){
  try{document.getElementById('hdBar').classList.remove('show')}catch(e){}
  cur=k;r.src=R[k].u;st('⏳ جاري الاتصال بـ '+R[k].n+'…');meta();handlers();ui();radGo()};
 r.addEventListener('playing',function(){if(tm){clearTimeout(tm);tm=null}tries=0;st('🔴 بث مباشر · '+(cur?R[cur].n:''));meta();handlers();if(ms)try{ms.playbackState='playing'}catch(e){}ui()});
-r.addEventListener('pause',function(){if(cur)st('⏸ متوقف مؤقتًا');if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
+r.addEventListener('pause',function(){if(!cur)return;st('⏸ متوقف مؤقتًا',true);if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
 ['waiting','stalled'].forEach(function(e){r.addEventListener(e,function(){if(!cur||tm)return;st('⏳ جاري تحميل البث…');tm=setTimeout(function(){tm=null;if(cur&&!r.paused&&r.readyState<3)recover()},8000)})});
 r.addEventListener('error',function(){if(cur)setTimeout(recover,1500)});
-window.addEventListener('online',function(){if(cur&&!r.paused&&r.readyState<3)recover()});
-function recover(){if(!cur)return;if(++tries>4){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.');return}
- r.src=R[cur].u;r.load();var p=r.play();if(p&&p.catch)p.catch(function(){})}
+window.addEventListener('online',function(){if(cur&&(r.paused||r.readyState<3))recover()});
+function recover(){if(!cur)return;if(++tries>7){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.',true);return}
+ st('⏳ جاري إعادة المحاولة ('+tries+')…');
+ var k=cur,url=R[k].u+(R[k].u.indexOf('?')>-1?'&':'?')+'_r='+Date.now();
+ setTimeout(function(){if(cur!==k)return;r.src=url;r.load();var p=r.play();if(p&&p.catch)p.catch(function(){})},Math.min(900*tries,4000))}
+window.radRetry=function(){tries=0;if(cur)recover()};
 var ahd=document.getElementById('auh');if(ahd)ahd.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.')}if(window.hMeta)hMeta()});
 // لو اتشغّلت تلاوة عادية، وقّف الإذاعة وارجّع أزرار قفل الشاشة للتلاوة
 if(au)au.addEventListener('play',function(){if(cur){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.');
