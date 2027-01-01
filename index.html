@@ -1859,7 +1859,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=82;window.LQ_V=V;
+var V=83;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3896,6 +3896,71 @@ var r=1;try{r=+localStorage.getItem('lq_speed')||1}catch(e){}if(R.indexOf(r)<0)r
 function set(){a.preservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;b.textContent=r+'×';b.style.background=r>1?'var(--gd)':'';b.style.color=r>1?'#2b2108':''}
 window.qSpeed=function(){r=R[(R.indexOf(r)+1)%R.length];try{localStorage.setItem('lq_speed',r)}catch(e){}set()};
 set()})();
+</script>
+<style id="v83css">
+#quranView #qSheikhRow,#quranView #qFindT,#quranView #qFavT,#quranView #favBox,#quranView .qsb h4{display:none!important}
+#quranView #qTools{grid-template-columns:1fr}
+#qDD{order:1;margin:10px 0 8px}
+#qDDb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:16px;border:2px solid #c9932f;background:var(--card,#fff);color:var(--tx,#14110a);font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:right}
+#qDDl{display:none;margin-top:6px;border:1px solid var(--bd,#ddd);border-radius:16px;background:var(--card,#fff);max-height:55vh;overflow:auto}
+#qDD.open #qDDl{display:block}
+.qrow{display:flex;align-items:stretch;border-bottom:1px solid var(--bd,#eee)}
+.qrow:last-child{border-bottom:0}
+.qrow button{border:0;background:none;color:var(--tx,#14110a);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:12px 14px}
+.qrow .qn{flex:1;text-align:right}
+.qrow.on .qn{color:var(--hc,#0f5132);font-weight:900}
+.qrow .qs{flex:none;font-size:12px;white-space:nowrap;border-right:1px solid var(--bd,#eee)}
+.qrow .qs.fv{background:#f0b95a;color:#2b2108}
+#quranView .qsb{display:block!important;background:none!important;border:0!important;padding:0!important;order:2}
+#quranView .qsb #rcSearch{background:#fff!important;color:#14110a!important;font-size:18px;padding:16px 20px}
+#quranView .qsb #rcSearch::placeholder{color:#444}
+#quranView #rcRes .qlist{width:100%;flex:0 0 100%;margin-top:6px;border:1px solid var(--bd,#ddd);border-radius:16px;background:var(--card,#fff);max-height:55vh;overflow:auto}
+#quranView .trtl{position:static;width:46px;height:46px;min-width:46px;border-radius:50%!important;padding:0!important;margin:0 8px!important;justify-content:center;margin-inline-start:auto!important}
+#quranView .trtl .trtl-tx,#quranView .trtl .trtl-go{display:none}
+#quranView .trtl .trtl-ic{background:none;width:auto;height:auto;font-size:22px}
+</style>
+<script id="v83js">
+// ترتيب صفحة الاستماع: قايمة منسدلة للمشايخ بنجمة مفضلة، وخانة «ابحث عن شيخ»، وأيقونة «ترتيل» فوق
+(function(){
+var view=document.getElementById('quranView'),row=document.getElementById('qSheikhRow'),si=document.getElementById('rcSearch');if(!view||!row||!si)return;
+var qv=row.parentNode,dd=document.createElement('div');dd.id='qDD';
+dd.innerHTML='<button id="qDDb" type="button" aria-expanded="false"></button><div id="qDDl"></div>';qv.insertBefore(dd,row);
+var head=view.firstElementChild,x=head&&head.querySelector('button'),tr=view.querySelector('.trtl');
+if(head&&x&&tr){tr.title='راجع حفظك بصوتك (تطبيق ترتيل)';tr.setAttribute('aria-label',tr.title);head.insertBefore(tr,x)}
+si.placeholder='🔎 ابحث عن شيخ';si.setAttribute('aria-label','ابحث عن شيخ');
+function favs(){try{return JSON.parse(localStorage.getItem('lq_fav')||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem('lq_fav',JSON.stringify(a))}catch(e){}}
+function line(name,on,fav,pick,star){return '<div class="qrow'+(on?' on':'')+'"><button type="button" class="qn" '+pick+'>'+_esc(name)+'</button><button type="button" class="qs'+(fav?' fv':'')+'" '+star+'>'+(fav?'⭐ في المفضلة':'☆ أضف للمفضلة')+'</button></div>'}
+function draw(){var a=favs(),isB=function(k){return a.some(function(f){return f.t==='b'&&f.k===k})};
+ var L=SHEIKHS.slice().sort(function(p,q){return isB(q.k)-isB(p.k)}),h='';
+ a.forEach(function(f,i){if(f.t==='r')h+=line(f.name+(f.mn?' — '+f.mn:''),false,true,'data-go="'+i+'"','data-del="'+i+'"')});
+ L.forEach(function(s){h+=line(s.name,s.k===currentSheikh,isB(s.k),'data-k="'+s.k+'"','data-fav="'+s.k+'"')});
+ document.getElementById('qDDl').innerHTML=h;
+ document.getElementById('qDDb').innerHTML='<span>🎙️ '+_esc(SHEIKH_NAMES[currentSheikh])+'</span><span>▾</span>'}
+function open(o){dd.classList.toggle('open',o);document.getElementById('qDDb').setAttribute('aria-expanded',o)}
+dd.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='qDDb'){open(!dd.classList.contains('open'));return}
+ var d=b.dataset;
+ if(d.k){open(false);setSheikh(d.k)}
+ else if(d.fav){favB(d.fav)}
+ else if(d.go){open(false);favGo(+d.go)}
+ else if(d.del){favDel(+d.del)}
+ draw()});
+// نتايج البحث: قايمة، وجنب كل اسم «أضف للمفضلة»
+function best(r){return r.moshaf.slice().sort(function(a,b){return((/مرتل/.test(b.name)?1:0)-(/مرتل/.test(a.name)?1:0))||(b.surah_total-a.surah_total)})[0]}
+function decorate(){var res=document.getElementById('rcRes'),bs=res.querySelectorAll(':scope > button[onclick^="rcPick("]');if(!bs.length)return;
+ var a=favs(),h='';bs.forEach(function(b){var id=parseInt(b.getAttribute('onclick').slice(7)),r=RC.find(function(x){return x.id===id});if(!r)return;
+  h+=line(r.name,false,a.some(function(f){return f.t==='r'&&f.id===id}),'data-pick="'+id+'"','data-rstar="'+id+'"')});
+ res.innerHTML='<div class="qlist">'+h+'</div>'}
+var _rs=window.rcSearch;window.rcSearch=function(){open(false);return Promise.resolve(_rs.apply(this,arguments)).then(decorate)};
+document.getElementById('rcRes').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick){rcPick(+b.dataset.pick);return}
+ if(b.dataset.rstar){var id=+b.dataset.rstar,r=RC.find(function(x){return x.id===id}),m=best(r),a=favs(),had=a.some(function(f){return f.t==='r'&&f.id===id});
+  if(had)a=a.filter(function(f){return!(f.t==='r'&&f.id===id)});else a.push({t:'r',id:id,mid:m.id,name:r.name,mn:m.name,srv:m.server,sl:m.surah_list});
+  save(a);b.classList.toggle('fv',!had);b.textContent=had?'☆ أضف للمفضلة':'⭐ في المفضلة';favUi();draw()}});
+['setSheikh','buildQuran','favUi'].forEach(function(n){var f=window[n];if(f)window[n]=function(){var r=f.apply(this,arguments);draw();return r}});
+draw();
+})();
 </script>
 </body>
 </html>
