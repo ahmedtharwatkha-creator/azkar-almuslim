@@ -2,14 +2,14 @@ name: Build Android app
 
 on:
   push:
-    branches: [radio-test]
+    branches: [test16]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: radio-test
+  group: test16
   cancel-in-progress: false
 
 jobs:
