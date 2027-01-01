@@ -22,15 +22,31 @@ public class Diag extends BroadcastReceiver {
                 }).start();
                 return;
             }
+            if ("prayer".equals(i.getStringExtra("do"))) {
+                float k = c.getResources().getDisplayMetrics().density;
+                new PrayerWidget().onReceive(c, new Intent("lq.PRAYER_TICK"));
+                Thread.sleep(100);
+                new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                    View v2 = PrayerWidget.build(c).apply(c, new FrameLayout(c));
+                    save(c, v2, (int) (340 * k), (int) (180 * k), "prayer.png");
+                }, 6000);
+                return;
+            }
             float d = c.getResources().getDisplayMetrics().density;
             FrameLayout f = new FrameLayout(c);
             View v = PlayerWidget.build(c, true).apply(c, f);
             int w = (int) (340 * d), h = (int) (400 * d);
+            save(c, v, w, h, "widget.png");
+        } catch (Exception e) { android.util.Log.e("LQDIAG", "x", e); }
+    }
+
+    static void save(Context c, View v, int w, int h, String name) {
+        try {
             v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
             v.layout(0, 0, w, h);
             Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
             v.draw(new Canvas(bm));
-            bm.compress(Bitmap.CompressFormat.PNG, 100, new FileOutputStream(new java.io.File(c.getFilesDir(), "widget.png")));
+            bm.compress(Bitmap.CompressFormat.PNG, 100, new FileOutputStream(new java.io.File(c.getFilesDir(), name)));
         } catch (Exception e) { android.util.Log.e("LQDIAG", "x", e); }
     }
 }

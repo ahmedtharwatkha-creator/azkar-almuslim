@@ -24,4 +24,6 @@ print('AFTER',js(ST))
 bc('png'); time.sleep(5)
 png=subprocess.run(['adb','exec-out','run-as',P,'cat','files/widget.png'],capture_output=True).stdout
 print('PNG',base64.b64encode(png).decode())
+bc('prayer'); time.sleep(12)
+print('PRAYER',base64.b64encode(subprocess.run(['adb','exec-out','run-as',P,'cat','files/prayer.png'],capture_output=True).stdout).decode())
 print('\n'.join(l for l in adb('logcat','-d').splitlines() if 'LQDIAG' in l or 'FATAL' in l or 'AndroidRuntime' in l)[-3000:])
