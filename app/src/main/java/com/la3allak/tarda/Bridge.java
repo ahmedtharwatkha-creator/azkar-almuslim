@@ -47,6 +47,14 @@ final class Bridge {
             case "adhanTest":
                 Adhan.test(c.getApplicationContext(), o);
                 break;
+            case "remind":
+                Dhikr.configure(c.getApplicationContext(), o);
+                if (o.optBoolean("ask")) MainActivity.askNotificationsNow();
+                break;
+            case "remindTest":
+                MainActivity.askNotificationsNow();
+                Dhikr.show(c.getApplicationContext(), 3);
+                break;
             case "adhanStop":
                 Adhan.stop(c.getApplicationContext());
                 break;

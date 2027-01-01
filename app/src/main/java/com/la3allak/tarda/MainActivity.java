@@ -167,6 +167,7 @@ public class MainActivity extends Activity {
             web.onResume();
             web.resumeTimers();
         }
+        Dhikr.schedule(getApplicationContext());
         // Back from the system settings: the alarm permission may have changed.
         if (Adhan.prefs(this).getBoolean("on", false)) {
             Adhan.schedule(getApplicationContext());
@@ -249,7 +250,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setSupportMultipleWindows(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " LQApp/1.6");
+        s.setUserAgentString(s.getUserAgentString() + " LQApp/1.7");
         w.setBackgroundColor(0xFFF5F0E6);
         if (Build.VERSION.SDK_INT >= 26) {
             // Keep the page's process important even when the screen is off.
@@ -516,6 +517,30 @@ public class MainActivity extends Activity {
         if (sp.getBoolean("askedNotif", false)) return;
         sp.edit().putBoolean("askedNotif", true).apply();
         a.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+    }
+
+    /** Once, when the adhan is on: ask the system not to put the app to sleep, so the adhan is on time. */
+    static void askBatteryOnce() {
+        main.postDelayed(() -> {
+            MainActivity a = current;
+            if (a == null || a.isFinishing() || Build.VERSION.SDK_INT < 23) return;
+            android.os.PowerManager pm = (android.os.PowerManager) a.getSystemService(Context.POWER_SERVICE);
+            if (pm == null || pm.isIgnoringBatteryOptimizations(a.getPackageName())) return;
+            SharedPreferences sp = a.getSharedPreferences("lq", MODE_PRIVATE);
+            if (sp.getBoolean("askedBattery", false)) return;
+            sp.edit().putBoolean("askedBattery", true).apply();
+            new AlertDialog.Builder(a)
+                    .setTitle("عشان الأذان ما يتأخرش")
+                    .setMessage("اسمح للبرنامج يشتغل والشاشة مقفولة. دوس «تمام» واختار «سماح».")
+                    .setPositiveButton("تمام", (d, i) -> {
+                        try {
+                            a.startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                                    Uri.parse("package:" + a.getPackageName())));
+                        } catch (Exception ignored) {}
+                    })
+                    .setNegativeButton("بعدين", null)
+                    .show();
+        }, 2500);
     }
 
     /** Asks for notifications when the adhan is turned on, so its stop button shows. */
