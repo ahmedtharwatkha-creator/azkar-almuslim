@@ -226,7 +226,8 @@ public class PlaybackService extends Service {
             h.removeCallbacks(releaseLocks);
             h.removeCallbacks(stopAfterPause);
             acquireLocks();
-            if (becamePlaying && !haveFocus) requestFocus();
+            if (ar.startsWith("بث مباشر")) abandonFocus();
+            else if (becamePlaying && !haveFocus) requestFocus();
             registerNoisy();
         } else {
             h.removeCallbacks(releaseLocks);
@@ -319,6 +320,9 @@ public class PlaybackService extends Service {
 
     private void requestFocus() {
         if (am == null) return;
+        // Live radio: the WebView takes audio focus by itself. A second request from the app
+        // takes it away from the page's own player, which then pauses the stream.
+        if (artist.startsWith("بث مباشر")) { abandonFocus(); return; }
         if (focusReq == null) {
             focusReq = new AudioFocusRequestCompat.Builder(AudioManagerCompat.AUDIOFOCUS_GAIN)
                     .setAudioAttributes(new AudioAttributesCompat.Builder()
