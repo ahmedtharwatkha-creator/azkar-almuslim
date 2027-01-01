@@ -35,10 +35,8 @@ jobs:
             echo "$KS_B64" | base64 -d > "$F"
             P="$KS_PASS"
           else
-            echo "::warning::No LQ_KEYSTORE secrets: signing with a new key made for this build only."
-            P="$(openssl rand -hex 20)"
-            keytool -genkeypair -keystore "$F" -alias lq -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$P" -keypass "$P" -dname "CN=La3allak Tarda" -noprompt
+            echo "::error::LQ_KEYSTORE secrets are missing; a release must be signed with the permanent key."
+            exit 1
           fi
           echo "::add-mask::$P"
           echo "LQ_KS_FILE=$F" >> "$GITHUB_ENV"
