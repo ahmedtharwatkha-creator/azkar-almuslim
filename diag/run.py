@@ -53,41 +53,16 @@ def cls(i,c='open'): return js("document.getElementById('%s').classList.contains
 def alerts_off(): js("window.__al=[];window.alert=function(m){__al.push(String(m))};window.confirm=function(m){__al.push(String(m));return true};1")
 
 
-def shot(n):
-    png=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout; print('PNG|%s|%s'%(n,base64.b64encode(png).decode()))
-def info(n,v): print('INFO|%s|%s'%(n,str(v)[:600]),flush=True)
-def geofix():
-    for i in range(6): adb('emu','geo','fix','39.17','21.54'); sleep(1)
-OPEN="[...document.querySelectorAll('.show,.open')].map(e=>e.id).join(',')"
-sh('cmd alarm set-timezone Asia/Riyadh'); geofix()
-start(); sleep(40); conn(); alerts_off()
-shot('first.png')
-info('first-run', js(OPEN))
-js("var y=document.getElementById('adhYes');y&&y.click();1"); geofix(); sleep(5); geofix(); sleep(15)
-check('أول مرة «فعّل الأذان»: الموقع بيتحدد لوحده', js("!!localStorage.getItem('lq_loc')"), js("localStorage.getItem('lq_loc')"))
-info('geo', js("new Promise(r=>navigator.geolocation.getCurrentPosition(p=>r('ok '+p.coords.latitude),e=>r('err '+e.code+' '+e.message),{timeout:15000}))"))
-info('geo-perm', sh('dumpsys package %s | grep LOCATION'%P).replace('\n',' '))
-js("closeAdhan()"); sleep(2)
-js("openAdhan()"); sleep(2); js("adhLocate()"); geofix(); sleep(20)
-check('زرار «حدد موقعي» في الأذان', js("!!localStorage.getItem('lq_loc')"), js("localStorage.getItem('lq_loc')+' | '+__al.join()")); js("__al.length=0;closeAdhan()")
-start('-S'); sleep(15); conn(); alerts_off()
-info('after-restart', js(OPEN)); shot('home.png')
-check('شريط «ثبّت على الشاشة الرئيسية» مش ظاهر جوه التطبيق', js("var b=document.getElementById('instBar');!b||!b.offsetParent&&getComputedStyle(b).display==='none'"), js("(document.getElementById('instBar')||{}).innerText"))
-js("document.querySelector('button[data-t=mushaf]').click()"); sleep(4); check('زرار تحت «المصحف»', cls('mushafView') is True); js("closeMushaf();goTab('home')")
-js("openNoor()"); sleep(2); info('noor-open', js(OPEN)); key(4,3); check('الرجوع من «السبحة»', cls('noorModal','show') is False and P in focus(), js(OPEN)+' '+focus())
-js("goTab('home');document.querySelector('button[data-t=hadith]').click()"); sleep(4); info('hadith-tab', js(OPEN)); shot('hadith.png')
-key(4,3); info('hadith-back', js(OPEN)); js("try{hdClose()}catch(e){};goTab('home')")
-js("openRem()"); sleep(2); shot('rem.png'); js("var c=document.getElementById('rE_morning');if(!c.checked)c.click();remSaveUi();remToggle()"); sleep(3)
-info('rem', js("document.getElementById('remSt').textContent")); 
-check('تنبيهات الأذكار بتتفعّل', 'مش بيدعم' not in str(js("document.getElementById('remSt').textContent")), js("document.getElementById('remSt').textContent+' | Notification='+('Notification' in window)"))
-js("closeRem()")
-info('push', js("[...document.querySelectorAll('[onclick^=\"pushToggle\"]')].filter(e=>e.offsetParent).map(e=>e.parentElement.innerText).join(' / ')"))
-b=js("var x=[...document.querySelectorAll('[onclick^=\"pushToggle\"]')].find(e=>e.offsetParent);if(x){x.click();new Promise(r=>setTimeout(()=>r(x.parentElement.innerText+' | '+__al.join()),5000))}else 'none'"); info('push-after', b)
-js("__al.length=0;goTab('home');hmCopy()"); sleep(2); info('copy', js("document.querySelector('.wrap').innerText.match(/.{0,20}(اتنسخ|تم النسخ|انسخ).{0,20}/)?.[0]"))
-js("openRem();remIcs()"); sleep(4); f=focus(); check('ملف التقويم للتنبيهات', P not in f, f); 
-if P not in focus(): key(4,3)
-js("closeRem();hmShare()"); sleep(6); f=focus(); info('hmShare', f+' '+str(js(OPEN)))
-if P not in focus(): key(4,3)
-js("try{closeShare()}catch(e){}")
+
+start(); sleep(40); conn(); alerts_off(); js("var a=document.getElementById('adhAsk');a&&a.remove();1")
+check('V=82', js("window.LQ_V")==82, js("window.LQ_V"))
+js("setSheikh('husary',null)")
+for n in (1,2,18,112):
+    js("stopPlay();playSurah('husary',%d,false)"%n); ok,d=waitplay('au',60)
+    if not ok: ok=js("document.getElementById('au').ended") is True
+    check('ختمة الإذاعة سورة %d'%n, ok, d+' dur=%s src=%s'%(js("document.getElementById('au').duration"),js("decodeURIComponent(document.getElementById('au').currentSrc)")))
+js("stopPlay();playSurah('husary',2,true);pExp()"); waitplay('au',60); js("qSpeed();qSpeed();qSpeed()"); sleep(3)
+a=js("document.getElementById('au').currentTime"); sleep(5); b=js("document.getElementById('au').currentTime")
+check('السرعة 3x في التطبيق', js("document.getElementById('au').playbackRate")==3 and b-a>11, '%s->%s'%(a,b))
 for e in EXC: print('EXC|',e)
 print('DONE')
