@@ -195,15 +195,43 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    /** One step back inside the page; only from the home screen do we offer to leave. */
+    private static final String BACK_JS = "(function(){function el(i){return document.getElementById(i)}"
+            + "var L=[['shModal','show','closeShare()'],['vSheet','show','vClose()'],['scModal','show','scClose()'],['adhModal','show','closeAdhan()'],"
+            + "['remModal','show','closeRem()'],['hdSheet','show','hdClose()'],['noorModal','show','closeNoor()'],['drawer','show',\"el('drawer').classList.remove('show')\"],"
+            + "['moreSheet','show','closeMore()'],['buView','open','closeBukhari()'],['riyadView','open','closeRiyad()'],['radioView','open','closeRadio()'],"
+            + "['quranView','open','closeQuran()'],['mushafView','open','closeMushaf()'],['audioView','open','closeAudio()']];"
+            + "var ask=el('adhAsk');if(ask){ask.remove();return 'done'}"
+            + "for(var i=0;i<L.length;i++){var e=el(L[i][0]);if(e&&e.classList.contains(L[i][1])){"
+            + "var bs=e.querySelectorAll('button');for(var k=0;k<bs.length;k++){if(bs[k].offsetParent&&bs[k].textContent.indexOf('رجوع')>-1){bs[k].click();return 'done'}}"
+            + "try{eval(L[i][2])}catch(x){e.classList.remove(L[i][1])}return 'done'}}"
+            + "if(window.goTab&&!document.body.classList.contains('vhome')){goTab('home');window.scrollTo(0,0);return 'done'}"
+            + "return 'home'})()";
+    private AlertDialog leaveDialog;
+
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) {
-            web.goBack();
-        } else {
-            // Keep the app (and the audio) alive, like the home button does.
-            moveTaskToBack(true);
+        if (web == null) {
+            askToLeave();
+            return;
         }
+        web.evaluateJavascript(BACK_JS, r -> {
+            if ("\"done\"".equals(r) || isFinishing()) return;
+            if (web != null && web.canGoBack()) web.goBack();
+            else askToLeave();
+        });
+    }
+
+    private void askToLeave() {
+        if (leaveDialog != null && leaveDialog.isShowing()) return;
+        leaveDialog = new AlertDialog.Builder(this)
+                .setTitle("خلي بالك")
+                .setMessage("أنت هتخرج من البرنامج. متأكد؟")
+                // Keeps the app (and the audio) alive, like the home button does.
+                .setPositiveButton("اخرج", (d, i) -> moveTaskToBack(true))
+                .setNegativeButton("لا، خليني", null)
+                .show();
     }
 
     // ---------------------------------------------------------------- WebView
