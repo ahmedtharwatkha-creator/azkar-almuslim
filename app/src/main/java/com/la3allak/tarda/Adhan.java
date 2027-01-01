@@ -86,6 +86,7 @@ final class Adhan {
         }
         schedule(c);
         report(c);
+        PrayerWidget.refresh(c);
     }
 
     // ------------------------------------------------------------ the recordings
