@@ -1716,6 +1716,7 @@ window.lqLoc=function(){
 if(!navigator.geolocation){alert('جهازك مش بيدعم تحديد الموقع');return}
 navigator.geolocation.getCurrentPosition(function(p){LOC={lat:p.coords.latitude,lng:p.coords.longitude,n:'موقعك الحالي'};lsS('lq_loc',LOC);renderPrayer()},function(){alert('ما قدرناش نحدد موقعك. اسمح بالموقع للصفحة من إعدادات المتصفح.')},{timeout:12000,maximumAge:3600000})};
 function hhmm(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0}return (H<10?'0':'')+H+':'+(M<10?'0':'')+M}
+window.lqLocFresh=function(){var l=lsG('lq_loc',null);if(l){LOC=l;renderPrayer()}};
 window.lqRemSync=function(){
 var now=new Date(),tz=-now.getTimezoneOffset()/60,t=ptimes(now,LOC.lat,LOC.lng,tz),c=remCfg();
 c.morning.t=hhmm(t.fajr+0.5);c.morning.e=true;c.evening.t=hhmm(t.asr+0.25);c.evening.e=true;lsS('azkar_rem2',c);
@@ -1856,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=75;window.LQ_V=V;
+var V=76;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2930,6 +2931,8 @@ function dayLbl(ms){var a=new Date(ms),b=new Date();return a.toDateString()===b.
 function draw(){
  el('adhOn').checked=!!S.on;el('adhFj').checked=!!S.fj;el('adhDua').checked=!!S.dua;
  el('adhVo').innerHTML=VO.map(function(v){return'<div class="rr"><label><input type="radio" name="adhV" value="'+v.k+'"'+(S.v===v.k?' checked':'')+' onchange="adhSet()">'+v.n+'</label><button class="pv" onclick="adhPrev(\''+v.k+'\')">▶ اسمع</button></div>'}).join('');
+ if(APP&&APPST&&APPST.pick){var cn=String(APPST.custom||'').replace(/[<>&"']/g,'');
+  el('adhVo').innerHTML+=(cn?'<div class="rr"><label><input type="radio" name="adhV" value="custom"'+(S.v==='custom'?' checked':'')+' onchange="adhSet()">'+cn+'</label></div>':'')+'<button class="rb gr" onclick="adhPick()">📁 اختار مؤذن من ملف على موبايلك</button>'}
  el('adhP').innerHTML=PK.map(function(k,i){return'<label><input type="checkbox" data-k="'+k+'"'+(S.p[k]?' checked':'')+' onchange="adhSet()">'+PN[i]+'</label>'}).join('');
  el('adhStW').style.display=APP?'block':'none';
  document.querySelectorAll('input[name=adhSt]').forEach(function(r){r.checked=r.value===(S.st||'alarm')});
@@ -2960,8 +2963,12 @@ window.adhPerm=function(){post({t:'adhanPerm'})};
 // ---- app sync ----
 var lastLoc='';
 function sync(){if(!APP)return;var L=loc();lastLoc=L.lat+','+L.lng;
- post({t:'adhan',on:!!S.on,lat:+L.lat,lng:+L.lng,st:S.st||'alarm',p:PK.map(function(k){return S.p[k]?1:0}),url:url(vo().f),fajr:url(S.fj?FJ:vo().f),url2:url2(vo().f),fajr2:url2(S.fj?FJ:vo().f),name:vo().n})}
-window.lqAdhanSt=function(o){APPST=o;if(el('adhModal').classList.contains('show'))nxLine()};
+ post({t:'adhan',on:!!S.on,lat:+L.lat,lng:+L.lng,st:S.st||'alarm',p:PK.map(function(k){return S.p[k]?1:0}),url:url(vo().f),fajr:url(S.fj?FJ:vo().f),url2:url2(vo().f),fajr2:url2(S.fj?FJ:vo().f),name:vo().n,custom:S.v==='custom'})}
+window.lqAdhanSt=function(o){var old=APPST&&APPST.custom;APPST=o;
+ if(picking&&o.custom&&o.custom!==old){picking=false;S.v='custom';sv();sync()}
+ if(el('adhModal').classList.contains('show'))draw()};
+var picking=false;
+window.adhPick=function(){picking=true;post({t:'adhanPick'})};
 // ---- preview / test / stop ----
 var pa=null;
 function stopPrev(){if(pa){try{pa.pause()}catch(e){}pa=null}}
@@ -2973,8 +2980,22 @@ function playWeb(i,title){stopWeb(true);var m=el('au');if(!m||m.paused)m=el('auh
  el('adhBanT').textContent=title;el('adhBan').style.display='flex';
  try{if(i>=0&&window.Notification&&Notification.permission==='granted')new Notification('🕌 حان الآن موعد أذان '+PN[i],{body:loc().n||'',tag:'lq-adhan'})}catch(e){}}
 function stopWeb(keep){if(au){try{au.pause()}catch(e){}au=null}el('adhBan').style.display='none';if(!keep&&resume){var m=resume;resume=null;m.play().catch(function(){})}}
-window.adhTest=function(){stopPrev();if(APP){var ti=new Date().getHours()<6?0:1;post({t:'adhanTest',url:urlFor(ti),url2:L0+nm(ti===0&&S.fj?FJ:vo().f)+'.mp3',st:S.st||'alarm'});return}playWeb(new Date().getHours()<6?0:1,'🕌 تجربة الأذان')};
+window.adhTest=function(){stopPrev();if(APP){var ti=new Date().getHours()<6?0:1;post({t:'adhanTest',custom:S.v==='custom',url:urlFor(ti),url2:L0+nm(ti===0&&S.fj?FJ:vo().f)+'.mp3',st:S.st||'alarm'});return}playWeb(new Date().getHours()<6?0:1,'🕌 تجربة الأذان')};
 window.adhStop=function(){stopPrev();if(APP)post({t:'adhanStop'});stopWeb()};
+// ---- أول مرة: نسأل عن الأذان. وكل فتحة: نحدّث الموقع لوحدنا ----
+var lastGeo=0;
+function geo(){if(!navigator.geolocation||Date.now()-lastGeo<600000)return;lastGeo=Date.now();
+ navigator.geolocation.getCurrentPosition(function(p){try{localStorage.setItem('lq_loc',JSON.stringify({lat:p.coords.latitude,lng:p.coords.longitude,n:'موقعك الحالي'}))}catch(e){}
+  if(window.lqLocFresh)window.lqLocFresh();sync();if(el('adhModal').classList.contains('show'))draw()},function(){lastGeo=0},{maximumAge:600000,timeout:20000})}
+function askFirst(){var b=document.createElement('div');b.id='adhAsk';b.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+ b.innerHTML='<div style="background:#fffaf0;color:#14351f;border-radius:22px;padding:22px;max-width:340px;text-align:center"><div style="font-size:40px">🕌</div><h3 style="margin:6px 0">تفعّل الأذان؟</h3><p style="margin:8px 0 16px;line-height:1.7">البرنامج هيأذّن في وقت كل صلاة على حسب موقعك، حتى وهو مقفول.</p><button id="adhYes" style="width:100%;border:0;border-radius:999px;padding:13px;background:#14532d;color:#fff;font:800 16px Cairo,sans-serif">أيوه، فعّل الأذان</button><button id="adhNo" style="width:100%;border:0;background:none;color:#555;padding:12px;font:700 14px Cairo,sans-serif">بعدين</button></div>';
+ document.body.appendChild(b);
+ function done(){try{localStorage.setItem('lq_adhan_asked','1')}catch(e){}b.remove()}
+ b.querySelector('#adhNo').onclick=done;
+ b.querySelector('#adhYes').onclick=function(){done();S=gS();S.on=true;sv();post({t:'adhanAsk'});geo();sync();openAdhan()}}
+if(APP){setTimeout(function(){var x=null,a=null;try{x=localStorage.getItem('lq_adhan');a=localStorage.getItem('lq_adhan_asked')}catch(e){}
+  if(!gS().on&&!a)askFirst();if(gS().on||localStorage.getItem('lq_loc'))geo()},2500);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&(gS().on||localStorage.getItem('lq_loc')))geo()})}
 // ---- run ----
 if(APP){setTimeout(function(){if(localStorage.getItem('lq_adhan'))sync();else post({t:'adhanState'})},1500);
  setInterval(function(){var L=loc();if(S.on&&L.lat+','+L.lng!==lastLoc)sync()},30000)}
