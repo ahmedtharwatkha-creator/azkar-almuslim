@@ -16,6 +16,14 @@ HOOK="""window.L=[];var t0=Date.now(),r=document.getElementById('rad');function 
 ['play','playing','pause','ended','waiting','stalled','error','emptied','abort'].forEach(function(n){r.addEventListener(n,function(){g(n+' rs='+r.readyState+' ns='+r.networkState+(r.error?' err='+r.error.code+' '+r.error.message:'')+' src='+r.currentSrc)})});
 var c=window.__lqCmd;window.__lqCmd=function(a,b){g('APPCMD '+a);return c(a,b)};1"""
 ws=start()
+for i in range(40):
+    if js(ws,"!!document.getElementById('rad')&&!!window.radPlay") is True: break
+    if i==20: js(ws,'location.reload()')
+    time.sleep(5)
+    ws.close(); 
+    t=[x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json')) if x['type']=='page'][0]; ws=websocket.create_connection(t['webSocketDebuggerUrl'],suppress_origin=True,timeout=60)
+print('LOADED',i,js(ws,"[location.href,document.readyState,document.body.innerText.slice(0,200)]"))
+print('PING',adb('shell','ping','-c','2','stream.radiojar.com'))
 print('UA',js(ws,'navigator.userAgent'),'V',js(ws,'window.LQ_V'))
 for k in ['eg','sa']:
     adb('logcat','-c')
