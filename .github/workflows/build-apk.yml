@@ -2,14 +2,14 @@ name: Build Android app
 
 on:
   push:
-    branches: [android-app]
+    branches: [radio-test]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: android-app
+  group: radio-test
   cancel-in-progress: false
 
 jobs:
@@ -56,16 +56,13 @@ jobs:
           name: la3allak-tarda-apk
           path: la3allak-tarda.apk
 
-      - name: Publish to the download link
+      - name: Publish test build (pre-release, not "latest")
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VER=$(grep -oP "versionName '\K[^']+" app/build.gradle)
-          TAG="app-v$VER"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" la3allak-tarda.apk --clobber
+          if gh release view app-test >/dev/null 2>&1; then
+            gh release upload app-test la3allak-tarda.apk --clobber
           else
-            gh release create "$TAG" la3allak-tarda.apk --target "$GITHUB_SHA" --latest \
-              --title "تطبيق لعلّك ترضى $VER" \
-              --notes "تطبيق أندرويد لصفحة لعلّك ترضى. نزّل الملف la3allak-tarda.apk وافتحه على الموبايل لتثبيته."
+            gh release create app-test la3allak-tarda.apk --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "نسخة تجريبية - الإذاعة" --notes "للتجربة بس."
           fi
