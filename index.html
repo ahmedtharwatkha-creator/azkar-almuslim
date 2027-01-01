@@ -1855,7 +1855,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=73;window.LQ_V=V;
+var V=74;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3692,10 +3692,12 @@ function ui(){['eg','sa'].forEach(function(k){var b=document.getElementById(k===
 function meta(){if(!ms||!window.MediaMetadata||!cur)return;try{ms.metadata=new MediaMetadata({title:R[cur].n,artist:'بث مباشر · لعلّك ترضى',artwork:[{src:'icon-l-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 function handlers(){if(!ms)return;
  try{ms.setActionHandler('play',function(){radGo()})}catch(e){}
- try{ms.setActionHandler('pause',function(){r.pause()})}catch(e){}
+ try{ms.setActionHandler('pause',function(){t0=0;r.pause()})}catch(e){}
  try{ms.setActionHandler('stop',function(){radStop()})}catch(e){}
  ['seekto','seekbackward','seekforward','previoustrack','nexttrack'].forEach(function(x){try{ms.setActionHandler(x,null)}catch(e){}})}
-function radGo(){if(!cur)return;tries=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.',true)})}
+function radGo(){if(!cur)return;tries=0;t0=Date.now();again=0;var p;try{p=r.play()}catch(e){}if(p&&p.catch)p.catch(function(){st('⚠️ تعذّر تشغيل البث، اتأكد من النت وجرّب تاني.',true)})}
+// تطبيق الأندرويد ممكن يوقّف الإذاعة أول ما تبدأ (بياخد الصوت من الصفحة)، فبنشغّلها تاني لوحدنا
+var t0=0,again=0,inApp=/LQApp/.test(navigator.userAgent);
 function radStop(){r.pause();r.removeAttribute('src');r.load();cur=null;ui();st('اختار إذاعة وهتشتغل على طول.')}
 window.radPlay=function(k){
  if(cur===k&&!r.paused){radStop();return}
@@ -3705,7 +3707,7 @@ window.radPlay=function(k){
  try{document.getElementById('hdBar').classList.remove('show')}catch(e){}
  cur=k;r.src=R[k].u;st('⏳ جاري الاتصال بـ '+R[k].n+'…');meta();handlers();ui();radGo()};
 r.addEventListener('playing',function(){if(tm){clearTimeout(tm);tm=null}tries=0;st('🔴 بث مباشر · '+(cur?R[cur].n:''));meta();handlers();if(ms)try{ms.playbackState='playing'}catch(e){}ui()});
-r.addEventListener('pause',function(){if(!cur)return;st('⏸ متوقف مؤقتًا',true);if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
+r.addEventListener('pause',function(){if(!cur)return;if(inApp&&!r.ended&&again<2&&Date.now()-t0<20000){again++;var k=cur;setTimeout(function(){if(cur===k&&r.paused&&t0){var p=r.play();if(p&&p.catch)p.catch(function(){})}},900)}st('⏸ متوقف مؤقتًا',true);if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
 ['waiting','stalled'].forEach(function(e){r.addEventListener(e,function(){if(!cur||tm)return;st('⏳ جاري تحميل البث…');tm=setTimeout(function(){tm=null;if(cur&&!r.paused&&r.readyState<3)recover()},8000)})});
 r.addEventListener('error',function(){if(cur)setTimeout(recover,1500)});
 // البث المباشر مالوش نهاية: لو المتصفح قال خلص يبقى الاتصال اتقطع، فنوصل من جديد
