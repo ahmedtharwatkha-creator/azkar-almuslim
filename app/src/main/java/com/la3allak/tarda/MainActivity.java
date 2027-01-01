@@ -123,15 +123,15 @@ public class MainActivity extends Activity {
     private static String goJs(String w) {
         String act;
         if (w.equals("eg") || w.equals("sa")) {
-            act = "closeAll();goTab('radio');var b=document.getElementById('" + (w.equals("eg") ? "radEG" : "radSA")
+            act = "goTab('radio');var b=document.getElementById('" + (w.equals("eg") ? "radEG" : "radSA")
                     + "');if(!b.classList.contains('on'))radPlay('" + w + "')";
         } else if (w.equals("listen")) {
-            act = "closeAll();openQuran()";
+            act = "goTab('listen')";
         } else if (w.equals("mushaf")) {
-            act = "closeAll();openMushaf()";
+            act = "goTab('mushaf')";
         } else {
             int cat = w.equals("morning") ? 0 : w.equals("evening") ? 1 : w.equals("sleep") ? 2 : 4;
-            act = "closeAll();goCat(" + cat + ");window.scrollTo(0,0)";
+            act = "goCat(" + cat + ");window.scrollTo(0,0)";
         }
         return "(function t(n){if(document.readyState==='complete'&&window.goCat&&window.radPlay){setTimeout(function(){"
                 + act + "},400)}else if(n<60){setTimeout(function(){t(n+1)},250)}})(0)";
