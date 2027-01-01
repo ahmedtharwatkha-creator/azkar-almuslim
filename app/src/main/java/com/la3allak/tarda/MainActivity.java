@@ -420,6 +420,53 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- permissions
 
+    private static final int REQ_ADHAN_FILE = 13;
+
+    /** Lets the user choose any audio file on the phone as the muezzin. */
+    void pickAdhan() {
+        try {
+            startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), REQ_ADHAN_FILE);
+        } catch (Exception ignored) {}
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != REQ_ADHAN_FILE || result != RESULT_OK || data == null || data.getData() == null) return;
+        final Uri uri = data.getData();
+        final android.content.Context app = getApplicationContext();
+        String name = "صوت من موبايلك";
+        try (android.database.Cursor q = getContentResolver().query(uri,
+                new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (q != null && q.moveToFirst() && q.getString(0) != null) name = q.getString(0);
+        } catch (Exception ignored) {}
+        final String shown = name;
+        new Thread(() -> {
+            java.io.File f = Adhan.customFile(app), dir = f.getParentFile();
+            if (dir == null || (!dir.exists() && !dir.mkdirs())) return;
+            java.io.File tmp = new java.io.File(dir, "custom.part");
+            boolean ok = true;
+            try (java.io.InputStream in = app.getContentResolver().openInputStream(uri);
+                 java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+                byte[] b = new byte[16384];
+                long total = 0;
+                int n;
+                while ((n = in.read(b)) > 0) {
+                    total += n;
+                    if (total > 25L * 1024 * 1024) { ok = false; break; }
+                    out.write(b, 0, n);
+                }
+            } catch (Exception e) {
+                ok = false;
+            }
+            if (ok && tmp.renameTo(f)) Adhan.prefs(app).edit().putString("customName", shown).apply();
+            else //noinspection ResultOfMethodCallIgnored
+                tmp.delete();
+            main.post(() -> Adhan.report(app));
+        }).start();
+    }
+
     void askLocation(String origin, GeolocationPermissions.Callback cb) {
         if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
                 || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {

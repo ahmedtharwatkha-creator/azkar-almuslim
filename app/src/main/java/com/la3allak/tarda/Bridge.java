@@ -34,6 +34,9 @@ final class Bridge {
             case "adhan":
                 Adhan.configure(c.getApplicationContext(), o);
                 break;
+            case "adhanPick":
+                if (MainActivity.current != null) MainActivity.current.pickAdhan();
+                break;
             case "adhanAsk":
                 MainActivity.askNotificationsNow();
                 Adhan.report(c.getApplicationContext());

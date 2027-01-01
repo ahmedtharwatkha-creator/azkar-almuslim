@@ -78,6 +78,7 @@ final class Adhan {
                 .putString("fajr", fajr)
                 .putString("name", o.optString("name", ""))
                 .putBoolean("alarm", !"media".equals(o.optString("st")))
+                .putBoolean("custom", o.optBoolean("custom") && customFile(c).exists())
                 .apply();
         if (on) {
             fetch(c, url);
@@ -88,6 +89,11 @@ final class Adhan {
     }
 
     // ------------------------------------------------------------ the recordings
+
+    /** A muezzin recording the user picked from the phone. */
+    static File customFile(Context c) {
+        return new File(new File(c.getFilesDir(), "adhan"), "custom_voice");
+    }
 
     static File fileFor(Context c, String url) {
         String name = url.substring(url.lastIndexOf('/') + 1).replaceAll("[^A-Za-z0-9._-]", "_");
@@ -146,6 +152,7 @@ final class Adhan {
     /** The file on the phone if it is there, otherwise the address to stream from. */
     static String source(Context c, int idx) {
         SharedPreferences sp = prefs(c);
+        if (sp.getBoolean("custom", false) && customFile(c).exists()) return customFile(c).getAbsolutePath();
         String url = idx == 0 ? sp.getString("fajr", "") : sp.getString("url", "");
         if (url == null || url.isEmpty()) url = sp.getString("url", "");
         if (url == null || url.isEmpty()) return "";
@@ -272,6 +279,8 @@ final class Adhan {
             o.put("notif", Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(c,
                     Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED);
             o.put("playing", AdhanService.inst != null);
+            o.put("pick", true);
+            o.put("custom", customFile(c).exists() ? sp.getString("customName", "صوت من موبايلك") : "");
             MainActivity.runJs("window.lqAdhanSt&&window.lqAdhanSt(" + o + ")");
         } catch (Exception ignored) {
         }
@@ -300,7 +309,8 @@ final class Adhan {
 
     static void test(Context c, JSONObject o) {
         String url = pick(o, "url2", "url");
-        if (!okUrl(url)) return;
+        if (o.optBoolean("custom") && customFile(c).exists()) url = customFile(c).getAbsolutePath();
+        else if (!okUrl(url)) return;
         Intent i = new Intent(c, AdhanService.class).setAction(A_TEST).putExtra("url", url)
                 .putExtra("alarm", !"media".equals(o.optString("st")));
         try {
