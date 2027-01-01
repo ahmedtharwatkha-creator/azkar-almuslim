@@ -1857,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=78;window.LQ_V=V;
+var V=79;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3847,11 +3847,13 @@ var have=m[1]==='1.0'?'1.5':m[1];
 function newer(a,b){a=a.split('.');b=b.split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0}return false}
 fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
  if(!j.app||!newer(j.app,have))return;
- var d=document.createElement('div');d.id='apkUpd';d.className='hm-card';
- d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:9998;display:flex;align-items:center;gap:10px;padding:12px';
- var once=have==='1.5'?'<small style="display:block;margin-top:6px;line-height:1.7">المرة دي بس: ١) دوس «نزّل». ٢) امسح التطبيق القديم. ٣) افتح الملف من «التنزيلات» وسطّبه. التحديثات الجاية هتنزل فوقه من غير مسح. ممكن تحتاج تظبط إعداداتك تاني.</small>':'';
- d.innerHTML='<b style="flex:1">🆕 فيه تحديث للتطبيق ('+j.app+')، فيه ويدجت جديدة'+once+'</b><button style="border:0;border-radius:999px;background:var(--pr);color:#fff;font:800 13px Cairo,sans-serif;padding:9px 15px">'+(have==='1.5'?'نزّل':'حدّث')+'</button>';
- d.querySelector('button').onclick=function(){location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+j.app+'/la3allak-tarda.apk'};
+ var old=have==='1.5',url='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+j.app+'/la3allak-tarda.apk';
+ var d=document.createElement('div');d.id='apkUpd';
+ d.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:18px';
+ var body=old?'<p style="margin:8px 0;font-weight:800">شيل البرنامج القديم وثبّت الجديد:</p><ol style="text-align:right;line-height:1.9;margin:8px 0;padding-inline-start:22px"><li>دوس «نزّل الجديد» واستنى لما التنزيل يخلص.</li><li>امسح البرنامج القديم «لعلّك ترضى».</li><li>افتح الملف من «التنزيلات» وثبّته.</li></ol><p style="font-size:13px;margin:8px 0;line-height:1.7">المرة دي بس. التحديثات الجاية هتنزل من غير مسح. ممكن تحتاج تظبط إعداداتك تاني.</p>':'<p style="margin:10px 0">نزّل الملف وافتحه، وهيتحدّث من غير مسح.</p>';
+ d.innerHTML='<div style="background:#fffaf0;color:#14351f;border-radius:22px;padding:20px;max-width:360px;max-height:90vh;overflow:auto;text-align:center"><div style="font-size:38px">🆕</div><h3 style="margin:4px 0">فيه نسخة جديدة من البرنامج</h3>'+body+'<button id="apkGo" style="width:100%;border:0;border-radius:999px;padding:13px;background:#14532d;color:#fff;font:800 16px Cairo,sans-serif">نزّل الجديد</button><button id="apkLater" style="width:100%;border:0;background:none;color:#555;padding:11px;font:700 14px Cairo,sans-serif">بعدين</button></div>';
+ d.querySelector('#apkGo').onclick=function(){location.href=url};
+ d.querySelector('#apkLater').onclick=function(){d.remove()};
  document.body.appendChild(d)}).catch(function(){});
 })();
 </script>
