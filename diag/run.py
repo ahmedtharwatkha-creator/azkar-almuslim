@@ -19,6 +19,12 @@ start(); time.sleep(40)
 for where in ['eg','morning','sleep','listen','mushaf','sa']:
     start('-a','lq.GO','--es','go',where); time.sleep(8)
     print('GO',where,js(ST),js("(document.querySelector('.chp.on')||{}).textContent+' | quran='+!!document.querySelector('#quranView.open')+' mushaf='+!!document.querySelector('#mushafView.open')"))
+def back(): adb('shell','input','keyevent','4'); time.sleep(3)
+V="JSON.stringify(['radioView','quranView','mushafView','noorModal','moreSheet','adhModal'].filter(i=>{var e=document.getElementById(i);return e.classList.contains('open')||e.classList.contains('show')}))+' home='+document.body.classList.contains('vhome')"
+js("closeAll();goTab('adhkar');goTab('mushaf')"); time.sleep(2); print('BACK0',js(V))
+for n in (1,2,3):
+    back(); print('BACK%d'%n,js(V),'dialog=',('أنت هتخرج' in (adb('shell','uiautomator','dump','/sdcard/u.xml') and adb('shell','cat','/sdcard/u.xml'))))
+back()
 print('BEFORE',js(ST)); bc('rec'); time.sleep(4)
 print('DURING',js(ST)); time.sleep(12)
 print('AFTER',js(ST))
