@@ -60,6 +60,7 @@ public class PlaybackService extends Service {
     private Bitmap art;
 
     private String state = "none", title = "", artist = "", album = "";
+    private boolean resumeAfterRec;
     private boolean hasNext, hasPrev;
     private long durMs = -1, posMs = 0;
     private float rate = 1f;
@@ -341,7 +342,6 @@ public class PlaybackService extends Service {
     }
 
     // Anyone recording (a voice note, the recorder, a call): pause, then continue afterwards.
-    private boolean resumeAfterRec;
     private AudioManager.AudioRecordingCallback recCallback;
 
     private void watchRecording() {
