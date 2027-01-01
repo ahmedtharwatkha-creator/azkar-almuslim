@@ -1857,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=76;window.LQ_V=V;
+var V=77;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3852,6 +3852,27 @@ fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r
  d.innerHTML='<b style="flex:1">🆕 فيه تحديث للتطبيق ('+j.app+')، لازم تثبّته</b><button style="border:0;border-radius:999px;background:var(--pr);color:#fff;font:800 13px Cairo,sans-serif;padding:9px 15px">حدّث</button>';
  d.querySelector('button').onclick=function(){location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+j.app+'/la3allak-tarda.apk'};
  document.body.appendChild(d)}).catch(function(){});
+})();
+</script>
+<script id="v77back">
+// ===== زرار الرجوع في تطبيق الأندرويد القديم: يرجع خطوة بدل ما يخرج (النسخ الأحدث بتعملها لوحدها) =====
+(function(){
+if(!/LQApp\/1\.0/.test(navigator.userAgent)||!window.history||!history.pushState)return;
+var armed=false,left=false;
+function arm(){if(armed||left)return;armed=true;history.pushState({lqb:1},'')}
+document.addEventListener('click',arm,true);
+function el(i){return document.getElementById(i)}
+var L=[['shModal','show','closeShare'],['vSheet','show','vClose'],['scModal','show','scClose'],['adhModal','show','closeAdhan'],['remModal','show','closeRem'],['hdSheet','show','hdClose'],['noorModal','show','closeNoor'],['drawer','show'],['moreSheet','show','closeMore'],['buView','open','closeBukhari'],['riyadView','open','closeRiyad'],['radioView','open','closeRadio'],['quranView','open','closeQuran'],['mushafView','open','closeMushaf'],['audioView','open','closeAudio']];
+function step(){var a=el('adhAsk');if(a){a.remove();return true}
+ for(var i=0;i<L.length;i++){var e=el(L[i][0]);if(!e||!e.classList.contains(L[i][1]))continue;
+  var bs=e.querySelectorAll('button');for(var k=0;k<bs.length;k++)if(bs[k].offsetParent&&bs[k].textContent.indexOf('رجوع')>-1){bs[k].click();return true}
+  try{window[L[i][2]]()}catch(x){e.classList.remove(L[i][1])}return true}
+ if(window.goTab&&!document.body.classList.contains('vhome')){goTab('home');window.scrollTo(0,0);return true}
+ return false}
+function warn(){var t=document.createElement('div');t.id='lqLeave';t.textContent='خلي بالك، اضغط رجوع تاني لو عايز تخرج';
+ t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:110px;z-index:300;background:#14351f;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:11px 18px;font:800 14px Cairo,sans-serif;white-space:nowrap';
+ document.body.appendChild(t);left=true;setTimeout(function(){t.remove();left=false;arm()},2500)}
+window.addEventListener('popstate',function(){if(!armed)return;armed=false;if(step())arm();else warn()});
 })();
 </script>
 </body>
