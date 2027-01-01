@@ -55,39 +55,20 @@ def alerts_off(): js("window.__al=[];window.alert=function(m){__al.push(String(m
 
 
 
-def info(n,v): print('INFO|%s|%s'%(n,str(v)[:600]),flush=True)
-def notes(): return sh('dumpsys notification --noredact | grep -E "android.title=|android.text=" | head -20').replace('\n',' ')
-def advance(t):
-    sh('settings put global auto_time 0'); sh('date @%d'%t); sh('am broadcast -a android.intent.action.TIME_SET -p '+P)
-def pref(f,k):
-    m=re.search(r'name="%s" value="(\d+)"'%k,sh('cat /data/data/%s/shared_prefs/%s.xml'%(P,f))); return int(m.group(1)) if m else None
+
+def shot(n):
+    png=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout; print('PNG|%s|%s'%(n,base64.b64encode(png).decode()),flush=True)
+start(); sleep(40); conn(); alerts_off()
+js("var a=document.getElementById('adhAsk');a&&a.remove();1"); sleep(6); shot('1.png')
+js("var y=document.getElementById('dhkYes');y&&y.click();1"); sleep(3); sh('input tap 1 1')
+u=ui()
 import re
-sh('cmd alarm set-timezone Asia/Riyadh'); start(); sleep(40); conn(); alerts_off()
-check('V=84 و 1.7', js("window.LQ_V")==84 and 'LQApp/1.7' in js("navigator.userAgent"))
-js("var y=document.getElementById('adhYes');y&&y.click();1"); sleep(6)
-u=ui(); check('رسالة توفير البطارية بتظهر', 'ما يتأخرش' in u, '')
-if 'ما يتأخرش' in u:
-    m=re.search(r'text="تمام"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',u)
-    if m: x=(int(m[1])+int(m[3]))//2; y=(int(m[2])+int(m[4]))//2; sh('input tap %d %d'%(x,y)); sleep(4)
-    info('battery-screen', focus()); u2=ui(); m=re.search(r'text="(Allow|ALLOW|سماح)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',u2)
-    if m: sh('input tap %d %d'%((int(m[2])+int(m[4]))//2,(int(m[3])+int(m[5]))//2)); sleep(3)
-    check('استثناء البطارية اتفعل', P in sh('dumpsys deviceidle whitelist'))
-start(); js("closeAdhan()"); sleep(12)
-check('سؤال أذكار الإشعارات بيظهر', js("!!document.getElementById('dhkAsk')"))
-js("document.getElementById('dhkYes').click()"); sleep(4)
-n=pref('lq_dhikr','next'); check('ميعاد الذكر اللي جاي اتظبط', bool(n), n)
-al=sh('dumpsys alarm | grep -A4 -E "Next alarm clock|lq.ADHAN_FIRE|lq.DHIKR_FIRE" | head -40'); info('alarms', ' / '.join(l.strip() for l in al.splitlines() if P in l or 'clock' in l.lower()))
-check('الأذان متظبط كمنبّه حقيقي', P in sh('dumpsys alarm | grep -A6 "Next alarm clock"'), '')
-js("openRem()"); sleep(1); js("remTest()"); sleep(4); t=notes(); check('زرار «تجربة تنبيه الآن»', 'وقت الذكر' in t, t[:200]); js("closeRem()")
-sh('cmd notification cancel_all 2>/dev/null; service call notification 1 s16 %s >/dev/null 2>&1'%P)
-adb('root'); sleep(5)
-# الشاشة مقفولة والموبايل نايم
-sh('am force-stop-none 2>/dev/null'); key(3,2); key(223,3); sh('dumpsys battery unplug'); info('idle', sh('dumpsys deviceidle force-idle').strip())
-n=pref('lq_dhikr','next'); advance(n//1000-20); sleep(100)
-t=notes(); check('الذكر بيوصل والشاشة مقفولة', 'وقت الذكر' in t or 'أذكار' in t, t[:250])
-n2=pref('lq_dhikr','next'); check('بيظبط اللي بعده لوحده (متكرر)', bool(n2) and n2>n, '%s -> %s'%(n,n2))
-a=pref('lq_adhan','next'); advance(a//1000-40); sh('dumpsys deviceidle force-idle'); sleep(70)
-s=sh('dumpsys activity services %s | grep -c "ServiceRecord.*AdhanService"'%P).strip(); pl=sh('dumpsys audio | grep -E "state:started" | head -2')
-check('الأذان في ميعاده والشاشة مقفولة', s not in ('','0') and bool(pl.strip()), 'service=%s %s'%(s,notes()[:150]))
+m=re.search(r'text="(Allow|ALLOW)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',u)
+if m: sh('input tap %d %d'%((int(m[2])+int(m[4]))//2,(int(m[3])+int(m[5]))//2)); sleep(2)
+js("goTab('home')"); sleep(2); shot('2.png')
+js("goTab('listen')"); sleep(3); shot('3.png')
+js("document.getElementById('qDDb').click()"); sleep(2); shot('4.png'); js("document.getElementById('qDDb').click();setSheikh('husary');playSurah('husary',18,true);pExp()"); sleep(8); shot('5.png')
+js("stopPlay();closeQuran();openRem()"); sleep(2); js("remTest()"); sleep(2); shot('6.png'); js("closeRem()")
+sh('cmd statusbar expand-notifications'); sleep(3); shot('7.png')
 for e in EXC: print('EXC|',e)
 print('DONE')
