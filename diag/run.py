@@ -14,6 +14,7 @@ def js(e):
         if m.get('id')==1: ws.close(); return m['result'].get('result',{}).get('value',m['result'])
 def bc(do): adb('shell','am','broadcast','-n',P+'/.Diag','--es','do',do)
 ST="JSON.stringify({radio:!document.getElementById('rad').paused,quran:!!document.getElementById('au')&&!document.getElementById('au').paused,tab:document.getElementById('radioView').classList.contains('open')})"
+adb('emu','geo','fix','39.17','21.54')
 start(); time.sleep(40)
 for where in ['eg','morning','sleep','listen','mushaf','sa']:
     start('-a','lq.GO','--es','go',where); time.sleep(8)
