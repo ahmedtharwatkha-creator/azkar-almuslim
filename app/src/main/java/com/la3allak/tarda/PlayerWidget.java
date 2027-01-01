@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.os.Build;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -19,11 +20,35 @@ import android.widget.RemoteViews;
 public class PlayerWidget extends AppWidgetProvider {
 
     static final String A_RESUME = "lq.RESUME";
+    static final String A_GO = "lq.GO";
+    static final String A_TASBEEH = "lq.TASBEEH", A_TASBEEH_RESET = "lq.TASBEEH_RESET";
+    private static final String[] DHIKR = {"سبحان الله", "الحمد لله", "الله أكبر", "لا إله إلا الله", "أستغفر الله"};
+    private static final int[][] GO = {
+            {R.id.w_eg, 31}, {R.id.w_sa, 32}, {R.id.w_listen, 33}, {R.id.w_mushaf, 34},
+            {R.id.w_morning, 35}, {R.id.w_evening, 36}, {R.id.w_sleep, 37}, {R.id.w_salah, 38}};
+    private static final String[] WHERE = {"eg", "sa", "listen", "mushaf", "morning", "evening", "sleep", "salah"};
     private static final String PREFS = "lq_widget";
 
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         render(c, m, ids);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) {
+        render(c, m, new int[]{id});
+    }
+
+    @Override
+    public void onReceive(Context c, Intent i) {
+        String a = i.getAction();
+        if (A_TASBEEH.equals(a) || A_TASBEEH_RESET.equals(a)) {
+            SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            p.edit().putInt("tasbeeh", A_TASBEEH.equals(a) ? p.getInt("tasbeeh", 0) + 1 : 0).apply();
+            refresh(c);
+            return;
+        }
+        super.onReceive(c, i);
     }
 
     /** Called by the playback service whenever what is playing changes. */
@@ -47,6 +72,14 @@ public class PlayerWidget extends AppWidgetProvider {
     }
 
     private static void render(Context c, AppWidgetManager m, int[] ids) {
+        for (int id : ids) {
+            int height = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+            // A short widget keeps the one-line player; anything taller gets the full panel.
+            m.updateAppWidget(id, build(c, height == 0 || height >= 200));
+        }
+    }
+
+    static RemoteViews build(Context c, boolean full) {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         boolean live = PlaybackService.inst != null && MainActivity.web != null;
         String state = live ? p.getString("state", "none") : "none";
@@ -54,7 +87,7 @@ public class PlayerWidget extends AppWidgetProvider {
         String title = p.getString("title", "");
         String artist = p.getString("artist", "");
 
-        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_player);
+        RemoteViews v = new RemoteViews(c.getPackageName(), full ? R.layout.widget_full : R.layout.widget_player);
         v.setTextViewText(R.id.w_title, title.isEmpty() ? c.getString(R.string.app_name) : title);
         String sub;
         if (playing) sub = artist;
@@ -79,7 +112,25 @@ public class PlayerWidget extends AppWidgetProvider {
             v.setViewVisibility(R.id.w_next, View.GONE);
             v.setViewVisibility(R.id.w_prev, View.GONE);
         }
-        m.updateAppWidget(ids, v);
+        if (full) {
+            for (int k = 0; k < GO.length; k++) {
+                Intent go = new Intent(c, MainActivity.class).setAction(A_GO).putExtra("go", WHERE[k])
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                v.setOnClickPendingIntent(GO[k][0], PendingIntent.getActivity(c, GO[k][1], go,
+                        PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+            }
+            int n = p.getInt("tasbeeh", 0);
+            v.setTextViewText(R.id.w_dhikr, DHIKR[(Math.max(n - 1, 0) / 33) % DHIKR.length]);
+            v.setTextViewText(R.id.w_count, String.valueOf(n));
+            v.setOnClickPendingIntent(R.id.w_tasbeeh, tap(c, A_TASBEEH, 41));
+            v.setOnClickPendingIntent(R.id.w_reset, tap(c, A_TASBEEH_RESET, 42));
+        }
+        return v;
+    }
+
+    private static PendingIntent tap(Context c, String action, int code) {
+        return PendingIntent.getBroadcast(c, code, new Intent(c, PlayerWidget.class).setAction(action),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     private static PendingIntent activity(Context c, String action, int code) {

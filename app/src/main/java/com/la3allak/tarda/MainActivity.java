@@ -117,7 +117,39 @@ public class MainActivity extends Activity {
             + "&&!(document.getElementById('playerBar')||{classList:{contains:function(){return false}}}).classList.contains('show'))"
             + "{setTimeout(function(){window.resGo()},300)}else if(n<60){setTimeout(function(){t(n+1)},250)}})(0)";
 
+    private static String goPending;
+
+    /** The widget's shortcuts: wait for the page to be ready, then open the section. */
+    private static String goJs(String w) {
+        String act;
+        if (w.equals("eg") || w.equals("sa")) {
+            act = "closeAll();goTab('radio');var b=document.getElementById('" + (w.equals("eg") ? "radEG" : "radSA")
+                    + "');if(!b.classList.contains('on'))radPlay('" + w + "')";
+        } else if (w.equals("listen")) {
+            act = "closeAll();openQuran()";
+        } else if (w.equals("mushaf")) {
+            act = "closeAll();openMushaf()";
+        } else {
+            int cat = w.equals("morning") ? 0 : w.equals("evening") ? 1 : w.equals("sleep") ? 2 : 4;
+            act = "closeAll();goCat(" + cat + ");window.scrollTo(0,0)";
+        }
+        return "(function t(n){if(document.readyState==='complete'&&window.goCat&&window.radPlay){setTimeout(function(){"
+                + act + "},400)}else if(n<60){setTimeout(function(){t(n+1)},250)}})(0)";
+    }
+
     private void handleIntent(Intent i) {
+        if (i != null && PlayerWidget.A_GO.equals(i.getAction())) {
+            i.setAction(null);
+            String where = i.getStringExtra("go");
+            if (where == null || !where.matches("eg|sa|listen|mushaf|morning|evening|sleep|salah")) return;
+            String js = goJs(where);
+            if (web != null && web.getProgress() >= 100 && web.getUrl() != null && isInternal(Uri.parse(web.getUrl()))) {
+                runJs(js);
+            } else {
+                goPending = js;
+            }
+            return;
+        }
         if (i == null || !PlayerWidget.A_RESUME.equals(i.getAction())) return;
         i.setAction(null);
         if (web != null && web.getProgress() >= 100 && web.getUrl() != null && isInternal(Uri.parse(web.getUrl()))) {
@@ -240,6 +272,10 @@ public class MainActivity extends Activity {
                 // Safe to run twice: the script returns at once if it already ran.
                 if (isInternal(Uri.parse(url))) {
                     view.evaluateJavascript(injectJs, null);
+                    if (goPending != null) {
+                        view.evaluateJavascript(goPending, null);
+                        goPending = null;
+                    }
                     if (resumePending) {
                         resumePending = false;
                         view.evaluateJavascript(RESUME_JS, null);

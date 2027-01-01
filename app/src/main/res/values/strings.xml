@@ -13,7 +13,7 @@
     <string name="cancel">إلغاء</string>
     <string name="w_idle">اضغط ▶ وكمّل من حيث وقفت</string>
     <string name="w_paused">متوقف • اضغط ▶ للتكملة</string>
-    <string name="w_desc">مشغّل القرآن ورياض الصالحين</string>
+    <string name="w_desc">القرآن والإذاعة والأذكار والمسبحة</string>
     <string name="adhan_channel">الأذان</string>
     <string name="adhan_now">حان الآن موعد أذان %1$s</string>
     <string name="adhan_test">تجربة الأذان</string>

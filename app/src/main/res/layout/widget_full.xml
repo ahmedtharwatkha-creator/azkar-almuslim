@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:layoutDirection="rtl" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical"
+        android:orientation="horizontal" android:layoutDirection="ltr" android:paddingStart="4dp">
+    <ImageView
+        android:id="@+id/w_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@mipmap/ic_launcher"
+        android:contentDescription="@string/app_name"/>
+
+    <LinearLayout
+        android:id="@+id/w_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="6dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/w_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:text="@string/app_name"/>
+
+        <TextView
+            android:id="@+id/w_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#FFE8D9A8"
+            android:textSize="12sp"
+            android:text="@string/w_idle"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/w_prev"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="7dp"
+        android:src="@android:drawable/ic_media_previous"
+        android:contentDescription="@string/prev"/>
+
+    <ImageView
+        android:id="@+id/w_play"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginEnd="2dp"
+        android:padding="9dp"
+        android:background="@drawable/widget_btn"
+        android:src="@android:drawable/ic_media_play"
+        android:contentDescription="@string/play"/>
+
+    <ImageView
+        android:id="@+id/w_next"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="7dp"
+        android:src="@android:drawable/ic_media_next"
+        android:contentDescription="@string/next"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:paddingStart="6dp" android:text="📻 إذاعة القرآن الكريم" android:textColor="#FFC9A227" android:textSize="11sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <TextView android:id="@+id/w_eg" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🇪🇬 القاهرة" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+        <TextView android:id="@+id/w_sa" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🇸🇦 السعودية" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:paddingStart="6dp" android:text="📖 القرآن" android:textColor="#FFC9A227" android:textSize="11sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <TextView android:id="@+id/w_listen" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🎧 استماع" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+        <TextView android:id="@+id/w_mushaf" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="📖 المصحف" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:paddingStart="6dp" android:text="🌿 الأذكار" android:textColor="#FFC9A227" android:textSize="11sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <TextView android:id="@+id/w_morning" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="☀️\nالصباح" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+        <TextView android:id="@+id/w_evening" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🌙\nالمساء" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+        <TextView android:id="@+id/w_sleep" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🛏️\nالنوم" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+        <TextView android:id="@+id/w_salah" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:text="🕌\nالصلاة" android:textColor="#FFFFFFFF" android:textSize="13sp"
+            android:textStyle="bold" android:maxLines="2" android:background="@drawable/widget_chip"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:paddingStart="6dp" android:text="📿 المسبحة · اضغط للعدّ" android:textColor="#FFC9A227" android:textSize="11sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.2" android:orientation="horizontal">
+        <LinearLayout android:id="@+id/w_tasbeeh" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_margin="3dp" android:gravity="center" android:orientation="horizontal" android:background="@drawable/widget_gold">
+            <TextView android:id="@+id/w_dhikr" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="سبحان الله" android:textColor="#FF0F3D27" android:textSize="17sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/w_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:text="0" android:textColor="#FF0F3D27" android:textSize="24sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:id="@+id/w_reset" android:layout_width="44dp" android:layout_height="match_parent" android:layout_margin="3dp"
+            android:gravity="center" android:text="↺" android:textColor="#FFFFFFFF" android:textSize="20sp" android:background="@drawable/widget_chip"/>
+    </LinearLayout>
+</LinearLayout>

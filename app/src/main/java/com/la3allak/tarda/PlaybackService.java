@@ -108,7 +108,7 @@ public class PlaybackService extends Service {
         session = new MediaSessionCompat(this, "lq");
         session.setCallback(new MediaSessionCompat.Callback() {
             @Override public void onPlay() { requestFocus(); cmd("play"); }
-            @Override public void onPause() { cmd("pause"); }
+            @Override public void onPause() { resumeAfterRec = false; cmd("pause"); }
             @Override public void onSkipToNext() { cmd("next"); }
             @Override public void onSkipToPrevious() { cmd("prev"); }
             @Override public void onFastForward() { cmd("ff"); }
@@ -121,6 +121,7 @@ public class PlaybackService extends Service {
 
         createChannel();
         startFg();
+        watchRecording();
 
         if (pending != null) {
             JSONObject p = pending;
@@ -171,6 +172,7 @@ public class PlaybackService extends Service {
         releaseLocks.run();
         unregisterNoisy();
         abandonFocus();
+        if (recCallback != null) am.unregisterAudioRecordingCallback(recCallback);
         if (session != null) {
             session.setActive(false);
             session.release();
@@ -276,7 +278,7 @@ public class PlaybackService extends Service {
         if (!"playing".equals(state)) stopAll();
     };
     private final Runnable stopAfterPause = () -> {
-        if (!"playing".equals(state)) stopAll();
+        if (!"playing".equals(state) && !resumeAfterRec) stopAll();
     };
     private final Runnable releaseLocks = () -> {
         if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
@@ -337,6 +339,36 @@ public class PlaybackService extends Service {
         haveFocus = false;
         resumeOnGain = false;
     }
+
+    // Anyone recording (a voice note, the recorder, a call): pause, then continue afterwards.
+    private boolean resumeAfterRec;
+    private AudioManager.AudioRecordingCallback recCallback;
+
+    private void watchRecording() {
+        if (am == null || Build.VERSION.SDK_INT < 24) return;
+        recCallback = new AudioManager.AudioRecordingCallback() {
+            @Override
+            public void onRecordingConfigChanged(java.util.List<android.media.AudioRecordingConfiguration> configs) {
+                h.removeCallbacks(resumeRec);
+                if (!configs.isEmpty()) {
+                    if ("playing".equals(state)) {
+                        resumeAfterRec = true;
+                        cmd("pause");
+                    }
+                } else if (resumeAfterRec) {
+                    h.postDelayed(resumeRec, 1200);
+                }
+            }
+        };
+        am.registerAudioRecordingCallback(recCallback, h);
+    }
+
+    private final Runnable resumeRec = () -> {
+        if (!resumeAfterRec) return;
+        resumeAfterRec = false;
+        requestFocus();
+        cmd("play");
+    };
 
     private final BroadcastReceiver noisy = new BroadcastReceiver() {
         @Override
