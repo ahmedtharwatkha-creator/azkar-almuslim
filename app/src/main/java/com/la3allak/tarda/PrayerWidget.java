@@ -32,9 +32,9 @@ public class PrayerWidget extends AppWidgetProvider {
     private static final String PREFS = "lq_prayer_widget";
     private static final String[] HIJRI = {"محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى",
             "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"};
-    private static final int[] NAME = {R.id.p_n0, R.id.p_n1, R.id.p_n2, R.id.p_n3, R.id.p_n4};
-    private static final int[] TIME = {R.id.p_t0, R.id.p_t1, R.id.p_t2, R.id.p_t3, R.id.p_t4};
-    private static final int[] CELL = {R.id.p_c0, R.id.p_c1, R.id.p_c2, R.id.p_c3, R.id.p_c4};
+    private static final int[] NAME = {R.id.p_n0, R.id.p_n1, R.id.p_n2, R.id.p_n3, R.id.p_n4, R.id.p_n5};
+    private static final int[] TIME = {R.id.p_t0, R.id.p_t1, R.id.p_t2, R.id.p_t3, R.id.p_t4, R.id.p_t5};
+    private static final String[] LABEL = {"الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"};
 
     @Override
     public void onReceive(Context c, Intent i) {
@@ -59,12 +59,35 @@ public class PrayerWidget extends AppWidgetProvider {
         final PendingResult pr = goAsync();
         new Thread(() -> {
             try {
+                city(app);
                 weather(app);
                 refresh(app);
             } finally {
                 if (pr != null) pr.finish();
             }
         }).start();
+    }
+
+    private static void city(Context c) {
+        SharedPreferences a = Adhan.prefs(c);
+        try {
+            java.util.List<android.location.Address> l = new android.location.Geocoder(c, new Locale("ar"))
+                    .getFromLocation(a.getFloat("lat", 24.7136f), a.getFloat("lng", 46.6753f), 1);
+            if (l == null || l.isEmpty()) return;
+            android.location.Address x = l.get(0);
+            String town = x.getLocality() != null ? x.getLocality() : x.getAdminArea();
+            if (town == null) return;
+            String country = x.getCountryName();
+            c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putString("city", country == null ? town : town + " - " + country).apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static String arabicDigits(String s) {
+        StringBuilder b = new StringBuilder(s.length());
+        for (char ch : s.toCharArray()) b.append(ch >= '0' && ch <= '9' ? (char) ('\u0660' + ch - '0') : ch);
+        return b.toString();
     }
 
     private static void weather(Context c) {
@@ -121,8 +144,10 @@ public class PrayerWidget extends AppWidgetProvider {
             hijri = h.get(IslamicCalendar.DAY_OF_MONTH) + " " + HIJRI[h.get(IslamicCalendar.MONTH)] + " "
                     + h.get(IslamicCalendar.YEAR) + " هـ";
         }
-        v.setTextViewText(R.id.p_hijri, hijri);
-        v.setTextViewText(R.id.p_greg, greg);
+        v.setTextViewText(R.id.p_hijri, "🌙 " + hijri);
+        v.setTextViewText(R.id.p_greg, "📅 " + greg);
+        v.setTextViewText(R.id.p_city, "📍 " + c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString("city", a.contains("lat") ? "موقعك الحالي" : "الرياض"));
         v.setTextViewText(R.id.p_weather, c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("w", ""));
 
         int nextI = -1;
@@ -146,12 +171,17 @@ public class PrayerWidget extends AppWidgetProvider {
             }
         }
         SimpleDateFormat f = new SimpleDateFormat("h:mm", Locale.US);
-        for (int i = 0; i < 5; i++) {
-            v.setTextViewText(NAME[i], Adhan.NAMES[i]);
-            v.setTextViewText(TIME[i], f.format(new Date(today[i])));
-            v.setInt(CELL[i], "setBackgroundResource", i == nextI ? R.drawable.widget_gold : R.drawable.widget_chip);
-            v.setTextColor(NAME[i], i == nextI ? 0xFF0F3D27 : 0xFFE8D9A8);
-            v.setTextColor(TIME[i], i == nextI ? 0xFF0F3D27 : 0xFFFFFFFF);
+        SimpleDateFormat half = new SimpleDateFormat("a", ar);
+        // Sunrise mirrors sunset around noon (the calculation's +0.02 h adjustments cancel).
+        long sunrise = 2 * today[1] - today[3] - 72_000L;
+        long[] six = {today[0], sunrise, today[1], today[2], today[3], today[4]};
+        int hi = nextI < 0 ? -1 : nextI == 0 ? 0 : nextI + 1;
+        for (int i = 0; i < 6; i++) {
+            Date d = new Date(six[i]);
+            v.setTextViewText(NAME[i], LABEL[i]);
+            v.setTextViewText(TIME[i], arabicDigits(f.format(d)) + " " + half.format(d));
+            v.setTextColor(NAME[i], i == hi ? 0xFF9FD8A4 : 0xFFB8BDB4);
+            v.setTextColor(TIME[i], i == hi ? 0xFFFFFFFF : 0xFFB8BDB4);
         }
         if (nextI >= 0) {
             v.setTextViewText(R.id.p_next, "باقي على " + Adhan.NAMES[nextI]);
