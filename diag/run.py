@@ -24,7 +24,6 @@ for i in range(40):
     t=[x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json')) if x['type']=='page'][0]; ws=websocket.create_connection(t['webSocketDebuggerUrl'],suppress_origin=True,timeout=60)
 print('LOADED',i,js(ws,"[location.href,document.readyState,document.body.innerText.slice(0,200)]"))
 print('PING',adb('shell','ping','-c','2','stream.radiojar.com'))
-print('CSP',js(ws,"var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);1"))
 print('UA',js(ws,'navigator.userAgent'),'V',js(ws,'window.LQ_V'))
 for k in ['eg','sa']:
     adb('logcat','-c')
@@ -35,7 +34,7 @@ for k in ['eg','sa']:
     a=adb('shell','dumpsys','audio'); i=a.find('Audio Focus stack'); print(a[i:i+1500])
     print('\n'.join([l for l in adb('logcat','-d').splitlines() if any(w in l for w in ('chromium','AudioFocus','MediaFocus','cr_Media','MediaPlayer'))][-40:]))
     js(ws,"radPlay('%s')"%k); time.sleep(3)
-time.sleep(90)
+time.sleep(10)
 print('CACHES',js(ws,"caches.keys().then(ks=>Promise.all(ks.map(k=>caches.open(k).then(c=>c.keys()).then(x=>k+':'+x.length))))"))
 print('SW',js(ws,"!!navigator.serviceWorker.controller"))
 adb('shell','svc','wifi','disable'); adb('shell','svc','data','disable'); time.sleep(5)
