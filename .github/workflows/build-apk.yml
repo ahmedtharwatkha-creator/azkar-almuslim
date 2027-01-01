@@ -32,8 +32,10 @@ jobs:
         run: |
           F="$RUNNER_TEMP/lq.jks"
           if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
-            echo "$KS_B64" | base64 -d > "$F"
-            P="$KS_PASS"
+            # A paste from a phone can add spaces or invisible direction marks: keep only the key's own characters.
+            printf '%s' "$KS_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$F"
+            P="$(printf '%s' "$KS_PASS" | tr -cd 'a-f0-9')"
+            keytool -list -keystore "$F" -storepass "$P" -alias lq > /dev/null || { echo "::error::The saved key or its password is wrong or incomplete."; exit 1; }
           else
             echo "::error::LQ_KEYSTORE secrets are missing; a release must be signed with the permanent key."
             exit 1
