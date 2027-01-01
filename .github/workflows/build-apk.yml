@@ -1,7 +1,7 @@
-name: Diagnose in emulator
+name: Full test in emulator
 on:
   push:
-    branches: [diag16]
+    branches: [fulltest]
 jobs:
   diag:
     runs-on: ubuntu-latest
@@ -15,6 +15,8 @@ jobs:
           M=app/src/main
           cp diag/Diag.java $M/java/com/la3allak/tarda/
           sed -i 's/WebSettings s = w.getSettings();/WebView.setWebContentsDebuggingEnabled(true);\n        WebSettings s = w.getSettings();/' $M/java/com/la3allak/tarda/MainActivity.java
+          sed -i 's#public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {#public android.webkit.WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { String h = String.valueOf(r.getUrl().getHost()); return h.contains("goatcounter") || h.equals("gc.zgo.at") ? new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0])) : null; }\n            @Override\n            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {#' $M/java/com/la3allak/tarda/MainActivity.java
+          grep -c goatcounter $M/java/com/la3allak/tarda/MainActivity.java
           sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <application#; s#</application>#<receiver android:name=".Diag" android:exported="true"/>\n    </application>#' $M/AndroidManifest.xml
           chmod +x gradlew && ./gradlew --no-daemon assembleDebug
           pip install websocket-client
