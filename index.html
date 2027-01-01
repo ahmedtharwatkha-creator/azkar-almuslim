@@ -1857,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=77;window.LQ_V=V;
+var V=78;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3849,7 +3849,8 @@ fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r
  if(!j.app||!newer(j.app,have))return;
  var d=document.createElement('div');d.id='apkUpd';d.className='hm-card';
  d.style.cssText='position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:9998;display:flex;align-items:center;gap:10px;padding:12px';
- d.innerHTML='<b style="flex:1">🆕 فيه تحديث للتطبيق ('+j.app+')، لازم تثبّته</b><button style="border:0;border-radius:999px;background:var(--pr);color:#fff;font:800 13px Cairo,sans-serif;padding:9px 15px">حدّث</button>';
+ var once=have==='1.5'?'<small style="display:block;margin-top:6px;line-height:1.7">المرة دي بس: ١) دوس «نزّل». ٢) امسح التطبيق القديم. ٣) افتح الملف من «التنزيلات» وسطّبه. التحديثات الجاية هتنزل فوقه من غير مسح. ممكن تحتاج تظبط إعداداتك تاني.</small>':'';
+ d.innerHTML='<b style="flex:1">🆕 فيه تحديث للتطبيق ('+j.app+')، فيه ويدجت جديدة'+once+'</b><button style="border:0;border-radius:999px;background:var(--pr);color:#fff;font:800 13px Cairo,sans-serif;padding:9px 15px">'+(have==='1.5'?'نزّل':'حدّث')+'</button>';
  d.querySelector('button').onclick=function(){location.href='https://github.com/ahmedtharwatkha-creator/azkar-almuslim/releases/download/app-v'+j.app+'/la3allak-tarda.apk'};
  document.body.appendChild(d)}).catch(function(){});
 })();
