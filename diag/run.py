@@ -24,6 +24,7 @@ for i in range(40):
     t=[x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json')) if x['type']=='page'][0]; ws=websocket.create_connection(t['webSocketDebuggerUrl'],suppress_origin=True,timeout=60)
 print('LOADED',i,js(ws,"[location.href,document.readyState,document.body.innerText.slice(0,200)]"))
 print('PING',adb('shell','ping','-c','2','stream.radiojar.com'))
+print('CSP',js(ws,"var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content='upgrade-insecure-requests';document.head.appendChild(m);1"))
 print('UA',js(ws,'navigator.userAgent'),'V',js(ws,'window.LQ_V'))
 for k in ['eg','sa']:
     adb('logcat','-c')
