@@ -1168,7 +1168,7 @@ window.addEventListener('scroll',()=>{let y=window.scrollY; let h=document.getEl
 let currentSheikh='alafasy';
 const SHEIKHS=[
 {k:'alafasy',id:127,name:'مشاري راشد العفاسي'},
-{k:'husary',id:121,name:'محمود خليل الحصري (المصحف المرتل)'},
+{k:'husary',id:121,name:'محمود خليل الحصري (ختمة الإذاعة)'},
 {k:'sudais',id:66,name:'عبد الرحمن السديس (الحرم المكي)'},
 {k:'shuraim',id:45,name:'سعود الشريم (الحرم المكي)'},
 {k:'muaiqly',id:100,name:'ماهر المعيقلي (الحرم المكي)'},
@@ -1487,7 +1487,9 @@ function noorNext(){tsI=(tsI+1)%noorList.length;tsC=0;tsDraw()}
 const MP3Q={alafasy:'https://server8.mp3quran.net/afs/',husary:'https://server13.mp3quran.net/husr/',sudais:'https://server11.mp3quran.net/sds/',shuraim:'https://server7.mp3quran.net/shur/',muaiqly:'https://server12.mp3quran.net/maher/',hudhaify:'https://server9.mp3quran.net/hthfi/',ghamdi:'https://server7.mp3quran.net/s_gmd/',minshawi:'https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/'};
 const EVERY={alafasy:'Alafasy_128kbps',husary:'Husary_128kbps',sudais:'Abdurrahmaan_As-Sudais_192kbps',shuraim:'Saood_ash-Shuraym_128kbps',muaiqly:'Maher_AlMuaiqly_128kbps',hudhaify:'Hudhaify_128kbps',ghamdi:'Ghamadi_40kbps',minshawi:'Minshawy_Murattal_128kbps'};
 function pad3(n){return String(n).padStart(3,'0')}
-function directSurah(k,n){return MP3Q[k]+pad3(n)+'.mp3'}
+// الحصري: ختمة الإذاعة المصرية (حفص، قصر المنفصل) من archive.org/details/hafshosari1
+const HUSR_RADIO='الفاتحة,البقرة,آل عمران,النساء,المائدة,الأنعام,الأعراف,الأنفال,التوبة,يونس,هود,يوسف,الرعد,إبراهيم,الحجر,النحل,الإسراء,الكهف,مريم,طه,الأنبياء,الحج,المؤمنون,النور,الفرقان,الشعراء,النمل,القصص,العنكبوت,الروم,لقمان,السجدة,الأحزاب,سبأ,فاطر,يس,الصافات,ص,الزمر,غافر,فصلت,الشورى,الزخرف,الدخان,الجاثية,الأحقاف,محمد,الفتح,الحجرات,ق,الذاريات,الطور,النجم,القمر,الرحمن,الواقعة,الحديد,المجادلة,الحشر,الممتحنة,الصف,الجمعة,المنافقون,التغابن,الطلاق,التحريم,الملك,القلم,الحاقة,المعارج,نوح,الجن,المزمل,المدثر,القيامة,الإنسان,المرسلات,النبأ,النازعات,عبس,التكوير,الانفطار,المطففين,الانشقاق,البروج,الطارق,الأعلى,الغاشية,الفجر,البلد,الشمس,الليل,الضحى,الشرح,التين,العلق,القدر,البينة,الزلزلة,العاديات,القارعة,التكاثر,العصر,الهمزة,الفيل,قريش,الماعون,الكوثر,الكافرون,النصر,المسد,الإخلاص,الفلق,الناس'.split(',');
+function directSurah(k,n){if(k==='husary')return 'https://archive.org/download/hafshosari1/'+encodeURIComponent(pad3(n)+' - '+HUSR_RADIO[n-1]+'.mp3');return MP3Q[k]+pad3(n)+'.mp3'}
 function directAyah(k,s,a){return 'https://everyayah.com/data/'+EVERY[k]+'/'+pad3(s)+pad3(a)+'.mp3'}
 let curSeq=null;
 function qAutoOn(){try{return localStorage.getItem('lq_auto')!=='0'}catch(e){return true}}
@@ -1857,7 +1859,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=81;window.LQ_V=V;
+var V=82;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
