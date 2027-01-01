@@ -1855,7 +1855,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=72;window.LQ_V=V;
+var V=73;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3708,6 +3708,8 @@ r.addEventListener('playing',function(){if(tm){clearTimeout(tm);tm=null}tries=0;
 r.addEventListener('pause',function(){if(!cur)return;st('⏸ متوقف مؤقتًا',true);if(ms)try{ms.playbackState='paused'}catch(e){}ui()});
 ['waiting','stalled'].forEach(function(e){r.addEventListener(e,function(){if(!cur||tm)return;st('⏳ جاري تحميل البث…');tm=setTimeout(function(){tm=null;if(cur&&!r.paused&&r.readyState<3)recover()},8000)})});
 r.addEventListener('error',function(){if(cur)setTimeout(recover,1500)});
+// البث المباشر مالوش نهاية: لو المتصفح قال خلص يبقى الاتصال اتقطع، فنوصل من جديد
+r.addEventListener('ended',function(){if(cur)recover()});
 window.addEventListener('online',function(){if(cur&&(r.paused||r.readyState<3))recover()});
 function recover(){if(!cur)return;if(++tries>7){st('⚠️ البث مش بيشتغل دلوقتي، جرّب بعد شوية أو اختار الإذاعة التانية.',true);return}
  st('⏳ جاري إعادة المحاولة ('+tries+')…');
