@@ -28,6 +28,7 @@ button{border:0;border-radius:999px;background:#0f5132;color:#fff;padding:9px 16
 <div class="big"><div><b id="tot">…</b><span>مرة اتحمّل فيها التطبيق (APK)</span></div><div><b id="rel">…</b><span>إصدار منشور</span></div></div>
 <table><thead><tr><th>الإصدار</th><th>تاريخ النشر</th><th style="text-align:center">التحميلات</th></tr></thead><tbody id="tb"><tr><td colspan="3">⏳ بحمّل الأرقام…</td></tr></tbody></table>
 <p style="text-align:center;margin-top:12px"><button onclick="load()">🔄 حدّث الأرقام</button></p>
+<div class="note" style="text-align:center"><button id="sk" onclick="tg()"></button><br>بيشتغل على المتصفح ده بس. في التطبيق: اضغط ٧ مرات ورا بعض على اسم «لعلّك ترضى» فوق.</div>
 <div class="note">الأرقام دي من GitHub نفسه: كل مرة حد ضغط على ملف التطبيق ونزّله بتتحسب مرة. لو نفس الشخص نزّله مرتين بيتحسب مرتين.<br>عدد اللي فتحوا الصفحة والتطبيق موجود في حسابك على GoatCounter: <a href="https://ahmedtharwat.goatcounter.com/" target="_blank" rel="noopener">افتح لوحة الزيارات</a>. هتلاقي سطر «/» للي فتحوا من المتصفح، وسطر «/app» للي فتحوا من التطبيق.</div>
 </div>
 <script>
@@ -42,6 +43,9 @@ function load(){var tb=document.getElementById('tb');tb.innerHTML='<tr><td colsp
   document.getElementById('tot').textContent=ar(tot);document.getElementById('rel').textContent=ar(L.length);
   tb.innerHTML=h||'<tr><td colspan="3">مفيش إصدارات منشورة.</td></tr>'}).catch(function(){tb.innerHTML='<tr><td colspan="3">ما قدرتش أجيب الأرقام دلوقتي، جرّب بعد شوية.</td></tr>'})}
 load();
+function sk(){var off=false;try{off=localStorage.getItem('skipgc')==='t'}catch(e){}document.getElementById('sk').textContent=off?'✅ زياراتي مش بتتحسب (اضغط للإلغاء)':'🙈 ما تحسبش زياراتي من هنا'}
+function tg(){try{if(localStorage.getItem('skipgc')==='t')localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t')}catch(e){}sk()}
+sk();
 </script>
 </body>
 </html>

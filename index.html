@@ -1857,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=79;window.LQ_V=V;
+var V=80;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3876,6 +3876,15 @@ function warn(){var t=document.createElement('div');t.id='lqLeave';t.textContent
  t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:110px;z-index:300;background:#14351f;color:#fff;border:1px solid #c9a227;border-radius:999px;padding:11px 18px;font:800 14px Cairo,sans-serif;white-space:nowrap';
  document.body.appendChild(t);left=true;setTimeout(function(){t.remove();left=false;arm()},2500)}
 window.addEventListener('popstate',function(){if(!armed)return;armed=false;if(step())arm();else warn()});
+})();
+</script>
+<script id="v80skip">
+// استثناء جهاز صاحب البرنامج من عدّ الزيارات: ٧ ضغطات ورا بعض على اسم البرنامج فوق (GoatCounter بيقرا skipgc)
+(function(){var n=0,t=0;
+document.addEventListener('click',function(e){var h=e.target&&e.target.closest&&e.target.closest('header .title');if(!h){n=0;return}
+ var now=Date.now();n=now-t<1500?n+1:1;t=now;if(n<7)return;n=0;
+ try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');alert('الجهاز ده رجع يتحسب في الإحصائيات')}
+ else{localStorage.setItem('skipgc','t');alert('تمام ✅ الجهاز ده مش هيتحسب في الإحصائيات')}}catch(x){}},true);
 })();
 </script>
 </body>
