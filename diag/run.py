@@ -58,7 +58,14 @@ def alerts_off(): js("window.__al=[];window.alert=function(m){__al.push(String(m
 
 def shot(n):
     png=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True).stdout; print('PNG|%s|%s'%(n,base64.b64encode(png).decode()),flush=True)
-start(); sleep(40); conn(); alerts_off()
+start(); sleep(40)
+for i in range(8):
+    try:
+        conn()
+        if js("window.LQ_V"): break
+    except Exception: pass
+    sh('am force-stop '+P); sleep(15); start(); sleep(25)
+alerts_off(); print('RESULT|loaded|%s'%js("window.LQ_V"),flush=True)
 js("var a=document.getElementById('adhAsk');a&&a.remove();1"); sleep(6); shot('1.png')
 js("var y=document.getElementById('dhkYes');y&&y.click();1"); sleep(3); sh('input tap 1 1')
 u=ui()
