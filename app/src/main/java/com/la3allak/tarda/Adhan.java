@@ -87,6 +87,7 @@ final class Adhan {
         schedule(c);
         report(c);
         PrayerWidget.refresh(c);
+        if (on) MainActivity.askBatteryOnce();
     }
 
     // ------------------------------------------------------------ the recordings
@@ -258,7 +259,9 @@ final class Adhan {
         }
         PendingIntent pi = fireIntent(c, (int) n[0], n[1]);
         try {
-            if (canExact(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, n[1], pi);
+            // An "alarm clock" alarm is the one kind the system never holds back while the phone sleeps.
+            if (canExact(c)) am.setAlarmClock(new AlarmManager.AlarmClockInfo(n[1], PendingIntent.getActivity(c, 32,
+                    new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE)), pi);
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, n[1], pi);
         } catch (SecurityException e) {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, n[1], pi);
