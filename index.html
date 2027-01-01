@@ -901,7 +901,7 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 <div id="shSt"></div>
 </div></div>
 <div id="hdBar" class="seq"><div class="pt"><button id="hPP" class="ppb" onclick="hToggle()" aria-label="تشغيل/إيقاف الحديث">▶</button><div class="ptx"><b id="hTitle"></b><small id="hSub"></small></div><button class="ps nv" onclick="hStep(-1)" aria-label="السابق">⏮</button><button class="ps nv" onclick="hStep(1)" aria-label="التالي">⏭</button><button class="ps pmin" onclick="hMin()" aria-label="تصغير المشغّل">⌄</button><button class="phd" type="button" onclick="event.stopPropagation();lqHid(true)" aria-label="إخفاء المشغّل والصوت بيكمل">إخفاء</button><button class="ps" onclick="hStop()" aria-label="إيقاف">✕</button><button class="pexp" onclick="hExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="hPg"><i id="hPgi"></i></div><div class="pctl"><button onclick="hSeek(-15)">⏪ 15</button><span id="hTm">0:00 / 0:00</span><button onclick="hSeek(15)">15 ⏩</button><button class="auto on" id="hAuto" onclick="hToggleAuto()">🔁 تلقائي</button></div><audio id="auh" preload="none"></audio><div id="hErr">الصوت ما اتحملش هنا. <a id="hFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
-<div id="playerBar"><div class="pt"><button id="pPP" class="ppb" onclick="pToggle()" aria-label="تشغيل/إيقاف">▶</button><div class="ptx"><b id="pTitle"></b><small id="pSub"></small></div><button class="ps nv" onclick="qStep(-1)" aria-label="السابقة">⏮</button><button class="ps nv" onclick="qStep(1)" aria-label="التالية">⏭</button><button class="ps pmin" onclick="pMin()" aria-label="تصغير المشغّل">⌄</button><button class="ps" onclick="stopPlay()" aria-label="إيقاف">✕</button><button class="pexp" onclick="pExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="pPg"><i id="pPgi"></i></div><div class="pctl"><button onclick="qSeek(-15)">⏪ 15</button><span id="pTm">0:00 / 0:00</span><button onclick="qSeek(15)">15 ⏩</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تلقائي</button></div><audio id="au" preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
+<div id="playerBar"><div class="pt"><button id="pPP" class="ppb" onclick="pToggle()" aria-label="تشغيل/إيقاف">▶</button><div class="ptx"><b id="pTitle"></b><small id="pSub"></small></div><button class="ps nv" onclick="qStep(-1)" aria-label="السابقة">⏮</button><button class="ps nv" onclick="qStep(1)" aria-label="التالية">⏭</button><button class="ps pmin" onclick="pMin()" aria-label="تصغير المشغّل">⌄</button><button class="ps" onclick="stopPlay()" aria-label="إيقاف">✕</button><button class="pexp" onclick="pExp()" aria-label="تكبير المشغّل">⤢</button></div><div id="pPg"><i id="pPgi"></i></div><div class="pctl"><button onclick="qSeek(-15)">⏪ 15</button><span id="pTm">0:00 / 0:00</span><button onclick="qSeek(15)">15 ⏩</button><button id="qSpd" onclick="qSpeed()" aria-label="سرعة التلاوة">1×</button><button class="auto on" id="qAuto" onclick="qToggleAuto()">🔁 تلقائي</button></div><audio id="au" preload="none"></audio><div id="pErr">الصوت ما اتحملش هنا. <a id="pFb" href="#" rel="noopener">افتحه في الصفحة الخارجية</a></div></div>
 <script>
 const KURSI="اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
 const IKHLAS="قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ";
@@ -1857,7 +1857,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=80;window.LQ_V=V;
+var V=81;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3886,6 +3886,14 @@ document.addEventListener('click',function(e){var h=e.target&&e.target.closest&&
  try{if(localStorage.getItem('skipgc')==='t'){localStorage.removeItem('skipgc');alert('الجهاز ده رجع يتحسب في الإحصائيات')}
  else{localStorage.setItem('skipgc','t');alert('تمام ✅ الجهاز ده مش هيتحسب في الإحصائيات')}}catch(x){}},true);
 })();
+</script>
+<script id="v81speed">
+// سرعة التلاوة: ١× ← ١.٥× ← ٢× ← ٣× (طبقة صوت الشيخ ثابتة)
+(function(){var R=[1,1.5,2,3],a=document.getElementById('au'),b=document.getElementById('qSpd');if(!a||!b)return;
+var r=1;try{r=+localStorage.getItem('lq_speed')||1}catch(e){}if(R.indexOf(r)<0)r=1;
+function set(){a.preservesPitch=true;a.defaultPlaybackRate=r;a.playbackRate=r;b.textContent=r+'×';b.style.background=r>1?'var(--gd)':'';b.style.color=r>1?'#2b2108':''}
+window.qSpeed=function(){r=R[(R.indexOf(r)+1)%R.length];try{localStorage.setItem('lq_speed',r)}catch(e){}set()};
+set()})();
 </script>
 </body>
 </html>
