@@ -19,4 +19,5 @@
     <string name="adhan_test">تجربة الأذان</string>
     <string name="adhan_text">اضغط «إيقاف الأذان» لو عايز توقفه</string>
     <string name="adhan_stop">إيقاف الأذان</string>
+    <string name="p_desc">الساعة ومواقيت الصلاة والطقس</string>
 </resources>
