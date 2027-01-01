@@ -1859,7 +1859,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=83;window.LQ_V=V;
+var V=84;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2957,7 +2957,7 @@ window.adhSet=function(){var was=S.on;S.on=el('adhOn').checked;S.fj=el('adhFj').
  var st=document.querySelector('input[name=adhSt]:checked');if(st)S.st=st.value;
  document.querySelectorAll('#adhP input').forEach(function(c){S.p[c.getAttribute('data-k')]=c.checked?1:0});
  sv();
- if(S.on&&!was){if(APP)post({t:'adhanAsk'});else if(window.Notification&&Notification.permission==='default'){try{Notification.requestPermission().then(nxLine)}catch(e){}}}
+ if(S.on&&!was){if(APP){post({t:'adhanAsk'});lastGeo=0;geo()}else if(window.Notification&&Notification.permission==='default'){try{Notification.requestPermission().then(nxLine)}catch(e){}}}
  sync();nxLine()};
 window.adhLocate=function(){var b0=localStorage.getItem('lq_loc'),n=0;if(window.lqLoc)window.lqLoc();
  var iv=setInterval(function(){n++;if(localStorage.getItem('lq_loc')!==b0||n>25){clearInterval(iv);lastLoc='';sync();draw()}},1000)};
@@ -3960,6 +3960,32 @@ document.getElementById('rcRes').addEventListener('click',function(e){var b=e.ta
   save(a);b.classList.toggle('fv',!had);b.textContent=had?'☆ أضف للمفضلة':'⭐ في المفضلة';favUi();draw()}});
 ['setSheikh','buildQuran','favUi'].forEach(function(n){var f=window[n];if(f)window[n]=function(){var r=f.apply(this,arguments);draw();return r}});
 draw();
+})();
+</script>
+<script id="v84js">
+// أذكار في الإشعارات من التطبيق نفسه (إصدار 1.7 وأحدث): شغالة والبرنامج مقفول
+(function(){
+var m=/LQApp\/(\d+)\.(\d+)/.exec(navigator.userAgent);if(!m||+m[1]*100+ +m[2]<107)return;
+function el(i){return document.getElementById(i)}
+function post(o){try{window.LQBridge.postMessage(JSON.stringify(o))}catch(e){}}
+function send(ask){var c=remCfg();post({t:'remind',ask:!!ask,on:!!c.on,morning:c.morning,evening:c.evening,sleep:c.sleep,rep:c.rep})}
+function ui(){var c=remCfg();el('remOnBtn').textContent=c.on?'🔕 إيقاف أذكار الإشعارات':'🔔 فعّل أذكار الإشعارات';el('remSt').textContent=c.on?'✅ الأذكار هتوصلك في الإشعارات':''}
+[].slice.call(el('rI').options).forEach(function(o){if(+o.value<15)o.remove()});
+el('remNote').textContent='الأذكار بتوصلك في الإشعارات حتى والبرنامج مقفول. ممكن توصل متأخرة دقايق لو الموبايل في وضع توفير البطارية.';
+var _ui=window.remUi;window.remUi=function(){var c=remCfg();if(c.rep.int<15){c.rep.int=15;lsS('azkar_rem2',c)}_ui();ui()};
+var _sv=window.remSaveUi;window.remSaveUi=function(){var c=_sv();send();return c};
+window.remToggle=function(){var c=_sv();c.on=!c.on;lsS('azkar_rem2',c);send(c.on);ui()};
+window.remTest=function(){post({t:'remindTest'})};
+// مرة واحدة: نسأل، بعد ما سؤال الأذان يتقفل
+function asked(){try{return localStorage.getItem('lq_dhk_asked')}catch(e){return'1'}}
+function ask(){if(asked())return;if(el('adhAsk')||document.querySelector('#adhModal.show')){setTimeout(ask,5000);return}
+ var b=document.createElement('div');b.id='dhkAsk';b.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px';
+ b.innerHTML='<div style="background:#fffaf0;color:#14351f;border-radius:22px;padding:22px;max-width:340px;text-align:center"><div style="font-size:40px">🤲</div><h3 style="margin:6px 0">أذكار في الإشعارات؟</h3><p style="margin:8px 0 16px;line-height:1.7">ذكر كل ساعة من ٨ الصبح لـ ١٠ بالليل، وأذكار الصباح والمساء والنوم. وتقدر تغيّرها من «تنبيهات الأذكار».</p><button id="dhkYes" style="width:100%;border:0;border-radius:999px;padding:13px;background:#14532d;color:#fff;font:800 16px Cairo,sans-serif">أيوه، فعّل</button><button id="dhkNo" style="width:100%;border:0;background:none;color:#555;padding:12px;font:700 14px Cairo,sans-serif">لأ شكرًا</button></div>';
+ document.body.appendChild(b);
+ function done(){try{localStorage.setItem('lq_dhk_asked','1')}catch(e){}b.remove()}
+ b.querySelector('#dhkNo').onclick=done;
+ b.querySelector('#dhkYes').onclick=function(){done();var c=remCfg();c.on=true;c.morning.e=c.evening.e=c.sleep.e=true;c.rep.e=true;c.rep.int=60;c.rep.from=8;c.rep.to=22;lsS('azkar_rem2',c);send(true)}}
+setTimeout(function(){send();ask()},4000);
 })();
 </script>
 </body>
