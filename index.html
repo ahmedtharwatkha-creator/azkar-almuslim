@@ -1859,7 +1859,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=84;window.LQ_V=V;
+var V=85;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -3988,5 +3988,16 @@ function ask(){if(asked())return;if(el('adhAsk')||document.querySelector('#adhMo
 setTimeout(function(){send();ask()},4000);
 })();
 </script>
+<style id="v85css">
+/* أزرار المشغّل ما تتزاحمش على الشاشات الصغيرة */
+#playerBar .pctl{gap:4px!important}
+#playerBar .pctl button{white-space:nowrap;padding:0 8px!important;flex:none}
+#playerBar .pctl span{white-space:nowrap;font-size:11.5px}
+@media (max-width:500px){
+ #playerBar:not(.mini) .pt{flex-wrap:wrap;gap:6px}
+ #playerBar:not(.mini) .ptx{flex:1 0 60%}
+ #playerBar:not(.mini) .pctl{flex-wrap:wrap!important;justify-content:center!important}
+}
+</style>
 </body>
 </html>
