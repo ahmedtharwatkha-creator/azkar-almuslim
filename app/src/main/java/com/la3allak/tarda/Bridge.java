@@ -55,6 +55,13 @@ final class Bridge {
                 MainActivity.askNotificationsNow();
                 Dhikr.show(c.getApplicationContext(), 3);
                 break;
+            case "keep":
+                KeepService.set(c.getApplicationContext(), o.optBoolean("on"));
+                if (o.optBoolean("on")) {
+                    MainActivity.askNotificationsNow();
+                    MainActivity.askBatteryNow();
+                }
+                break;
             case "adhanStop":
                 Adhan.stop(c.getApplicationContext());
                 break;

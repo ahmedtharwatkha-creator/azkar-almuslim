@@ -72,6 +72,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        KeepService.start(getApplicationContext());
         current = this;
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
@@ -250,7 +251,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setSupportMultipleWindows(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " LQApp/1.7");
+        s.setUserAgentString(s.getUserAgentString() + " LQApp/2.0");
         w.setBackgroundColor(0xFFF5F0E6);
         if (Build.VERSION.SDK_INT >= 26) {
             // Keep the page's process important even when the screen is off.
@@ -541,6 +542,18 @@ public class MainActivity extends Activity {
                     .setNegativeButton("بعدين", null)
                     .show();
         }, 2500);
+    }
+
+    /** The user turned on "always in the background": ask to be left out of battery saving. */
+    static void askBatteryNow() {
+        MainActivity a = current;
+        if (a == null || Build.VERSION.SDK_INT < 23) return;
+        android.os.PowerManager pm = (android.os.PowerManager) a.getSystemService(Context.POWER_SERVICE);
+        if (pm == null || pm.isIgnoringBatteryOptimizations(a.getPackageName())) return;
+        try {
+            a.startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:" + a.getPackageName())));
+        } catch (Exception ignored) {}
     }
 
     /** Asks for notifications when the adhan is turned on, so its stop button shows. */
