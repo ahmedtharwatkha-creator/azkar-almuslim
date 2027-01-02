@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=93;window.LQ_V=V;
+var V=94;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4101,11 +4101,15 @@ body.vhome:not(.lqpr) #prayer{display:none!important}
 body.vhome #home{display:flex;flex-direction:column}
 #home .hm-arch,#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk){display:none!important}
 #home .hm-day{order:-2}
-#home .hm-dua:not(#pushCard){order:-1}
-#lqnT{display:block;width:100%;border:0;background:none;color:var(--tx);font-family:Cairo,sans-serif;text-align:center;padding:6px 0 14px;cursor:pointer}
+#home .hm-dua:not(#pushCard){display:none}
+#lqnD{background:var(--card);border:1px solid var(--gd);border-radius:20px;box-shadow:var(--sh);padding:8px 10px 10px;margin-bottom:12px;text-align:center;color:var(--tx)}
+#lqnD small{display:block;font-size:12px;font-weight:800;color:var(--gd)}
+#lqnD div{font-family:Amiri,serif;font-size:21px;line-height:1.8}
+#lqnD button{border:0;background:var(--pr);color:#fff;border-radius:999px;padding:5px 14px;font:800 12px Cairo,sans-serif;cursor:pointer}
+#lqnT{display:block;width:100%;border:0;background:none;color:var(--tx);font-family:Cairo,sans-serif;text-align:center;padding:2px 0 8px;cursor:pointer}
 #lqnT small{display:block;font-size:12px;opacity:.7}
 #lqnT b{display:block;font-size:19px}
-#lqnT strong{display:block;direction:ltr;font-size:52px;line-height:1.25;color:var(--gd);font-variant-numeric:tabular-nums}
+#lqnT strong{display:block;direction:ltr;font-size:40px;line-height:1.2;color:var(--gd);font-variant-numeric:tabular-nums}
 #lqnG{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-bottom:16px}
 #lqnG button{border:0;background:none;padding:0;color:var(--tx);font:700 12px Cairo,sans-serif;cursor:pointer}
 #lqnG i{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin:0 auto 5px;border-radius:50%;background:var(--card);border:1px solid var(--bd);font-style:normal;font-size:25px;box-shadow:var(--sh)}
@@ -4116,7 +4120,7 @@ body.vhome #home{display:flex;flex-direction:column}
 (function(){
 var home=document.getElementById('home');if(!home)return;
 var d=document.createElement('div');d.id='lqn';
-d.innerHTML='<button id="lqnT" type="button"><small>الصلاة القادمة</small><b></b><strong></strong><small></small></button><div id="lqnG"></div>';
+d.innerHTML='<button id="lqnT" type="button"><small>الصلاة القادمة</small><b></b><strong></strong><small></small></button><div id="lqnD"><small>🤲 ادعُ لوالديك</small><div>﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</div><button type="button" onclick="openShare()">📤 شارك الصفحة صدقة جارية</button></div><div id="lqnG"></div>';
 home.parentNode.insertBefore(d,home);
 var G=d.querySelector('#lqnG'),T=d.querySelector('#lqnT');
 [['🌅','الصباح',function(){goCat(0)},0],['🌙','المساء',function(){goCat(1)},1],['🕌','بعد الصلاة',function(){goCat(4)},4],['🛏️','النوم',function(){goCat(2)},2],
