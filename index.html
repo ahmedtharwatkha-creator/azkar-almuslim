@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=95;window.LQ_V=V;
+var V=96;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4170,6 +4170,48 @@ s.onclick=function(e){var w=e.target.getAttribute('data-w');
  if(e.target===s||e.target.className==='x')s.classList.remove('show')};
 var b=document.createElement('button');b.type='button';b.id='lqwB';b.textContent='📱 أضف ويدجت على شاشتك';b.onclick=function(){s.classList.add('show')};
 n.appendChild(b);
+})();
+</script>
+<style id="v96c">
+.lqsh{position:fixed;inset:0;z-index:9991;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+.lqsh.show{display:flex}
+.lqsh .in{width:100%;max-height:88vh;overflow:auto;background:var(--bg);color:var(--tx);border-radius:24px 24px 0 0;padding:16px;text-align:center}
+.lqsh h3{margin:0 0 12px;font-size:16px}
+.lqsh .ch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.lqsh .ch button{border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx);padding:8px 14px;font:700 13px Cairo,sans-serif;cursor:pointer}
+.lqsh .ch button.on{border-color:var(--gd);background:var(--pr);color:#fff}
+.lqsh .x{display:block;width:100%;border:0;border-radius:999px;background:var(--pr);color:#fff;padding:12px;font:800 14px Cairo,sans-serif;cursor:pointer}
+#lqPv{border-radius:18px;overflow:hidden;margin:0 0 12px;text-align:right;font-size:11px}
+#lqPv .top{display:flex;align-items:center;gap:8px;padding:8px 12px}
+#lqPv .top .c{font:800 19px Cairo;direction:ltr}#lqPv .top .d{flex:1;line-height:1.5}#lqPv .top .n{text-align:center;line-height:1.5}
+#lqPv .st{display:flex;justify-content:space-around;padding:5px 4px 6px;text-align:center;line-height:1.5}
+.lqnb{display:block;width:100%;margin:0 0 12px;padding:12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);font:800 14px Cairo,sans-serif;cursor:pointer}
+</style>
+<script id="v96cjs">
+// تذكير قبل الصلاة + شكل الويدجتات (محتاجين تطبيق 2.3)
+(function(){
+var m=/LQApp\/(\d+)\.(\d+)/.exec(navigator.userAgent),n=document.getElementById('lqn');if(!m||!n)return;
+var can=+m[1]*100+ +m[2]>=203;
+function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function send(o){try{window.LQBridge.postMessage(JSON.stringify(o))}catch(e){}}
+var P=get('lq_pre',{on:false,min:10}),S=get('lq_wst',{theme:'dark',clock:true,date:true,city:true,weather:true,count:true,strip:true});
+function sendPre(){var l=get('lq_loc',null),o={t:'pre',on:P.on,min:P.min};if(l){o.lat=l.lat;o.lng=l.lng}send(o)}
+function sheet(id){var s=document.createElement('div');s.className='lqsh';s.id=id;s.innerHTML='<div class="in"></div>';s.onclick=function(e){if(e.target===s||e.target.className==='x')s.classList.remove('show')};document.body.appendChild(s);return s}
+var old='<p style="font-size:12px">حدّث التطبيق للإصدار 2.3 عشان تفعّل ده.</p>';
+var ps=sheet('lqPre'),ws=sheet('lqWst');
+function chips(list,isOn){return '<div class="ch">'+list.map(function(x){return '<button type="button" data-k="'+x[0]+'"'+(isOn(x[0])?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div>'}
+function drawPre(){ps.firstChild.innerHTML='<h3>🔔 تذكير قبل الصلاة</h3>'+(can?chips([['on','مفعّل'],['off','مقفول']],function(k){return (k==='on')===P.on})+'<p style="font-size:13px;margin:0 0 8px">ينبّهني قبل الأذان بـ:</p>'+chips([[5,'5 د'],[10,'10 د'],[15,'15 د'],[30,'30 د']],function(k){return +k===P.min}):old)+'<button type="button" class="x">تمام</button>'}
+ps.firstChild.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(!k)return;if(k==='on')P.on=true;else if(k==='off')P.on=false;else{P.min=+k;P.on=true}put('lq_pre',P);sendPre();drawPre()});
+var TH={dark:['#1a1f19','#0f110b','#fff','#b8bdb4','#9fd8a4','غامق'],navy:['#131d36','#0b1222','#fff','#b9c0d4','#e3c46e','كحلي وذهبي'],green:['#14432f','#0e3222','#fff','#c5d8cc','#e8c56a','أخضر'],light:['#fbf6ea','#efe6ce','#173528','#6b6650','#9a7416','فاتح']};
+function drawW(){var c=TH[S.theme]||TH.dark;
+ var pv='<div id="lqPv" style="background:'+c[0]+';color:'+c[2]+'"><div class="top">'+(S.clock?'<span class="c">12:21 PM</span>':'')+'<div class="d">'+(S.date?'24 رجب 1448<br>السبت 2 يناير':'')+(S.city?'<br><span style="color:'+c[3]+'">📍 المدينة</span>':'')+'</div><div class="n">'+(S.weather?'⛅ 30°<br>':'')+(S.count?'<b style="font-size:17px;color:'+c[4]+'">06:23</b><br>باقي على الظهر':'')+'</div></div>'+(S.strip?'<div class="st" style="background:'+c[1]+';color:'+c[3]+'">'+['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'].map(function(x,i){return '<span'+(i===2?' style="color:'+c[4]+'"':'')+'>'+x+'</span>'}).join('')+'</div>':'')+'</div>';
+ ws.firstChild.innerHTML='<h3>🎨 شكل الويدجتات</h3>'+(can?pv+chips(Object.keys(TH).map(function(k){return [k,TH[k][5]]}),function(k){return k===S.theme})+'<p style="font-size:13px;margin:0 0 8px">المعروض في ويدجت المواقيت:</p>'+chips([['clock','الساعة'],['date','التاريخ'],['city','المدينة'],['weather','الطقس'],['count','العدّاد'],['strip','المواقيت']],function(k){return S[k]}):old)+'<button type="button" class="x">تمام</button>'}
+ws.firstChild.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.getAttribute('data-k');if(TH[k])S.theme=k;else S[k]=!S[k];put('lq_wst',S);send(Object.assign({t:'wstyle'},S));drawW()});
+function btn(text,fn){var b=document.createElement('button');b.type='button';b.className='lqnb';b.textContent=text;b.onclick=fn;n.appendChild(b)}
+btn('🔔 تذكير قبل الصلاة',function(){drawPre();ps.classList.add('show')});
+btn('🎨 شكل الويدجتات والمعروض فيها',function(){drawW();ws.classList.add('show')});
+if(can){if(localStorage.getItem('lq_pre'))setTimeout(sendPre,1500);if(localStorage.getItem('lq_wst'))setTimeout(function(){send(Object.assign({t:'wstyle'},S))},1600)}
 })();
 </script>
 </body>
