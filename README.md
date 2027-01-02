@@ -1,4 +1,4 @@
-# لعلّك ترضى 🌿
+# لعلّك ترضى 🌿 | Open-source Quran & Adhkar app (PWA + Android)
 
 أذكار وقرآن وسبحة ومواقيت الصلاة. مجاني ومن غير إعلانات.
 
@@ -6,7 +6,10 @@
 
 المشروع مفتوح المصدر: خده وطوّره وعدّل فيه زي ما تحب، بشرط رخصة [GPL-3](LICENSE) (أي نسخة تنشرها لازم كودها يفضل مفتوح بنفس الرخصة).
 
-*Free, ad-free adhkar and Quran web page and Android app. Licensed under GPL-3.0.*
+## In English
+Free, ad-free, open-source Islamic app in Arabic: morning and evening adhkar (azkar), Quran reading and recitations, Quran radio, tasbih counter, prayer times and adhan, home-screen widgets, offline support. Web (PWA) and Android (Java WebView). Licensed under GPL-3.0.
+
+**Keywords:** quran app, adhkar, azkar, islamic app, muslim, prayer times, adhan, tasbih, PWA, Android, Arabic, offline
 
 ## عندك اقتراح أو لقيت مشكلة؟
 افتح [Issue](https://github.com/ahmedtharwatkha-creator/azkar-almuslim/issues/new). وللمساهمة بالكود: اعمل Fork وابعت Pull Request.
