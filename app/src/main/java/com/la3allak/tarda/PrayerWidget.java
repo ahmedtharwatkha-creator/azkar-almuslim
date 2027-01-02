@@ -151,8 +151,8 @@ public class PrayerWidget extends AppWidgetProvider {
             for (int id : parts[i]) v.setViewVisibility(id, Style.show(c, Style.PARTS[i]) ? View.VISIBLE : View.GONE);
         }
         float size = Style.prefs(c).getFloat("size", 1f);
-        int[] sized = {R.id.p_clock, R.id.p_hijri, R.id.p_greg, R.id.p_city, R.id.p_weather, R.id.p_count, R.id.p_next};
-        int[] base = {19, 11, 10, 10, 12, 17, 10};
+        int[] sized = {R.id.p_clock, R.id.p_hijri, R.id.p_greg, R.id.p_city, R.id.p_weather, R.id.p_next};
+        int[] base = {19, 11, 10, 10, 12, 10};
         for (int i = 0; i < sized.length; i++) {
             v.setTextViewTextSize(sized[i], TypedValue.COMPLEX_UNIT_SP, base[i] * size);
         }
@@ -218,6 +218,8 @@ public class PrayerWidget extends AppWidgetProvider {
         if (nextI >= 0) {
             v.setTextViewText(R.id.p_next, "باقي على " + Adhan.NAMES[nextI]);
             if (Build.VERSION.SDK_INT >= 24) v.setChronometerCountDown(R.id.p_count, true);
+            // Stopping first makes the launcher start the ticking again on every redraw.
+            v.setChronometer(R.id.p_count, SystemClock.elapsedRealtime() + (nextMs - now), null, false);
             v.setChronometer(R.id.p_count, SystemClock.elapsedRealtime() + (nextMs - now), null, true);
             // Move on to the following prayer once this one arrives.
             AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
