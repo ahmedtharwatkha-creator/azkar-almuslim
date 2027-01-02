@@ -1861,7 +1861,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=87;window.LQ_V=V;
+var V=88;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4078,6 +4078,18 @@ function watch(el,fn){if(!el)return;fn(el);new MutationObserver(function(){fn(el
 ['pPP','hPP'].forEach(function(id){watch(document.getElementById(id),function(b){var s=b.textContent.indexOf('\u23F8')>=0?'pause':'play';if(b.getAttribute('data-st')!==s)b.setAttribute('data-st',s)})});
 document.querySelectorAll('#playerBar .pvol,#hdBar .pvol').forEach(function(w){var i=w.children[1];
  watch(w.children[2],function(){i.style.setProperty('--vp',i.value+'%');w.children[0].setAttribute('data-st',+i.value?'on':'mute')})});
+})();
+</script>
+<script id="v88js">
+// التشغيل الدائم في الخلفية: جوه تطبيق أندرويد 2.0 وأحدث بس
+(function(){
+var m=/LQApp\/(\d+)/.exec(navigator.userAgent);if(!m||+m[1]<2||!window.LQBridge)return;
+var ref=document.querySelector('button[onclick*="openAdhan()"]');if(!ref)return;
+var K='lq_keep',b=document.createElement('button'),on=false;try{on=localStorage.getItem(K)==='1'}catch(e){}
+function paint(){b.innerHTML='<span>🔋</span>التشغيل في الخلفية دايمًا: '+(on?'مفعّل ✅':'مقفول')}
+function send(){try{window.LQBridge.postMessage(JSON.stringify({t:'keep',on:on}))}catch(e){}}
+b.onclick=function(){on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}paint();send()};
+paint();ref.parentNode.insertBefore(b,ref.nextSibling);
 })();
 </script>
 </body>
