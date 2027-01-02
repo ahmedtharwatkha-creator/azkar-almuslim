@@ -59,6 +59,9 @@ final class Bridge {
                 Remind.configure(c.getApplicationContext(), o);
                 if (o.optBoolean("on")) MainActivity.askNotificationsNow();
                 break;
+            case "adhanCtl":
+                StopGestures.configure(c.getApplicationContext(), o);
+                break;
             case "wstyle":
                 Style.configure(c.getApplicationContext(), o);
                 break;

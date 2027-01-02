@@ -37,6 +37,7 @@ public class AdhanService extends Service {
     private AudioManager am;
     private AudioFocusRequestCompat focus;
     private String title = "";
+    private StopGestures gestures;
 
     @Override
     public void onCreate() {
@@ -160,9 +161,15 @@ public class AdhanService extends Service {
             return;
         }
         h.postDelayed(this::finish, MAX_MS);
+        gestures = new StopGestures(this, () -> h.post(this::finish));
+        gestures.start();
     }
 
     private void releasePlayer() {
+        if (gestures != null) {
+            gestures.release();
+            gestures = null;
+        }
         if (mp != null) {
             try {
                 mp.stop();
