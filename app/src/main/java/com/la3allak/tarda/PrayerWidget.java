@@ -12,6 +12,7 @@ import android.icu.util.IslamicCalendar;
 import android.icu.util.ULocale;
 import android.os.Build;
 import android.os.SystemClock;
+import android.view.View;
 import android.widget.RemoteViews;
 
 import org.json.JSONObject;
@@ -133,6 +134,21 @@ public class PrayerWidget extends AppWidgetProvider {
         SharedPreferences a = Adhan.prefs(c);
         double lat = a.getFloat("lat", 24.7136f), lng = a.getFloat("lng", 46.6753f);
         long now = System.currentTimeMillis();
+        Style.Look look = Style.look(c);
+        v.setInt(R.id.p_root, "setBackgroundResource", look.bg);
+        v.setInt(R.id.p_strip, "setBackgroundResource", look.strip);
+        v.setTextColor(R.id.p_clock, look.text);
+        v.setTextColor(R.id.p_hijri, look.text);
+        v.setTextColor(R.id.p_greg, look.dim);
+        v.setTextColor(R.id.p_city, look.dim);
+        v.setTextColor(R.id.p_weather, look.text);
+        v.setTextColor(R.id.p_next, look.dim);
+        v.setTextColor(R.id.p_count, look.accent);
+        int[][] parts = {{R.id.p_clock}, {R.id.p_hijri, R.id.p_greg}, {R.id.p_city}, {R.id.p_weather},
+                {R.id.p_count, R.id.p_next}, {R.id.p_strip}};
+        for (int i = 0; i < parts.length; i++) {
+            for (int id : parts[i]) v.setViewVisibility(id, Style.show(c, Style.PARTS[i]) ? View.VISIBLE : View.GONE);
+        }
         Locale ar = new Locale("ar");
 
         String greg = new SimpleDateFormat("EEEE d MMMM yyyy", ar).format(new Date(now));
@@ -180,8 +196,8 @@ public class PrayerWidget extends AppWidgetProvider {
             Date d = new Date(six[i]);
             v.setTextViewText(NAME[i], LABEL[i]);
             v.setTextViewText(TIME[i], arabicDigits(f.format(d)) + " " + half.format(d));
-            v.setTextColor(NAME[i], i == hi ? 0xFF9FD8A4 : 0xFFB8BDB4);
-            v.setTextColor(TIME[i], i == hi ? 0xFFFFFFFF : 0xFFB8BDB4);
+            v.setTextColor(NAME[i], i == hi ? look.accent : look.dim);
+            v.setTextColor(TIME[i], i == hi ? look.text : look.dim);
         }
         if (nextI >= 0) {
             v.setTextViewText(R.id.p_next, "باقي على " + Adhan.NAMES[nextI]);

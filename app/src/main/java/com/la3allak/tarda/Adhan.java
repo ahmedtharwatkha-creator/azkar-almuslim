@@ -87,6 +87,7 @@ final class Adhan {
         schedule(c);
         report(c);
         PrayerWidget.refresh(c);
+        Remind.schedule(c);
         if (on) MainActivity.askBatteryOnce();
     }
 

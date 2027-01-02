@@ -55,6 +55,13 @@ final class Bridge {
                 MainActivity.askNotificationsNow();
                 Dhikr.show(c.getApplicationContext(), 3);
                 break;
+            case "pre":
+                Remind.configure(c.getApplicationContext(), o);
+                if (o.optBoolean("on")) MainActivity.askNotificationsNow();
+                break;
+            case "wstyle":
+                Style.configure(c.getApplicationContext(), o);
+                break;
             case "pin":
                 Widgets.pin(c, o.optString("w"));
                 break;

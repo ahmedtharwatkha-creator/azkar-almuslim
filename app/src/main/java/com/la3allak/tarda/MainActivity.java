@@ -169,6 +169,7 @@ public class MainActivity extends Activity {
             web.resumeTimers();
         }
         Dhikr.schedule(getApplicationContext());
+        Remind.schedule(getApplicationContext());
         // Back from the system settings: the alarm permission may have changed.
         if (Adhan.prefs(this).getBoolean("on", false)) {
             Adhan.schedule(getApplicationContext());
@@ -251,7 +252,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setSupportMultipleWindows(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " LQApp/2.2");
+        s.setUserAgentString(s.getUserAgentString() + " LQApp/2.3");
         w.setBackgroundColor(0xFFF5F0E6);
         if (Build.VERSION.SDK_INT >= 26) {
             // Keep the page's process important even when the screen is off.

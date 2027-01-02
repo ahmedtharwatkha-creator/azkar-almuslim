@@ -36,6 +36,10 @@ final class Widgets {
     private static final String[] HIJRI = {"محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى",
             "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"};
 
+    static void refreshAll(Context c) {
+        for (Base b : new Base[]{new Count(), new Dua(), new Zikr(), new Tasbeeh(), new Hijri(), new Short()}) b.draw(c);
+    }
+
     /** Asks the launcher to add the widget the user picked in the page. */
     static void pin(Context c, String which) {
         Class<?> k = null;
@@ -78,6 +82,12 @@ final class Widgets {
         v.setViewVisibility(R.id.c_big, big.isEmpty() ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.c_sub, sub.isEmpty() ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.c_count, View.GONE);
+        Style.Look look = Style.look(c);
+        v.setInt(R.id.c_root, "setBackgroundResource", look.bg);
+        v.setTextColor(R.id.c_title, look.accent);
+        v.setTextColor(R.id.c_big, look.text);
+        v.setTextColor(R.id.c_count, look.accent);
+        v.setTextColor(R.id.c_sub, look.dim);
         return v;
     }
 
@@ -205,6 +215,9 @@ final class Widgets {
         @Override
         RemoteViews build(Context c) {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_short);
+            Style.Look look = Style.look(c);
+            v.setInt(R.id.s_root, "setBackgroundResource", look.bg);
+            for (int id : new int[]{R.id.s_morning, R.id.s_evening, R.id.s_sleep, R.id.s_mushaf}) v.setTextColor(id, look.text);
             v.setOnClickPendingIntent(R.id.s_morning, open(c, "morning", 71));
             v.setOnClickPendingIntent(R.id.s_evening, open(c, "evening", 72));
             v.setOnClickPendingIntent(R.id.s_sleep, open(c, "sleep", 73));
