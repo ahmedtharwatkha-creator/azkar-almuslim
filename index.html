@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=94;window.LQ_V=V;
+var V=95;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4130,11 +4130,46 @@ T.onclick=function(){document.body.classList.toggle('lqpr');if(window.lqPtog)lqP
 function tick(){
  var s=document.querySelector('#prayer .pbar span'),t=document.querySelector('#prayer .pbt'),k=T.children;
  var m=s&&/🕌 (.+) بعد (?:(\d+) س )?(\d+) د/.exec(s.textContent);
- if(m){k[1].textContent=m[1];k[2].textContent=('0'+(m[2]||0)).slice(-2)+':'+('0'+m[3]).slice(-2);k[3].textContent=t?t.textContent.replace(/[▴▾]/,'')+' · دوس للمواقيت كلها':''}
+ if(m){k[1].textContent=m[1];k[3].textContent=t?t.textContent.replace(/[▴▾]/,'')+' · دوس للمواقيت كلها':''}
  var n=new Date(),h=n.getHours()+n.getMinutes()/60,c=h>=3&&h<11?0:h>=11&&h<15.5?4:h>=15.5&&h<21?1:2;
  G.querySelectorAll('button').forEach(function(b){b.classList.toggle('now',b.dataset.c===String(c))});
 }
-tick();setTimeout(tick,600);setInterval(tick,10000);
+// الساعة:الدقيقة:الثانية لحد الأذان، محسوبة من وقت الصلاة المكتوب
+function secs(){
+ var t=document.querySelector('#prayer .pbt'),m=t&&/(\d+):(\d+) (ص|م)/.exec(t.textContent);if(!m)return;
+ var n=new Date(),at=new Date(n);at.setHours(+m[1]%12+(m[3]==='م'?12:0),+m[2],0,0);
+ var x=Math.floor((at-n)/1000);if(x<-120)x+=86400;if(x<0)x=0;
+ function z(v){return (v<10?'0':'')+v}
+ T.children[2].textContent=z(Math.floor(x/3600))+':'+z(Math.floor(x/60)%60)+':'+z(x%60);
+}
+tick();secs();setTimeout(function(){tick();secs()},600);setInterval(tick,10000);setInterval(secs,1000);
+})();
+</script>
+<style id="v95w">
+#lqwB{display:block;width:100%;margin:0 0 12px;padding:12px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);font:800 14px Cairo,sans-serif;cursor:pointer}
+#lqwS{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+#lqwS.show{display:flex}
+#lqwS .in{width:100%;max-height:85vh;overflow:auto;background:var(--bg);color:var(--tx);border-radius:24px 24px 0 0;padding:16px}
+#lqwS h3{margin:0 0 10px;text-align:center;font-size:16px}
+#lqwS .it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+#lqwS .it i{font-style:normal;font-size:24px}#lqwS .it div{flex:1}#lqwS .it b{display:block;font-size:13px}#lqwS .it small{display:block;font-size:11px;opacity:.7}
+#lqwS button{border:0;border-radius:999px;background:var(--pr);color:#fff;padding:8px 14px;font:800 12px Cairo,sans-serif;cursor:pointer}
+#lqwS .x{display:block;width:100%;margin-top:4px}
+</style>
+<script id="v95wjs">
+// جوه التطبيق بس: قايمة الويدجتات وزرار «أضف» لكل واحد (محتاج تطبيق 2.2)
+(function(){
+var m=/LQApp\/(\d+)\.(\d+)/.exec(navigator.userAgent),n=document.getElementById('lqn');if(!m||!n)return;
+var can=+m[1]*100+ +m[2]>=202;
+var L=[['count','⏳','عدّاد الصلاة القادمة','بالثواني'],['prayer','🕌','مواقيت الصلاة','الساعة والتاريخ والطقس'],['dua','🤲','دعاء للوالدين','ظاهر على الشاشة'],['zikr','✨','ذكر متغيّر','دوس يجيب ذكر تاني'],['tasbeeh','📿','المسبحة','سبّح من غير ما تفتح التطبيق'],['azkar','🌿','اختصارات الأذكار','الصباح والمساء والنوم والمصحف'],['hijri','🌙','التاريخ الهجري','تقويم أم القرى'],['player','🎧','مشغّل القرآن','تشغيل وإيقاف وأقسام']];
+var s=document.createElement('div');s.id='lqwS';
+s.innerHTML='<div class="in"><h3>📱 ويدجتات للشاشة الرئيسية</h3>'+(can?'':'<p style="text-align:center;font-size:12px;margin:0 0 10px">حدّث التطبيق للإصدار 2.2 عشان تضيفهم من هنا.</p>')+L.map(function(w){return '<div class="it"><i>'+w[1]+'</i><div><b>'+w[2]+'</b><small>'+w[3]+'</small></div>'+(can?'<button type="button" data-w="'+w[0]+'">أضف</button>':'')+'</div>'}).join('')+'<button type="button" class="x">اقفل</button></div>';
+document.body.appendChild(s);
+s.onclick=function(e){var w=e.target.getAttribute('data-w');
+ if(w){try{window.LQBridge.postMessage(JSON.stringify({t:'pin',w:w}))}catch(x){}return}
+ if(e.target===s||e.target.className==='x')s.classList.remove('show')};
+var b=document.createElement('button');b.type='button';b.id='lqwB';b.textContent='📱 أضف ويدجت على شاشتك';b.onclick=function(){s.classList.add('show')};
+n.appendChild(b);
 })();
 </script>
 </body>
