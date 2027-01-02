@@ -251,7 +251,7 @@ public class MainActivity extends Activity {
         s.setAllowContentAccess(false);
         s.setSupportMultipleWindows(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " LQApp/2.0");
+        s.setUserAgentString(s.getUserAgentString() + " LQApp/2.1");
         w.setBackgroundColor(0xFFF5F0E6);
         if (Build.VERSION.SDK_INT >= 26) {
             // Keep the page's process important even when the screen is off.
