@@ -12,6 +12,7 @@ import android.icu.util.IslamicCalendar;
 import android.icu.util.ULocale;
 import android.os.Build;
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -149,6 +150,21 @@ public class PrayerWidget extends AppWidgetProvider {
         for (int i = 0; i < parts.length; i++) {
             for (int id : parts[i]) v.setViewVisibility(id, Style.show(c, Style.PARTS[i]) ? View.VISIBLE : View.GONE);
         }
+        float size = Style.prefs(c).getFloat("size", 1f);
+        int[] sized = {R.id.p_clock, R.id.p_hijri, R.id.p_greg, R.id.p_city, R.id.p_weather, R.id.p_count, R.id.p_next};
+        int[] base = {19, 11, 10, 10, 12, 17, 10};
+        for (int i = 0; i < sized.length; i++) {
+            v.setTextViewTextSize(sized[i], TypedValue.COMPLEX_UNIT_SP, base[i] * size);
+        }
+        // Six columns share the width, so the strip grows a little less.
+        float narrow = Math.min(size, 1.25f);
+        for (int i = 0; i < 6; i++) {
+            v.setTextViewTextSize(NAME[i], TypedValue.COMPLEX_UNIT_SP, 11 * narrow);
+            v.setTextViewTextSize(TIME[i], TypedValue.COMPLEX_UNIT_SP, 10 * narrow);
+        }
+        v.setTextColor(R.id.p_edit, look.dim);
+        v.setOnClickPendingIntent(R.id.p_edit, PendingIntent.getActivity(c, 53, new Intent(c, WidgetEdit.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK), PendingIntent.FLAG_IMMUTABLE));
         Locale ar = new Locale("ar");
 
         String greg = new SimpleDateFormat("EEEE d MMMM yyyy", ar).format(new Date(now));

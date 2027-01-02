@@ -47,6 +47,14 @@ final class Style {
                 return new Look(R.drawable.wbg_green, R.drawable.wst_green, 0xFFFFFFFF, 0xFFC5D8CC, 0xFFE8C56A);
             case "light":
                 return new Look(R.drawable.wbg_light, R.drawable.wst_light, 0xFF173528, 0xFF6B6650, 0xFF9A7416);
+            case "black":
+                return new Look(R.drawable.wbg_black, R.drawable.wst_black, 0xFFFFFFFF, 0xFFBDBDBD, 0xFFE8C56A);
+            case "maroon":
+                return new Look(R.drawable.wbg_maroon, R.drawable.wst_maroon, 0xFFFFFFFF, 0xFFE3C3C8, 0xFFF2CE7E);
+            case "purple":
+                return new Look(R.drawable.wbg_purple, R.drawable.wst_purple, 0xFFFFFFFF, 0xFFCFC3E3, 0xFFF0C9F5);
+            case "clear":
+                return new Look(R.drawable.wbg_clear, R.drawable.wst_clear, 0xFFFFFFFF, 0xFFE6E6E6, 0xFFFFE08A);
             default:
                 return new Look(R.drawable.widget_dark, R.drawable.widget_strip, 0xFFFFFFFF, 0xFFB8BDB4, 0xFF9FD8A4);
         }

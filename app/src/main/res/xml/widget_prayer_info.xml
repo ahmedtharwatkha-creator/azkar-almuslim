@@ -4,4 +4,5 @@
     android:targetCellWidth="4" android:targetCellHeight="2" android:resizeMode="horizontal|vertical"
     android:updatePeriodMillis="1800000" android:widgetCategory="home_screen"
     android:initialLayout="@layout/widget_prayer" android:previewLayout="@layout/widget_prayer"
-    android:description="@string/p_desc"/>
+    android:description="@string/p_desc"
+    android:configure="com.la3allak.tarda.WidgetEdit" android:widgetFeatures="reconfigurable|configuration_optional"/>

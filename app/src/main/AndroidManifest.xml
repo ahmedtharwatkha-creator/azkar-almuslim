@@ -106,6 +106,17 @@
                 android:resource="@xml/widget_player_info"/>
         </receiver>
 
+        <activity
+            android:name=".WidgetEdit"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Material.Dialog">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".PrayerWidget"
             android:exported="true"
