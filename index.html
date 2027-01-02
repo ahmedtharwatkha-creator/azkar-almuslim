@@ -1861,7 +1861,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=91;window.LQ_V=V;
+var V=92;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4096,22 +4096,31 @@ paint();ref.parentNode.insertBefore(b,ref.nextSibling);
 #home .hm-apk,#home button.hm-now:not(.hm-ri):not(.hm-bu),#home .hm-tg{transition:transform .5s ease,opacity .5s ease}
 body.hmgo #home .hm-apk,body.hmgo #home button.hm-now:not(.hm-ri):not(.hm-bu),body.hmgo #home .hm-tg{transform:translateX(-110%);opacity:0}
 body.hmside #home .hm-apk,body.hmside #home button.hm-now:not(.hm-ri):not(.hm-bu),body.hmside #home .hm-tg{display:none!important}
-#hmDock{display:none;position:fixed;left:0;top:23%;z-index:40;flex-direction:column;gap:8px}
+#hmDock{display:none;gap:8px;margin:0 0 10px}
 body.hmside.vhome #hmDock{display:flex;animation:hmDockIn .4s ease}
-#hmDock button{width:36px;height:40px;border:1px solid var(--bd);border-left:0;border-radius:0 20px 20px 0;background:var(--card);box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:18px;line-height:1;padding:0;cursor:pointer}
-@keyframes hmDockIn{from{transform:translateX(-100%)}to{transform:none}}
+#hmDock button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--sh);padding:9px 4px;font:700 11px/1.5 Cairo,sans-serif;cursor:pointer}
+#hmDock i{font-style:normal;font-size:20px;line-height:1;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--gd)}
+#hmDock i.tg{background:#279fd3;border-radius:50%}
+#hmDock span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@keyframes hmDockIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 <script id="v89sidejs">
-// المربعات التلاتة اللي فوق في الرئيسية: تظهر 10 ثواني وبعدين تدخل على الجنب
+// المربعات التلاتة اللي فوق في الرئيسية: تظهر 10 ثواني وبعدين تتحول لصف صغير فوق خالص (بيتحرك مع الصفحة)
 (function(){
+var NOW='#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk)';
+function q(s){return document.querySelector(s)}
 var d=document.createElement('div');d.id='hmDock';
-function add(icon,label,fn){var b=document.createElement('button');b.type='button';b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;d.appendChild(b)}
-function tap(sel){var e=document.querySelector(sel);if(e)e.click()}
-add('📤','ابعت البرنامج',function(){tap('#home .hm-apk .go')});
-add('🕌','أذكار وقتها دلوقتي',function(){tap('#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk)')});
-add('🎙️','تلاوات متنوعة',function(){tap('#home .hm-tg')});
-document.body.appendChild(d);
-setTimeout(function(){document.body.classList.add('hmgo');setTimeout(function(){document.body.classList.add('hmside')},550)},10000);
+function add(cls,icon,label,fn){var b=document.createElement('button');b.type='button';b.innerHTML='<i class="'+cls+'">'+icon+'</i><span>'+label+'</span>';b.onclick=fn;d.appendChild(b);return b}
+function tap(s){var e=q(s);if(e)e.click()}
+add('','📤','ابعت البرنامج',function(){tap('#home .hm-apk .go')});
+var now=add('','🤲','الأذكار',function(){tap(NOW)});
+var tg=add('tg','','تلاوات متنوعة',function(){tap('#home .hm-tg')});
+var pr=q('#prayer'),w=q('.wrap');
+if(pr)pr.parentNode.insertBefore(d,pr);else w.insertBefore(d,w.firstChild);
+// الأيقونة والاسم بيتاخدوا من المربع نفسه عشان يدلّوا على اللي جواه
+function fill(){var c=q(NOW);if(c){var i=c.querySelector('.ic'),n=c.querySelector('.tx b');if(i)now.firstChild.textContent=i.textContent;if(n)now.lastChild.textContent=n.textContent}
+ var s=q('#home .hm-tg svg');if(s&&!tg.firstChild.firstChild)tg.firstChild.appendChild(s.cloneNode(true))}
+setTimeout(function(){fill();document.body.classList.add('hmgo');setTimeout(function(){document.body.classList.add('hmside')},550)},10000);
 })();
 </script>
 </body>
