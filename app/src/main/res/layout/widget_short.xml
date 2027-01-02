@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_dark" android:orientation="horizontal" android:padding="6dp" android:layoutDirection="rtl">
+    <TextView android:id="@+id/s_morning" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:text="🌅&#10;الصباح" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/s_evening" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:text="🌙&#10;المساء" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/s_sleep" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:text="🛏️&#10;النوم" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/s_mushaf" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:text="📖&#10;المصحف" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold"/>
+</LinearLayout>

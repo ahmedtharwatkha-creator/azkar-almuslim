@@ -118,6 +118,48 @@
                 android:resource="@xml/widget_prayer_info"/>
         </receiver>
 
+        <receiver android:name=".Widgets$Count" android:exported="true" android:label="@string/wd_count">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_count_info"/>
+        </receiver>
+
+        <receiver android:name=".Widgets$Dua" android:exported="true" android:label="@string/wd_dua">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dua_info"/>
+        </receiver>
+
+        <receiver android:name=".Widgets$Zikr" android:exported="true" android:label="@string/wd_zikr">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_zikr_info"/>
+        </receiver>
+
+        <receiver android:name=".Widgets$Tasbeeh" android:exported="true" android:label="@string/wd_tasbeeh">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_tasbeeh_info"/>
+        </receiver>
+
+        <receiver android:name=".Widgets$Hijri" android:exported="true" android:label="@string/wd_hijri">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hijri_info"/>
+        </receiver>
+
+        <receiver android:name=".Widgets$Short" android:exported="true" android:label="@string/wd_short">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_short_info"/>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"

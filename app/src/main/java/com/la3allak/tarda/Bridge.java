@@ -55,6 +55,9 @@ final class Bridge {
                 MainActivity.askNotificationsNow();
                 Dhikr.show(c.getApplicationContext(), 3);
                 break;
+            case "pin":
+                Widgets.pin(c, o.optString("w"));
+                break;
             case "keep":
                 KeepService.set(c.getApplicationContext(), o.optBoolean("on"));
                 if (o.optBoolean("on")) {

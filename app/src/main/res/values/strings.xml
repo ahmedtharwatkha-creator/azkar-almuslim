@@ -20,4 +20,10 @@
     <string name="adhan_text">اضغط «إيقاف الأذان» لو عايز توقفه</string>
     <string name="adhan_stop">إيقاف الأذان</string>
     <string name="p_desc">الساعة ومواقيت الصلاة والطقس</string>
+    <string name="wd_count">عدّاد الصلاة القادمة</string>
+    <string name="wd_dua">دعاء للوالدين</string>
+    <string name="wd_zikr">ذكر متغيّر</string>
+    <string name="wd_tasbeeh">المسبحة</string>
+    <string name="wd_hijri">التاريخ الهجري</string>
+    <string name="wd_short">اختصارات الأذكار</string>
 </resources>
