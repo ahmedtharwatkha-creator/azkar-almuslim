@@ -211,6 +211,8 @@ public class PlaybackService extends Service {
                 || nx != hasNext || pv != hasPrev || Math.abs(newDur - durMs) > 1500;
         boolean becamePlaying = "playing".equals(st) && !"playing".equals(state);
 
+        boolean becamePaused = "paused".equals(st) && "playing".equals(state);
+
         state = st; title = ti; artist = ar; album = al; hasNext = nx; hasPrev = pv;
         durMs = newDur;
         posMs = Double.isNaN(p) ? 0 : (long) (p * 1000);
@@ -247,7 +249,10 @@ public class PlaybackService extends Service {
             h.postDelayed(releaseLocks, KEEP_LOCKS_AFTER_PAUSE);
             h.removeCallbacks(stopAfterPause);
             h.postDelayed(stopAfterPause, STOP_AFTER_PAUSE);
-            unregisterNoisy();
+            // The web view may pause itself before the app hears about the other sound.
+            if (becamePaused) h.postDelayed(checkInterrupted, 2000L);
+            // Unplugging headphones while waiting must still cancel the automatic continue.
+            if (!waitingForOther) unregisterNoisy();
         }
         if (changed) {
             startFg();
@@ -337,8 +342,13 @@ public class PlaybackService extends Service {
 
     private static final long OTHER_CHECK = 1500L, OTHER_QUIET = 4000L, OTHER_LIMIT = 3 * 60 * 60_000L;
 
+    private final Runnable checkInterrupted = () -> {
+        if (!waitingForOther && "paused".equals(state) && am != null && am.isMusicActive()) startWaiting();
+    };
+
     private void startWaiting() {
         waitingForOther = true;
+        registerNoisy();
         otherSince = SystemClock.elapsedRealtime();
         quietSince = 0;
         h.removeCallbacks(watchOther);
@@ -347,6 +357,7 @@ public class PlaybackService extends Service {
 
     private void stopWaiting() {
         waitingForOther = false;
+        h.removeCallbacks(checkInterrupted);
         h.removeCallbacks(watchOther);
     }
 
