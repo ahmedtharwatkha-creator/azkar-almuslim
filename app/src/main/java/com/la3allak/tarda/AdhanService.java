@@ -38,6 +38,9 @@ public class AdhanService extends Service {
     private AudioFocusRequestCompat focus;
     private String title = "";
     private StopGestures gestures;
+    private boolean evenSilent = true;
+    private int oldVolume = -1;
+    private int volumeStream;
 
     @Override
     public void onCreate() {
@@ -68,18 +71,39 @@ public class AdhanService extends Service {
         if (Adhan.A_TEST.equals(a)) {
             src = intent.getStringExtra("url");
             alarm = intent.getBooleanExtra("alarm", true);
+            evenSilent = intent.getBooleanExtra("silent", true);
             title = getString(R.string.adhan_test);
         } else {
             int idx = intent != null ? intent.getIntExtra("i", 1) : 1;
             if (idx < 0 || idx > 4) idx = 1;
             src = Adhan.source(this, idx);
             alarm = Adhan.prefs(this).getBoolean("alarm", true);
+            evenSilent = Adhan.prefs(this).getBoolean("silent", true);
             title = getString(R.string.adhan_now, Adhan.NAMES[idx]);
         }
         startFg();
         if (src == null || src.isEmpty()) {
             finish();
             return START_NOT_STICKY;
+        }
+        // The user asked to respect silent mode: keep the notification, without sound.
+        if (!evenSilent && am != null && am.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) {
+            h.postDelayed(this::finish, 60_000L);
+            return START_NOT_STICKY;
+        }
+        // A silent phone often has the alarm volume at zero; raise it for the adhan only.
+        restoreVolume();
+        if (evenSilent && am != null) {
+            int stream = alarm ? AudioManager.STREAM_ALARM : AudioManager.STREAM_MUSIC;
+            try {
+                int now = am.getStreamVolume(stream);
+                if (now == 0) {
+                    am.setStreamVolume(stream, Math.max(1, am.getStreamMaxVolume(stream) * 6 / 10), 0);
+                    oldVolume = now;
+                    volumeStream = stream;
+                }
+            } catch (Exception ignored) {
+            }
         }
         play(src, alarm);
         Adhan.report(this);
@@ -183,10 +207,20 @@ public class AdhanService extends Service {
         }
     }
 
+    private void restoreVolume() {
+        if (oldVolume < 0 || am == null) return;
+        try {
+            am.setStreamVolume(volumeStream, oldVolume, 0);
+        } catch (Exception ignored) {
+        }
+        oldVolume = -1;
+    }
+
     /** Stops the adhan and removes the notification. */
     void finish() {
         h.removeCallbacksAndMessages(null);
         releasePlayer();
+        restoreVolume();
         if (am != null && focus != null) {
             AudioManagerCompat.abandonAudioFocusRequest(am, focus);
             focus = null;
@@ -203,6 +237,7 @@ public class AdhanService extends Service {
     public void onDestroy() {
         h.removeCallbacksAndMessages(null);
         releasePlayer();
+        restoreVolume();
         if (am != null && focus != null) AudioManagerCompat.abandonAudioFocusRequest(am, focus);
         try {
             if (wl != null && wl.isHeld()) wl.release();

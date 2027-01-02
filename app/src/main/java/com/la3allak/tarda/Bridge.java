@@ -59,6 +59,15 @@ final class Bridge {
                 Remind.configure(c.getApplicationContext(), o);
                 if (o.optBoolean("on")) MainActivity.askNotificationsNow();
                 break;
+            case "tts":
+                Tts.speak(c, o.optString("text"));
+                break;
+            case "ttsStop":
+                Tts.stop();
+                break;
+            case "adhanGet":
+                Adhan.download(c.getApplicationContext(), o.optString("url"));
+                break;
             case "adhanCtl":
                 StopGestures.configure(c.getApplicationContext(), o);
                 break;

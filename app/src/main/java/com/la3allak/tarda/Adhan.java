@@ -51,8 +51,11 @@ final class Adhan {
         return okUrl(u) ? u : o.optString(k);
     }
 
+    /** More muezzins the user can choose and download. */
+    private static final String ALLOWED3 = "https://archive.org/download/Nida2at_Al_Ma2adhin_up-by-muslem/";
+
     static boolean okUrl(String u) {
-        return u != null && (u.startsWith(ALLOWED) || u.startsWith(ALLOWED2)) && u.endsWith(".mp3") && !u.contains("..")
+        return u != null && (u.startsWith(ALLOWED) || u.startsWith(ALLOWED2) || u.startsWith(ALLOWED3)) && u.endsWith(".mp3") && !u.contains("..")
                 && u.indexOf('?') < 0 && u.length() < 200;
     }
 
@@ -78,6 +81,7 @@ final class Adhan {
                 .putString("fajr", fajr)
                 .putString("name", o.optString("name", ""))
                 .putBoolean("alarm", !"media".equals(o.optString("st")))
+                .putBoolean("silent", o.optBoolean("silent", true))
                 .putBoolean("custom", o.optBoolean("custom") && customFile(c).exists())
                 .apply();
         if (on) {
@@ -140,7 +144,7 @@ final class Adhan {
                             out.write(buf, 0, n);
                         }
                     }
-                    if (tmp.length() > 50_000 && tmp.renameTo(f)) return;
+                    if (tmp.length() > 50_000 && tmp.renameTo(f)) report(app);
                     return;
                 }
             } catch (Exception ignored) {
@@ -150,6 +154,13 @@ final class Adhan {
                     tmp.delete();
             }
         }, "adhan-fetch").start();
+    }
+
+    static void download(Context c, String url) {
+        if (!okUrl(url)) return;
+        File f = fileFor(c, url);
+        if (f.exists() && f.length() > 50_000) report(c);
+        else fetch(c, url);
     }
 
     /** The file on the phone if it is there, otherwise the address to stream from. */
@@ -285,6 +296,10 @@ final class Adhan {
                     Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED);
             o.put("playing", AdhanService.inst != null);
             o.put("pick", true);
+            JSONArray have = new JSONArray();
+            String[] files = new File(c.getFilesDir(), "adhan").list();
+            if (files != null) for (String n : files) if (n.endsWith(".mp3")) have.put(n);
+            o.put("have", have);
             o.put("custom", customFile(c).exists() ? sp.getString("customName", "صوت من موبايلك") : "");
             MainActivity.runJs("window.lqAdhanSt&&window.lqAdhanSt(" + o + ")");
         } catch (Exception ignored) {
@@ -317,7 +332,8 @@ final class Adhan {
         if (o.optBoolean("custom") && customFile(c).exists()) url = customFile(c).getAbsolutePath();
         else if (!okUrl(url)) return;
         Intent i = new Intent(c, AdhanService.class).setAction(A_TEST).putExtra("url", url)
-                .putExtra("alarm", !"media".equals(o.optString("st")));
+                .putExtra("alarm", !"media".equals(o.optString("st")))
+                .putExtra("silent", o.optBoolean("silent", true));
         try {
             ContextCompat.startForegroundService(c, i);
         } catch (Exception ignored) {
