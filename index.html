@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=98;window.LQ_V=V;
+var V=99;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4211,7 +4211,7 @@ ws.firstChild.addEventListener('click',function(e){var b=e.target.closest('[data
 function btn(text,fn){var b=document.createElement('button');b.type='button';b.className='lqnb';b.textContent=text;b.onclick=fn;n.appendChild(b)}
 btn('🔔 تذكير قبل الصلاة',function(){drawPre();ps.classList.add('show')});
 btn('🎨 شكل الويدجتات والمعروض فيها',function(){drawW();ws.classList.add('show')});
-if(can){if(localStorage.getItem('lq_pre'))setTimeout(sendPre,1500);if(localStorage.getItem('lq_wst'))setTimeout(function(){send(Object.assign({t:'wstyle'},S))},1600)}
+if(can){if(localStorage.getItem('lq_pre'))setTimeout(sendPre,1500);/* الويدجت بيتعدّل كمان من الشاشة الرئيسية، فما نبعتش المحفوظ هنا من غير ما المستخدم يغيّره */}
 })();
 </script>
 <script id="v97js">
