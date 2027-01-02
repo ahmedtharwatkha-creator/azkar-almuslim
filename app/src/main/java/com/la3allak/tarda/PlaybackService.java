@@ -427,7 +427,7 @@ public class PlaybackService extends Service {
                 .setOnlyAlertOnce(true)
                 .setShowWhen(false)
                 .setSilent(true)
-                .setColor(0xFF0F5132)
+                .setColor(0xFF22365F)
                 .setOngoing(playing);
 
         int idx = 0;

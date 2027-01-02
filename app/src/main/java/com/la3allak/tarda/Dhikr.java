@@ -25,7 +25,8 @@ final class Dhikr {
     private Dhikr() {}
 
     static final String PREF = "lq_dhikr", A_FIRE = "lq.DHIKR_FIRE";
-    private static final String CH = "adhkar";
+    // A new channel id: Android never raises the importance of a channel that already exists.
+    private static final String CH = "adhkar_top";
     private static final String[] KEYS = {"morning", "evening", "sleep"};
     private static final String[] TITLES = {"☀️ أذكار الصباح", "🌙 أذكار المساء", "😴 أذكار قبل النوم"};
     private static final String[] BODIES = {"حان وقت أذكار الصباح. اضغط وابدأ", "حان وقت أذكار المساء. اضغط وابدأ",
@@ -124,7 +125,9 @@ final class Dhikr {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel(CH, "الأذكار", NotificationManager.IMPORTANCE_DEFAULT));
+            nm.deleteNotificationChannel("adhkar");
+            // High importance: the notification drops down at the top of the screen.
+            nm.createNotificationChannel(new NotificationChannel(CH, "الأذكار", NotificationManager.IMPORTANCE_HIGH));
         }
         boolean fixed = kind >= 0 && kind < 3;
         String title = fixed ? TITLES[kind] : "🤲 وقت الذكر";
@@ -134,6 +137,10 @@ final class Dhikr {
         if (fixed) open.setAction(PlayerWidget.A_GO).putExtra("go", KEYS[kind]);
         Notification n = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_stat)
+                .setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.mipmap.ic_launcher))
+                .setColor(0xFF22365F)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentTitle(title)
                 .setContentText(body)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
