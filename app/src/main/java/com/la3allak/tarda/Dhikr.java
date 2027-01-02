@@ -137,7 +137,7 @@ final class Dhikr {
         if (fixed) open.setAction(PlayerWidget.A_GO).putExtra("go", KEYS[kind]);
         Notification n = new NotificationCompat.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setLargeIcon(android.graphics.BitmapFactory.decodeResource(c.getResources(), R.mipmap.ic_launcher))
+                .setLargeIcon(Art.icon(c))
                 .setColor(0xFF22365F)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)

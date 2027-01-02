@@ -93,7 +93,7 @@ public class PlaybackService extends Service {
         super.onCreate();
         inst = this;
         am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        art = BitmapFactory.decodeResource(getResources(), R.mipmap.ic_launcher);
+        art = Art.icon(this);
 
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "lq:playback");
@@ -195,6 +195,12 @@ public class PlaybackService extends Service {
         boolean nx = o.optBoolean("next"), pv = o.optBoolean("prev");
         double d = o.optDouble("dur", -1), p = o.optDouble("pos", 0), r = o.optDouble("rate", 1);
         String ev = o.optString("ev", "");
+        // "Surah - reciter" is cut off on the lock screen: the reciter gets the second line.
+        int cut = ti.indexOf(" - ");
+        if (cut > 0) {
+            ar = ti.substring(cut + 3);
+            ti = ti.substring(0, cut);
+        }
         if ("play".equals(ev) || "playing".equals(ev)) lastPlayEvent = SystemClock.elapsedRealtime();
 
         long newDur = (d > 0 && !Double.isNaN(d) && !Double.isInfinite(d)) ? (long) (d * 1000) : -1;
