@@ -1861,7 +1861,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=90;window.LQ_V=V;
+var V=91;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4102,7 +4102,7 @@ body.hmside.vhome #hmDock{display:flex;animation:hmDockIn .4s ease}
 @keyframes hmDockIn{from{transform:translateX(-100%)}to{transform:none}}
 </style>
 <script id="v89sidejs">
-// المربعات التلاتة اللي فوق في الرئيسية: تظهر 30 ثانية وبعدين تدخل على الجنب
+// المربعات التلاتة اللي فوق في الرئيسية: تظهر 10 ثواني وبعدين تدخل على الجنب
 (function(){
 var d=document.createElement('div');d.id='hmDock';
 function add(icon,label,fn){var b=document.createElement('button');b.type='button';b.textContent=icon;b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;d.appendChild(b)}
@@ -4111,7 +4111,7 @@ add('📤','ابعت البرنامج',function(){tap('#home .hm-apk .go')});
 add('🕌','أذكار وقتها دلوقتي',function(){tap('#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk)')});
 add('🎙️','تلاوات متنوعة',function(){tap('#home .hm-tg')});
 document.body.appendChild(d);
-setTimeout(function(){document.body.classList.add('hmgo');setTimeout(function(){document.body.classList.add('hmside')},550)},30000);
+setTimeout(function(){document.body.classList.add('hmgo');setTimeout(function(){document.body.classList.add('hmside')},550)},10000);
 })();
 </script>
 </body>
