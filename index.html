@@ -1830,7 +1830,7 @@ window.scClose=function(){document.getElementById('scModal').classList.remove('s
 })();
 </script>
 <script id="v14js">
-(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار 62 · ديسمبر 2026 · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
+(function(){var w=document.querySelector('.wrap');if(!w)return;var d=document.createElement('div');d.style.cssText='text-align:center;font-size:11px;opacity:.55;margin:18px 0 90px';d.innerHTML='الإصدار <span class="lqver"></span> · <a href="#" onclick="forceUpdate();return false" style="color:inherit;text-decoration:underline;font-weight:700">🔄 تحديث الآن</a>';w.appendChild(d)})();
 </script>
 <script id="v15js">
 (function(){
@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=96;window.LQ_V=V;
+var V=97;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4212,6 +4212,24 @@ function btn(text,fn){var b=document.createElement('button');b.type='button';b.c
 btn('🔔 تذكير قبل الصلاة',function(){drawPre();ps.classList.add('show')});
 btn('🎨 شكل الويدجتات والمعروض فيها',function(){drawW();ws.classList.add('show')});
 if(can){if(localStorage.getItem('lq_pre'))setTimeout(sendPre,1500);if(localStorage.getItem('lq_wst'))setTimeout(function(){send(Object.assign({t:'wstyle'},S))},1600)}
+})();
+</script>
+<script id="v97js">
+// رقم الإصدار الحقيقي تحت الصفحة، وطرق إيقاف الأذان (محتاجة تطبيق 2.4)
+(function(){
+document.querySelectorAll('.lqver').forEach(function(e){e.textContent=window.LQ_V});
+var m=/LQApp\/(\d+)\.(\d+)/.exec(navigator.userAgent),n=document.getElementById('lqn');if(!m||!n)return;
+var can=+m[1]*100+ +m[2]>=204,A;
+try{A=JSON.parse(localStorage.getItem('lq_actl'))}catch(e){}
+A=A||{vol:true,flip:false,lift:false,shake:false,wave:false,screen:false};
+function send(){try{window.LQBridge.postMessage(JSON.stringify(Object.assign({t:'adhanCtl'},A)))}catch(e){}}
+var L=[['vol','🔊','أزرار الصوت','دوس أعلى أو أوطى'],['flip','🔄','اقلب الموبايل','على وشه'],['lift','✋','ارفع الموبايل','من على الترابيزة'],['shake','📳','هز الموبايل','مرتين'],['wave','👋','عدّي إيدك','فوق الشاشة من فوق'],['screen','📱','افتح الشاشة','بزرار الباور']];
+var s=document.createElement('div');s.className='lqsh';s.innerHTML='<div class="in"></div>';document.body.appendChild(s);
+function draw(){s.firstChild.innerHTML='<h3>🔕 إيقاف الأذان</h3>'+(can?'<p style="font-size:12px;margin:0 0 10px">اختار الطرق اللي توقف الأذان وهو شغال</p>'+L.map(function(x){return '<button type="button" data-k="'+x[0]+'" style="display:flex;align-items:center;gap:10px;width:100%;margin-bottom:8px;padding:10px 12px;border-radius:16px;border:1px solid '+(A[x[0]]?'var(--gd)':'var(--bd)')+';background:var(--card);color:var(--tx);font-family:Cairo,sans-serif;text-align:right;cursor:pointer"><span style="font-size:22px">'+x[1]+'</span><span style="flex:1"><b style="display:block;font-size:13px">'+x[2]+'</b><small style="opacity:.7">'+x[3]+'</small></span><span style="font-size:18px">'+(A[x[0]]?'✅':'⬜')+'</span></button>'}).join(''):'<p style="font-size:12px">حدّث التطبيق للإصدار 2.4 عشان تفعّل ده.</p>')+'<button type="button" class="x">تمام</button>'}
+s.onclick=function(e){var b=e.target.closest('[data-k]');if(b){var k=b.getAttribute('data-k');A[k]=!A[k];try{localStorage.setItem('lq_actl',JSON.stringify(A))}catch(x){}send();draw();return}
+ if(e.target===s||e.target.className==='x')s.classList.remove('show')};
+var b=document.createElement('button');b.type='button';b.className='lqnb';b.textContent='🔕 طرق إيقاف الأذان';b.onclick=function(){draw();s.classList.add('show')};n.appendChild(b);
+if(can&&localStorage.getItem('lq_actl'))setTimeout(send,1700);
 })();
 </script>
 </body>
