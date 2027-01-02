@@ -33,6 +33,12 @@ public class Remind extends BroadcastReceiver {
     static void configure(Context c, JSONObject o) {
         int min = Math.max(1, Math.min(60, o.optInt("min", 10)));
         prefs(c).edit().putBoolean("on", o.optBoolean("on")).putInt("min", min).apply();
+        // The page's own location, for someone who never set up the muezzin.
+        double lat = o.optDouble("lat"), lng = o.optDouble("lng");
+        if (!Double.isNaN(lat) && !Double.isNaN(lng) && Math.abs(lat) <= 66 && Math.abs(lng) <= 180) {
+            Adhan.prefs(c).edit().putFloat("lat", (float) lat).putFloat("lng", (float) lng).apply();
+            PrayerWidget.refresh(c);
+        }
         schedule(c);
     }
 
