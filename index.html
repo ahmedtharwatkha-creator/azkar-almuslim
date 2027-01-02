@@ -1862,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=97;window.LQ_V=V;
+var V=98;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -4230,6 +4230,59 @@ s.onclick=function(e){var b=e.target.closest('[data-k]');if(b){var k=b.getAttrib
  if(e.target===s||e.target.className==='x')s.classList.remove('show')};
 var b=document.createElement('button');b.type='button';b.className='lqnb';b.textContent='🔕 طرق إيقاف الأذان';b.onclick=function(){draw();s.classList.add('show')};n.appendChild(b);
 if(can&&localStorage.getItem('lq_actl'))setTimeout(send,1700);
+})();
+</script>
+<script id="v98js">
+// شرح رياض الصالحين بصوت الشيخ ابن عثيمين: تسجيلات أرشيف الإنترنت، بتشتغل من هناك مباشرة
+(function(){
+var ID='Riyad_As-Salihin_al-othaymeen',U='https://archive.org/download/'+ID+'/',KL='lq_shl',KP='lq_shp',L=null,cur=-1,pick=null,q='';
+function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ar(n){return String(n).replace(/\d/g,function(d){return'٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function nz(t){return t.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,function(c){return'٠١٢٣٤٥٦٧٨٩'.indexOf(c)})}
+function plain(){var a=[];for(var i=1;i<=96;i++)['a','b'].forEach(function(h){var n=(i<10?'0':'')+i+h+'.mp3';a.push({f:n,t:'الشريط '+ar(i)+(h==='a'?' (أ)':' (ب)')})});return a}
+function load(){
+ if(L)return Promise.resolve(L);var c=get(KL);if(c&&c.length){L=c;return Promise.resolve(L)}
+ return fetch('https://archive.org/metadata/'+ID).then(function(r){return r.json()}).then(function(j){
+  var a=(j.files||[]).filter(function(f){return /^\d\d[ab]\.mp3$/i.test(f.name)}).map(function(f){return{f:f.name,t:f.title||f.name}}).sort(function(x,y){return x.f<y.f?-1:1});
+  if(!a.length)throw 0;L=a;set(KL,a);return L}).catch(function(){return plain()})}
+// الشرايط اللي بتشرح باب معيّن: بالاسم الأول، وبعدين بأرقام الأحاديث
+function forBab(name,a,b){
+ function k(t){return nz(t).replace(/(^|\s)(و?)ال/g,'$1$2')}
+ var w=k(name).replace(/^باب\s+/,'').split(/\s+/).slice(0,3).join(' '),r=[];
+ L.forEach(function(x,i){if(k(x.t).indexOf(w)>=0)r.push(i)});
+ if(a)L.forEach(function(x,i){var t=nz(x.t);if(t.indexOf('رقم')<0||r.indexOf(i)>=0)return;var m=t.slice(t.indexOf('رقم')).match(/\d+/g);if(!m)return;var f=+m[0],l=+m[m.length-1];if(f<=b&&l>=a)r.push(i)});
+ return r.sort(function(x,y){return x-y})}
+var s=document.createElement('div');s.className='lqsh';s.id='lqSharh';s.style.zIndex=9990;
+s.innerHTML='<div class="in" style="max-height:88vh;display:flex;flex-direction:column"><h3>🎓 شرح رياض الصالحين</h3><p style="font-size:12px;margin:0 0 8px">الشيخ محمد بن صالح العثيمين رحمه الله • من archive.org (محتاج نت)</p><div id="shNow" style="font-size:13px;font-weight:800;margin-bottom:6px"></div><audio id="shA" controls preload="none" style="width:100%;flex:none"></audio><input id="shQ" type="search" placeholder="🔍 ابحث باسم الباب أو رقم الشريط…" style="width:100%;box-sizing:border-box;margin:8px 0;padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-family:Cairo,sans-serif"><div id="shL" style="overflow:auto;flex:1;min-height:120px"></div><button type="button" class="x">إخفاء (الصوت يفضل شغال)</button></div>';
+document.body.appendChild(s);
+var A=s.querySelector('#shA'),box=s.querySelector('#shL'),now=s.querySelector('#shNow');
+function draw(){
+ var v=nz(q.trim()),ids=v?L.map(function(_,i){return i}).filter(function(i){return nz(L[i].t+' '+L[i].f).indexOf(v)>=0}):pick&&pick.length?pick:L.map(function(_,i){return i});
+ var h=pick&&!v?(pick.length?'<button type="button" data-all="1" class="x" style="margin:0 0 8px">كل الشرايط</button>':'<p style="font-size:12px">ملقتش شريط للباب ده بالظبط، دوّر عليه في القائمة.</p>'):'';
+ box.innerHTML=h+(ids.map(function(i){return '<button type="button" data-i="'+i+'" style="display:block;width:100%;text-align:right;margin-bottom:6px;padding:9px 12px;border-radius:14px;border:1px solid '+(i===cur?'var(--gd)':'var(--bd)')+';background:var(--card);color:var(--tx);font:600 12.5px Cairo,sans-serif;cursor:pointer">'+(i===cur?'🔊 ':'▶ ')+esc(L[i].t)+'</button>'}).join('')||'<p style="font-size:12px">مفيش نتايج.</p>')}
+function play(i){if(!L[i])return;cur=i;var p=get(KP)||{},t=p.f===L[i].f?p.t:0;A.src=U+L[i].f;if(t)A.addEventListener('loadedmetadata',function(){A.currentTime=t},{once:true});now.textContent=L[i].t;A.play().catch(function(){});draw()}
+var last=0;A.addEventListener('timeupdate',function(){if(cur>=0&&A.currentTime>5&&Date.now()-last>4000){last=Date.now();set(KP,{f:L[cur].f,t:A.currentTime})}});
+A.addEventListener('ended',function(){play(cur+1)});
+A.addEventListener('error',function(){if(cur>=0)now.textContent='تعذّر تشغيل الشريط، تأكد من النت وجرّب تاني.'});
+// ما يشتغلش صوتين مع بعض
+document.addEventListener('play',function(e){if(e.target===A)['au','auh'].forEach(function(id){var x=document.getElementById(id);if(x&&!x.paused)x.pause()});else if(!e.target.muted)A.pause()},true);
+s.querySelector('#shQ').oninput=function(){q=this.value;draw()};
+s.onclick=function(e){var b=e.target.closest('[data-i]');if(b){play(+b.getAttribute('data-i'));return}if(e.target.closest('[data-all]')){pick=null;draw();return}if(e.target===s||e.target.classList.contains('x'))s.classList.remove('show')};
+window.lqSharh=function(bab){
+ s.classList.add('show');box.innerHTML='<p style="font-size:12px">⏳ بيحمّل القائمة…</p>';
+ load().then(function(){pick=bab?forBab(bab[0],bab[2]?bab[1]:0,bab[1]+bab[2]-1):null;q='';s.querySelector('#shQ').value='';
+  if(cur<0){var p=get(KP);if(p){for(var i=0;i<L.length;i++)if(L[i].f===p.f)now.textContent='آخر مرة: '+L[i].t}}
+  draw()})};
+function add(){
+ var body=document.getElementById('riBody');if(!body||body.querySelector('.shgo'))return;
+ var bab=body.querySelector('.ri-bab'),at=bab?bab.querySelector('#riPB'):body.querySelector('.ri-hero .rbtns');if(!at)return;
+ var b=document.createElement('button');b.type='button';b.className='ri-b alt shgo';
+ b.textContent=bab?'🎓 شرح الباب (ابن عثيمين)':'🎓 شرح ابن عثيمين بالصوت';
+ b.onclick=function(){if(!bab){lqSharh();return}var h=bab.querySelector('h2').textContent;window.riLoad().then(function(d){var D=d&&d.b?d:null;(D?Promise.resolve(D):fetch('riyad.json').then(function(r){return r.json()})).then(function(j){var x=j.b.filter(function(y){return y[0]===h})[0];lqSharh(x||[h,0,0])})})};
+ if(bab)at.insertAdjacentElement('afterend',b);else at.appendChild(b)}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add();
 })();
 </script>
 </body>
