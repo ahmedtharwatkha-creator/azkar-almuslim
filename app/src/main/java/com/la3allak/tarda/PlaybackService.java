@@ -57,6 +57,8 @@ public class PlaybackService extends Service {
     private AudioManager am;
     private AudioFocusRequestCompat focusReq;
     private boolean haveFocus, resumeOnGain, noisyRegistered;
+    private boolean waitingForOther;
+    private long otherSince, quietSince;
     private Bitmap art;
 
     private String state = "none", title = "", artist = "", album = "";
@@ -108,8 +110,8 @@ public class PlaybackService extends Service {
 
         session = new MediaSessionCompat(this, "lq");
         session.setCallback(new MediaSessionCompat.Callback() {
-            @Override public void onPlay() { requestFocus(); cmd("play"); }
-            @Override public void onPause() { resumeAfterRec = false; cmd("pause"); }
+            @Override public void onPlay() { stopWaiting(); requestFocus(); cmd("play"); }
+            @Override public void onPause() { stopWaiting(); resumeAfterRec = false; cmd("pause"); }
             @Override public void onSkipToNext() { cmd("next"); }
             @Override public void onSkipToPrevious() { cmd("prev"); }
             @Override public void onFastForward() { cmd("ff"); }
@@ -148,7 +150,8 @@ public class PlaybackService extends Service {
             return START_NOT_STICKY;
         }
         if (A_TOGGLE.equals(a)) {
-            if ("playing".equals(state)) cmd("pause"); else { requestFocus(); cmd("play"); }
+            stopWaiting();
+                if ("playing".equals(state)) cmd("pause"); else { requestFocus(); cmd("play"); }
         } else if (A_NEXT.equals(a)) {
             cmd("next");
         } else if (A_PREV.equals(a)) {
@@ -232,6 +235,8 @@ public class PlaybackService extends Service {
         updatePlaybackState();
 
         if ("playing".equals(st)) {
+            // Playing again by any route: nothing left to wait for. Right after a loss the page may still report "playing".
+            if (becamePlaying) stopWaiting();
             h.removeCallbacks(releaseLocks);
             h.removeCallbacks(stopAfterPause);
             acquireLocks();
@@ -275,6 +280,7 @@ public class PlaybackService extends Service {
         releaseLocks.run();
         unregisterNoisy();
         abandonFocus();
+        waitingForOther = false;
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         stopSelf();
         if (inst == this) inst = null;
@@ -285,7 +291,8 @@ public class PlaybackService extends Service {
         if (!"playing".equals(state)) stopAll();
     };
     private final Runnable stopAfterPause = () -> {
-        if (!"playing".equals(state) && !resumeAfterRec) stopAll();
+        // While another app is playing, stay alive to continue afterwards (watchOther has its own limit).
+        if (!"playing".equals(state) && !resumeAfterRec && !waitingForOther) stopAll();
     };
     private final Runnable releaseLocks = () -> {
         if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
@@ -319,11 +326,50 @@ public class PlaybackService extends Service {
             if (permanent) {
                 haveFocus = false;
                 resumeOnGain = false;
+                // A video or another player: the system never says when it ends, so watch for silence.
+                if ("playing".equals(state)) startWaiting();
             } else {
                 resumeOnGain = "playing".equals(state);
             }
             if ("playing".equals(state)) cmd("pause");
         }, 1500);
+    };
+
+    private static final long OTHER_CHECK = 1500L, OTHER_QUIET = 4000L, OTHER_LIMIT = 3 * 60 * 60_000L;
+
+    private void startWaiting() {
+        waitingForOther = true;
+        otherSince = SystemClock.elapsedRealtime();
+        quietSince = 0;
+        h.removeCallbacks(watchOther);
+        h.postDelayed(watchOther, OTHER_CHECK);
+    }
+
+    private void stopWaiting() {
+        waitingForOther = false;
+        h.removeCallbacks(watchOther);
+    }
+
+    private final Runnable watchOther = new Runnable() {
+        @Override public void run() {
+            if (!waitingForOther || am == null) return;
+            long now = SystemClock.elapsedRealtime();
+            if (now - otherSince > OTHER_LIMIT) {
+                stopWaiting();
+                if (!"playing".equals(state)) stopAll();
+                return;
+            }
+            // A call counts as busy too.
+            if (am.isMusicActive() || am.getMode() != AudioManager.MODE_NORMAL) quietSince = 0;
+            else if (quietSince == 0) quietSince = now;
+            else if (now - quietSince >= OTHER_QUIET) {
+                stopWaiting();
+                requestFocus();
+                if (haveFocus) cmd("play");
+                return;
+            }
+            h.postDelayed(this, OTHER_CHECK);
+        }
     };
 
     private void requestFocus() {
@@ -379,7 +425,10 @@ public class PlaybackService extends Service {
     private final BroadcastReceiver noisy = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) cmd("pause");
+            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) {
+                stopWaiting();
+                cmd("pause");
+            }
         }
     };
 
