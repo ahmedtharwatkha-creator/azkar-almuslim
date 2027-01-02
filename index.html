@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>(function(){try{if(!localStorage.getItem("lq_n2")){localStorage.setItem("lq_th","layl");localStorage.removeItem("lq_mode");localStorage.setItem("lq_n2","1")}}catch(e){}})()</script>
 <script>(function(){try{var h=document.documentElement,O={night:"layl",gold:"rimal",blue:"fajr",plum:"fajr",rose:"rimal"},t=localStorage.getItem("lq_th")||"",m=localStorage.getItem("lq_mode")||"";if(O[t]!==undefined)t=O[t];if(t)h.setAttribute("data-th",t);var D={layl:1,violet:1,wine:1,amber:1};if(m==="dark"||(m!=="light"&&D[t]))h.classList.add("dk");if(m==="light")h.classList.add("lt")}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
@@ -1861,7 +1862,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=92;window.LQ_V=V;
+var V=93;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
@@ -2110,6 +2111,7 @@ window.hmCopy=function(){var z=ZK[zi];if(navigator.clipboard)navigator.clipboard
 function build(){
  var ni=nowIdx(),d=DATA[ni],h='';
  h+='<div class="hm-arch"><div class="hm-g">'+greet()+'</div><div class="hm-v">﴿وَمِنْ آنَاءِ اللَّيْلِ فَسَبِّحْ وَأَطْرَافَ النَّهَارِ لَعَلَّكَ تَرْضَىٰ﴾</div><small>سورة طه · ١٣٠</small></div>';
+ h+='<div class="hm-card hm-dua"><div class="dt">🤲 ادعُ لوالديك</div><div class="dv">﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</div><button onclick="openShare()">📤 شارك الصفحة صدقة جارية</button></div>';
  h+=apkBox();
  h+='<button class="hm-card hm-now" onclick="goCat('+ni+')"><span class="ic">'+ic(d.cat)+'</span><span class="tx"><small>وقتها دلوقتي</small><b>'+nm(d.cat)+'</b><small>'+d.items.length+' '+un(d)+'</small></span><span class="go">ابدأ ◀</span></button>';
  h+='<div class="hm-card hm-tg" role="button" tabindex="0" onclick="twOpen()"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.6ZM9.6 14.3l8.6-7.6c.4-.3-.1-.5-.6-.2L7.8 13.4"/></svg></span><span class="tx"><b>🎙️ تلاوات متنوعة</b><small>بصوت أحمد ثروت</small></span><span class="bt"><span class="go">🎧 اسمع</span></span></div>';
@@ -2120,7 +2122,6 @@ function build(){
  var sn=streak();
  h+='<div class="hm-st"><div><b>'+(sn?'🔥 '+sn:'🌱')+'</b><span>'+(sn?'يوم متواصل':'ابدأ سلسلتك')+'</span></div><div><b>'+DATA.length+'</b><span>قسم أذكار</span></div><div><b>١١٤</b><span>سورة بصوت ٩+ شيوخ</span></div></div>';
  h+='<div class="hm-card hm-dua" id="pushCard" style="display:none"></div>';
-h+='<div class="hm-card hm-dua"><div class="dt">🤲 ادعُ لوالديك</div><div class="dv">﴿رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾</div><button onclick="openShare()">📤 شارك الصفحة صدقة جارية</button></div>';
  el('home').innerHTML=h;dayUi();try{window.pushUi&&pushUi()}catch(e){}
 }
 var home=document.createElement('section');home.id='home';
@@ -4092,35 +4093,44 @@ b.onclick=function(){on=!on;try{localStorage.setItem(K,on?'1':'0')}catch(e){}pai
 paint();ref.parentNode.insertBefore(b,ref.nextSibling);
 })();
 </script>
-<style id="v89side">
-#home .hm-apk,#home button.hm-now:not(.hm-ri):not(.hm-bu),#home .hm-tg{transition:transform .5s ease,opacity .5s ease}
-body.hmgo #home .hm-apk,body.hmgo #home button.hm-now:not(.hm-ri):not(.hm-bu),body.hmgo #home .hm-tg{transform:translateX(-110%);opacity:0}
-body.hmside #home .hm-apk,body.hmside #home button.hm-now:not(.hm-ri):not(.hm-bu),body.hmside #home .hm-tg{display:none!important}
-#hmDock{display:none;gap:8px;margin:0 0 10px}
-body.hmside.vhome #hmDock{display:flex;animation:hmDockIn .4s ease}
-#hmDock button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);box-shadow:var(--sh);padding:9px 4px;font:700 11px/1.5 Cairo,sans-serif;cursor:pointer}
-#hmDock i{font-style:normal;font-size:20px;line-height:1;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--gd)}
-#hmDock i.tg{background:#279fd3;border-radius:50%}
-#hmDock span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-@keyframes hmDockIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+<style id="v93home">
+/* الرئيسية «ليلي بذهبي»: عدّاد الصلاة ثم دوائر الأقسام */
+#lqn{display:none}
+body.vhome #lqn{display:block}
+body.vhome:not(.lqpr) #prayer{display:none!important}
+body.vhome #home{display:flex;flex-direction:column}
+#home .hm-arch,#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk){display:none!important}
+#home .hm-day{order:-2}
+#home .hm-dua:not(#pushCard){order:-1}
+#lqnT{display:block;width:100%;border:0;background:none;color:var(--tx);font-family:Cairo,sans-serif;text-align:center;padding:6px 0 14px;cursor:pointer}
+#lqnT small{display:block;font-size:12px;opacity:.7}
+#lqnT b{display:block;font-size:19px}
+#lqnT strong{display:block;direction:ltr;font-size:52px;line-height:1.25;color:var(--gd);font-variant-numeric:tabular-nums}
+#lqnG{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;margin-bottom:16px}
+#lqnG button{border:0;background:none;padding:0;color:var(--tx);font:700 12px Cairo,sans-serif;cursor:pointer}
+#lqnG i{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin:0 auto 5px;border-radius:50%;background:var(--card);border:1px solid var(--bd);font-style:normal;font-size:25px;box-shadow:var(--sh)}
+#lqnG button.now i{border:2px solid var(--gd)}
+#lqnG button.now{color:var(--gd)}
 </style>
-<script id="v89sidejs">
-// المربعات التلاتة اللي فوق في الرئيسية: تظهر 10 ثواني وبعدين تتحول لصف صغير فوق خالص (بيتحرك مع الصفحة)
+<script id="v93homejs">
 (function(){
-var NOW='#home button.hm-now:not(.hm-ri):not(.hm-bu):not(.hm-apk)';
-function q(s){return document.querySelector(s)}
-var d=document.createElement('div');d.id='hmDock';
-function add(cls,icon,label,fn){var b=document.createElement('button');b.type='button';b.innerHTML='<i class="'+cls+'">'+icon+'</i><span>'+label+'</span>';b.onclick=fn;d.appendChild(b);return b}
-function tap(s){var e=q(s);if(e)e.click()}
-add('','📤','ابعت البرنامج',function(){tap('#home .hm-apk .go')});
-var now=add('','🤲','الأذكار',function(){tap(NOW)});
-var tg=add('tg','','تلاوات متنوعة',function(){tap('#home .hm-tg')});
-var pr=q('#prayer'),w=q('.wrap');
-if(pr)pr.parentNode.insertBefore(d,pr);else w.insertBefore(d,w.firstChild);
-// الأيقونة والاسم بيتاخدوا من المربع نفسه عشان يدلّوا على اللي جواه
-function fill(){var c=q(NOW);if(c){var i=c.querySelector('.ic'),n=c.querySelector('.tx b');if(i)now.firstChild.textContent=i.textContent;if(n)now.lastChild.textContent=n.textContent}
- var s=q('#home .hm-tg svg');if(s&&!tg.firstChild.firstChild)tg.firstChild.appendChild(s.cloneNode(true))}
-setTimeout(function(){fill();document.body.classList.add('hmgo');setTimeout(function(){document.body.classList.add('hmside')},550)},10000);
+var home=document.getElementById('home');if(!home)return;
+var d=document.createElement('div');d.id='lqn';
+d.innerHTML='<button id="lqnT" type="button"><small>الصلاة القادمة</small><b></b><strong></strong><small></small></button><div id="lqnG"></div>';
+home.parentNode.insertBefore(d,home);
+var G=d.querySelector('#lqnG'),T=d.querySelector('#lqnT');
+[['🌅','الصباح',function(){goCat(0)},0],['🌙','المساء',function(){goCat(1)},1],['🕌','بعد الصلاة',function(){goCat(4)},4],['🛏️','النوم',function(){goCat(2)},2],
+ ['📿','المسبحة',function(){openNoor()}],['📖','المصحف',function(){goTab('mushaf')}],['📜','الحديث',function(){goTab('hadith')}],['📻','الإذاعة',function(){goTab('radio')}]
+].forEach(function(x){var b=document.createElement('button');b.type='button';b.innerHTML='<i>'+x[0]+'</i>'+x[1];if(x[3]!==undefined)b.dataset.c=x[3];b.onclick=function(){x[2]();window.scrollTo(0,0)};G.appendChild(b)});
+T.onclick=function(){document.body.classList.toggle('lqpr');if(window.lqPtog)lqPtog()};
+function tick(){
+ var s=document.querySelector('#prayer .pbar span'),t=document.querySelector('#prayer .pbt'),k=T.children;
+ var m=s&&/🕌 (.+) بعد (?:(\d+) س )?(\d+) د/.exec(s.textContent);
+ if(m){k[1].textContent=m[1];k[2].textContent=('0'+(m[2]||0)).slice(-2)+':'+('0'+m[3]).slice(-2);k[3].textContent=t?t.textContent.replace(/[▴▾]/,'')+' · دوس للمواقيت كلها':''}
+ var n=new Date(),h=n.getHours()+n.getMinutes()/60,c=h>=3&&h<11?0:h>=11&&h<15.5?4:h>=15.5&&h<21?1:2;
+ G.querySelectorAll('button').forEach(function(b){b.classList.toggle('now',b.dataset.c===String(c))});
+}
+tick();setTimeout(tick,600);setInterval(tick,10000);
 })();
 </script>
 </body>
