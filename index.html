@@ -806,9 +806,11 @@ html[data-th=fajr] #pocket .pkn{color:#fff!important}
 <button onclick="closeMore();openAdhan()"><span>🕌</span>المؤذن (الأذان في وقته)</button>
 <button onclick="closeMore();openShare()"><span>📤</span>شارك الصفحة (صدقة جارية)</button>
 <button onclick="closeMore();scOpen()"><span>📌</span>اختصارات على الشاشة (صباح / مساء / قرآن…)</button>
+<button id="devBtn" onclick="var b=document.getElementById('devBox');b.hidden=!b.hidden;if(!b.hidden)b.scrollIntoView({block:'nearest'})"><span>💡</span>اقترح تعديل</button>
 <button id="instBtn" onclick="closeMore();installApp()"><span>📲</span>ثبّت الصفحة على شاشتك</button>
 <button id="viewBtn" onclick="toggleView()"><span>🖥️</span>نسخة الكمبيوتر</button>
 </div>
+<div id="devBox" style="line-height:2;padding:10px 4px;text-align:center" hidden><p>البرنامج مفتوح المصدر، وأي حد يقدر يقترح أو يطوّر.</p><p><a href="https://github.com/ahmedtharwatkha-creator/azkar-almuslim/issues/new" target="_blank" rel="noopener">✍️ اكتب اقتراحك على GitHub (محتاج حساب)</a></p><p><a href="https://github.com/ahmedtharwatkha-creator/azkar-almuslim" target="_blank" rel="noopener">👨‍💻 الكود للمطورين</a></p><p>معندكش حساب؟ اكتبه في تعليق على منشور البرنامج عند أحمد ثروت على فيسبوك.</p></div>
 <div id="msg2" class="msabout"><div class="gdhead">أهلًا بيك في «لعلّك ترضى» 🌿<small>دليل سريع يوريك كل حاجة في الصفحة</small></div><div class="gd"><span class="gi">☰</span><div><b>قائمة الأذكار</b><p>اضغط عليها تفتح أقسام الأذكار: الصباح، المساء، النوم، وغيرهم. اختار القسم وابدأ.</p></div></div><div class="gd"><span class="gi">🤲</span><div><b>عدّاد الذكر</b><p>اضغط الزرار الأخضر الكبير كل مرة تقول الذكر. الشريط فوقه بيوريك «عدّيت كام وباقي كام»، ولما تخلّص الكارت يبقى أخضر وعليه «تم — تقبّل الله».</p></div></div><div class="gd"><span class="gi">▶</span><div><b>الاستماع للذكر</b><p>كل ذكر عليه زرار استمع بصوت الشيخ اللي اخترته. غيّر الشيخ من القائمة اللي فوق.</p></div></div><div class="gd"><span class="gi">🎧</span><div><b>استماع القرآن</b><p>من «استماع القرآن» في الشريط اللي تحت اختار القارئ (وفيه بحث بالاسم) والسورة وسمعها كاملة.</p></div></div><div class="gd"><span class="gi">📜</span><div><b>الحديث</b><p>زرار «الحديث» في الشريط اللي تحت بيفتح رياض الصالحين (قراءة واستماع وشرح) وصحيح البخاري. وتقدر تشارك أي حديث لوحده مع شرحه.</p></div></div><div class="gd"><span class="gi">📖</span><div><b>المصحف</b><p>«المصحف» بيفتح القرآن صفحة صفحة. اسحب يمين وشمال للتنقل، وارقام الصفحات تحت كل صفحة. جوه الإعدادات: وضع ليلي وفواصل وفهرس الأجزاء.</p></div></div><div class="gd"><span class="gi">📚</span><div><b>آيات وتفسير</b><p>في المصحف اضغط «آيات وتفسير»: استمع للآية لوحدها، واقرأ التفسير الميسر، وشوف معاني الكلمات الغريبة، وشارك الآية مع تفسيرها.</p></div></div><div class="gd"><span class="gi">📿</span><div><b>خاتم التسبيح</b><p>من زرار 📿 اللي فوق. عدّاد تسبيح: اختار الذكر والهدف (33 أو 100 أو 1000)، واضغط الدايرة. بتحسب لك الدورات والإجمالي.</p></div></div><div class="gd"><span class="gi">🔔</span><div><b>التنبيهات</b><p>من «المزيد ← تنبيهات» فعّل أذكار الصباح والمساء والنوم بمواعيدك، أو أضفها لتقويم الموبايل علشان توصلك حتى لو الصفحة مقفولة.</p></div></div><div class="gd"><span class="gi">📲</span><div><b>التثبيت والمشاركة</b><p>«ثبّت الصفحة» بيحطها على شاشتك زي أي تطبيق. و«شارك الصفحة» لواتساب وفيسبوك وغيرهم، وتبقى صدقة جارية.</p></div></div><div class="gdtip">💡 كل ما تحتاج مساعدة افتح «المزيد ← إرشادات».</div></div>
 <div id="msg1" class="msabout"><div class="mverse"><b>﴿</b>فَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ ٱلشَّمْسِ وَقَبْلَ غُرُوبِهَا وَمِنْ ءَانَآئِ ٱلَّيْلِ فَسَبِّحْ وَأَطْرَافَ ٱلنَّهَارِ <b>لَعَلَّكَ تَرْضَىٰ﴾</b><div class="mref">سورة طه • الآية 130</div></div>
 <h4>🌿 ليه الاسم ده؟</h4><p>الآية بتدعو للتسبيح والذكر في أوقات اليوم: قبل الشروق، وقبل الغروب، وساعات من الليل، وأطراف النهار. وبتختم بالرجاء: <span class="mpill">لعلّك ترضى</span> يعني تنال من الله من الثواب ما يرضيك.</p>
@@ -1424,7 +1426,7 @@ w.textContent='';w.appendChild(vEl('h5','','معاني الكلمات — الم
 w.appendChild(document.createTextNode(t===null?'ما قدرتش أحمّل المعاني. اتأكد من الإنترنت وجرّب تاني.':(t||'الآية دي مفيهاش كلمات غريبة محتاجة شرح.')));
 }
 // قائمة المزيد + تلميح الهيدر
-function mtab(i){document.getElementById('msg0').style.display=i?'none':'';document.getElementById('msg1').classList.toggle('show',i===1);document.getElementById('msg2').classList.toggle('show',i===2);[0,1,2].forEach(k=>document.getElementById('mt'+k).classList.toggle('on',k===i))}
+function mtab(i){var d=document.getElementById('devBox');if(d)d.hidden=true;document.getElementById('msg0').style.display=i?'none':'';document.getElementById('msg1').classList.toggle('show',i===1);document.getElementById('msg2').classList.toggle('show',i===2);[0,1,2].forEach(k=>document.getElementById('mt'+k).classList.toggle('on',k===i))}
 function openMore(i){mtab(i||0);document.getElementById('moreSheet').classList.add('show');hideTip()}
 function closeMore(){document.getElementById('moreSheet').classList.remove('show')}
 function hideTip(){const t=document.getElementById('htip');if(t){t.remove();if(typeof fixTop==='function')fixTop()}}
@@ -1859,7 +1861,7 @@ if(window.fixTop)fixTop();
 </script>
 <script id="v17js">
 (function(){
-var V=85;window.LQ_V=V;
+var V=86;window.LQ_V=V;
 function msg(n){try{var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font:700 18px Cairo,sans-serif';d.textContent='⏳ جاري التحديث للإصدار '+n+'…';document.body.appendChild(d)}catch(e){}}
 function hard(n){
  msg(n);
