@@ -2,14 +2,14 @@ name: Build Android app
 
 on:
   push:
-    branches: [android-app]
+    branches: [build-check]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: android-app
+  group: build-check
   cancel-in-progress: false
 
 jobs:
@@ -57,16 +57,3 @@ jobs:
           name: la3allak-tarda-apk
           path: la3allak-tarda.apk
 
-      - name: Publish to the download link
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          VER=$(grep -oP "versionName '\K[^']+" app/build.gradle)
-          TAG="app-v$VER"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" la3allak-tarda.apk --clobber
-          else
-            gh release create "$TAG" la3allak-tarda.apk --target "$GITHUB_SHA" --latest \
-              --title "تطبيق لعلّك ترضى $VER" \
-              --notes "تطبيق أندرويد لصفحة لعلّك ترضى. نزّل الملف la3allak-tarda.apk وافتحه على الموبايل لتثبيته."
-          fi
